@@ -35,7 +35,7 @@ function buildChips(filters, categories) {
       filters.maxPrice != null ? formatCurrency(filters.maxPrice, { compact: true }) : 'Any';
     chips.push({
       key: 'price',
-      label: `${from} – ${to}`,
+      label: `${from} to ${to}`,
       patch: { [QUERY_KEYS.MIN_PRICE]: null, [QUERY_KEYS.MAX_PRICE]: null },
     });
   }

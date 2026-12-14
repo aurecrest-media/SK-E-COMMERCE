@@ -432,7 +432,7 @@ export const en = {
     tickerWrapped: 'Hair goals, wrapped',
     tickerQuiz: 'Take the gift finder quiz',
     quizTitle: 'Not sure what to give?',
-    quizBody: 'Answer three quick questions and we will pick the perfect gift.',
+    quizBody: 'Answer three quick questions and we will suggest a gift.',
   },
   signup: {
     title: 'Sign up for SK Envision updates',

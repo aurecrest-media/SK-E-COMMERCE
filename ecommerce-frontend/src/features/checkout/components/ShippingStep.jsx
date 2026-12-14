@@ -93,7 +93,7 @@ export function ShippingStep({ form, onContinue }) {
                   <span className="text-content-muted block text-xs">{method.detail}</span>
                 </span>
                 <span className="text-sm font-medium tabular-nums">
-                  {method.surcharge === 0 ? '—' : `+${formatCurrency(method.surcharge)}`}
+                  {method.surcharge === 0 ? 'Included' : `+${formatCurrency(method.surcharge)}`}
                 </span>
               </label>
             );

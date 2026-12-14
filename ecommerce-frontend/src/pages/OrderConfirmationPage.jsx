@@ -85,7 +85,7 @@ export default function OrderConfirmationPage() {
       </span>
 
       <h1 className="font-display text-display-sm sm:text-display mt-6">
-        {isJustPlaced ? 'Thank you — your order is confirmed' : `Order ${order.id}`}
+        {isJustPlaced ? 'Thank you, your order is confirmed' : `Order ${order.id}`}
       </h1>
 
       <p className="text-content-muted mt-4 leading-relaxed">
@@ -96,9 +96,8 @@ export default function OrderConfirmationPage() {
 
       {!isPayPalEnabled && (
         <p className="rounded-field bg-surface-sunken text-content-muted mt-4 px-3.5 py-3 text-xs leading-relaxed">
-          This is a demo storefront — no email was actually sent, no payment was taken, and nothing
-          will ship. The order is recorded in your browser so the history page has something real to
-          show.
+          This is a demo store. No email was sent, no payment was taken, and nothing will ship. The
+          order is recorded in your browser so the history page has something real to show.
         </p>
       )}
 

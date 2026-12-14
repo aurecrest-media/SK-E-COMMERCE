@@ -57,7 +57,7 @@ export default function ContactPage() {
     <PageShell>
       <PageHeader
         title="Get in touch"
-        description="Questions about a product, an order, or which formula suits your hair type — send them over."
+        description="Questions about a product, an order, or which formula suits your hair type? Send them over."
         breadcrumbs={[{ label: 'Home', to: ROUTES.HOME }, { label: 'Contact' }]}
       />
 

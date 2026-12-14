@@ -116,7 +116,7 @@ export function ReviewStep({
           </address>
           <p className="border-border mt-3 border-t pt-3 text-sm">
             <span className="font-medium">{method?.label}</span>
-            <span className="text-content-muted"> — {method?.detail}</span>
+            <span className="text-content-muted">, {method?.detail}</span>
           </p>
         </ReviewCard>
 

@@ -53,7 +53,7 @@ export const phone = (value) => {
 export const cardNumber = (value) => {
   const digits = String(value ?? '').replace(/\D/g, '');
   if (!digits) return 'Card number is required.';
-  if (digits.length < 13 || digits.length > 19) return 'Card numbers are 13–19 digits.';
+  if (digits.length < 13 || digits.length > 19) return 'Card numbers have 13 to 19 digits.';
 
   let sum = 0;
   let double = false;

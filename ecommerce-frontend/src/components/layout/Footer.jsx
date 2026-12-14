@@ -102,7 +102,7 @@ export function Footer() {
           <div className="border-content-inverse/15 flex items-center justify-between gap-4 border-b pb-8 lg:block lg:max-w-sm lg:space-y-6 lg:border-0 lg:pb-0">
             <Link
               to={ROUTES.HOME}
-              aria-label="SK Envision — home"
+              aria-label="SK Envision home"
               className="grid size-20 shrink-0 place-items-center rounded-full bg-white transition-opacity hover:opacity-90 sm:size-24 lg:size-40"
             >
               <Image

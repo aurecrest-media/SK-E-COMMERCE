@@ -7,25 +7,25 @@
   "hero": {
     "eyebrow": "Natural ingredients only",
     "heading": "Clean beauty that actually works",
-    "body": "Premium natural hair and body care, formulated with naturally derived ingredients that nourish, protect and revitalise — without unnecessary harsh chemicals."
+    "body": "Premium natural hair and body care made with naturally derived ingredients, and none of the harsh chemicals you don't need."
   },
   "about": {
     "heading": "About SK Envision",
     "paragraphs": [
-      "At SK Envision, we are passionate about creating premium natural hair and body care products that inspire confidence and support healthy beauty. We carefully select high-quality, naturally derived ingredients to develop formulas that nourish, protect, and revitalize your skin and hair without unnecessary harsh chemicals.",
-      "Our commitment goes beyond beauty. We believe in clean, sustainable, and ethical skincare by using cruelty-free practices and environmentally responsible packaging whenever possible. Every product is designed to deliver effective results while being gentle enough for everyday use."
+      "SK Envision makes premium natural hair and body care with naturally derived ingredients. Our formulas nourish and protect hair and skin without unnecessary harsh chemicals.",
+      "We never test on animals, and we choose environmentally responsible packaging whenever we can. Every product is made to work well and to be gentle enough for everyday use."
     ]
   },
   "ingredients": {
     "heading": "Natural ingredients only",
-    "body": "Our products are crafted with carefully selected natural ingredients that nourish, protect, and restore your skin and hair. Rich in botanical extracts, vitamins, and essential nutrients, each formula is designed to deliver gentle yet effective results without harsh chemicals.",
-    "body2": "We believe in clean beauty that supports healthy skin, stronger hair, and everyday confidence while respecting nature."
+    "body": "Our formulas use natural ingredients chosen to nourish and protect skin and hair. Botanical extracts, vitamins and nutrients do the work, without harsh chemicals.",
+    "body2": "We want clean beauty that feels good to use every day."
   },
   "testimonials": [],
   "faq": [
     {
       "q": "Are your products really all natural?",
-      "a": "Every formula is built on naturally derived ingredients — botanical extracts, vitamins and essential nutrients. We leave out the harsh chemicals that strip hair and irritate skin."
+      "a": "Every formula is built on naturally derived ingredients such as botanical extracts, vitamins and nutrients. We leave out the harsh chemicals that strip hair and irritate skin."
     },
     {
       "q": "Do you test on animals?",
@@ -47,7 +47,7 @@
   "benefits": [
     {
       "title": "Naturally derived",
-      "body": "Botanical extracts, vitamins and essential nutrients — no harsh chemicals."
+      "body": "Botanical extracts, vitamins and nutrients, with no harsh chemicals."
     },
     {
       "title": "Cruelty-free",

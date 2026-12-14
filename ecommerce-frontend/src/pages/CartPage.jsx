@@ -105,7 +105,7 @@ export default function CartPage() {
 
                 {!isPayPalEnabled && (
                   <p className="text-content-subtle text-center text-xs">
-                    Demo storefront — no payment is taken.
+                    Demo store. No payment is taken.
                   </p>
                 )}
               </div>

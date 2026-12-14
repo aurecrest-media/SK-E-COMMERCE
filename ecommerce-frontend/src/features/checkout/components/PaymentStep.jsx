@@ -50,7 +50,7 @@ export function PaymentStep({ form, onContinue, onBack }) {
         <FiLock aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
         <span>
           This is a demo storefront. No card is charged, nothing is sent anywhere, and card details
-          are never saved — enter any Luhn-valid test number, such as 4242 4242 4242 4242.
+          are never saved. Enter any valid test number, such as 4242 4242 4242 4242.
         </span>
       </p>
 

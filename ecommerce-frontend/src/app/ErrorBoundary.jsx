@@ -32,8 +32,8 @@ export class ErrorBoundary extends Component {
           </p>
           <h1 className="font-display text-display-sm">This page hit an unexpected error</h1>
           <p className="text-content-muted text-sm leading-relaxed">
-            The storefront ran into a problem it could not recover from. Reloading usually clears it
-            — your cart and saved items are stored locally and will still be here.
+            The storefront ran into a problem it could not recover from. Reloading usually clears
+            it. Your cart and saved items are stored on this device and will still be here.
           </p>
           <pre className="rounded-field bg-surface-sunken text-content-muted overflow-x-auto px-3.5 py-3 text-left text-xs">
             {error.message}

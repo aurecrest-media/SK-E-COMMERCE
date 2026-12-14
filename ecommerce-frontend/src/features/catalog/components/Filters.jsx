@@ -90,7 +90,7 @@ export function Filters({ filters, categories, onFiltersChange, onClear, activeC
             />
           </div>
           <span aria-hidden="true" className="text-content-subtle">
-            –
+            to
           </span>
           <div className="flex-1">
             <label htmlFor="filter-max-price" className="sr-only">
@@ -111,7 +111,7 @@ export function Filters({ filters, categories, onFiltersChange, onClear, activeC
           </div>
         </div>
         <p className="text-content-subtle mt-2 text-xs">
-          Catalog spans {formatCurrency(1995)} – {formatCurrency(14900)}
+          Prices run from {formatCurrency(1995)} to {formatCurrency(14900)}
         </p>
       </fieldset>
 

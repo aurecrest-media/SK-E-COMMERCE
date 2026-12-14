@@ -257,7 +257,7 @@ export const SORT_OPTIONS = [
   { value: 'price-asc', label: 'Price: low to high' },
   { value: 'price-desc', label: 'Price: high to low' },
   { value: 'rating-desc', label: 'Top rated' },
-  { value: 'name-asc', label: 'Name: A–Z' },
+  { value: 'name-asc', label: 'Name: A to Z' },
 ].filter((option) => SHOW_RATINGS || option.value !== 'rating-desc');
 export const DEFAULT_SORT = 'featured';
 
@@ -305,6 +305,6 @@ export const MOCK_LATENCY_MS = { min: 180, max: 520 };
 export const MOCK_FAILURE_RATE = 0;
 
 export const SHIPPING_METHODS = [
-  { id: 'standard', label: 'Standard', detail: '4–7 business days', surcharge: 0 },
-  { id: 'express', label: 'Express', detail: '2–3 business days', surcharge: 1200 },
+  { id: 'standard', label: 'Standard', detail: '4 to 7 business days', surcharge: 0 },
+  { id: 'express', label: 'Express', detail: '2 to 3 business days', surcharge: 1200 },
 ];

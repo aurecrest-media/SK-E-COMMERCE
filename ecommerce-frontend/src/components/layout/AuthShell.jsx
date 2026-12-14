@@ -25,7 +25,7 @@ export function AuthShell({ title, description, footer, children }) {
           {!isAuthBackendEnabled && (
             <p className="rounded-field bg-surface-sunken text-content-muted mt-6 px-3.5 py-3 text-xs leading-relaxed">
               This is a mock sign-in. Accounts are stored in your browser&apos;s localStorage in
-              plain text and never leave this device — do not reuse a real password.
+              plain text and never leave this device. Do not reuse a real password.
             </p>
           )}
 

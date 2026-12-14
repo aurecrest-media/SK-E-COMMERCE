@@ -13,7 +13,7 @@ export function RouteError() {
   const error = useRouteError();
 
   const message = isRouteErrorResponse(error)
-    ? `${error.status} — ${error.statusText}`
+    ? `${error.status}: ${error.statusText}`
     : (error?.message ?? 'An unexpected error occurred.');
 
   return (

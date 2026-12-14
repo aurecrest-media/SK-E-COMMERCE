@@ -22,7 +22,7 @@ export function BrandMark({ size = 'md', isInverse = false, className, onClick }
       to={ROUTES.HOME}
       onClick={onClick}
       className={cn('inline-block shrink-0', SIZES[size] ?? SIZES.md, className)}
-      aria-label="SK Envision — home"
+      aria-label="SK Envision home"
     >
       <Image
         name="brand-mark"
