@@ -19,7 +19,7 @@ export function HolidayPair({ maxSavings }) {
   const tiles = [
     {
       key: 'sets',
-      image: 'gift-flatlay',
+      image: 'holiday-hair-roses',
       to: collectionPath('holiday-sets'),
       eyebrow: t('home.holiday.setsEyebrow'),
       title:

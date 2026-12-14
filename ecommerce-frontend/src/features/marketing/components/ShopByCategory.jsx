@@ -1,11 +1,18 @@
 import { Link } from 'react-router-dom';
 import { Image } from '@/components/ui/Image';
+import { cn } from '@/lib/cn';
 import { collectionPath, ROUTES } from '@/lib/constants';
 import { useT } from '@/features/i18n';
 
 /** Four tiles, each a staged shot in the holiday palette, each a curated collection. */
 const TILES = [
-  { slug: 'holiday-sets', label: 'collections.holidaySets', image: 'category-sets' },
+  // Pinned to the top so the set's own title is never cropped off.
+  {
+    slug: 'holiday-sets',
+    label: 'collections.holidaySets',
+    image: 'holiday-skin-set',
+    position: 'object-top',
+  },
   { slug: 'shampoo-conditioner', label: 'collections.hair', image: 'category-hair' },
   { slug: 'skin-care', label: 'collections.skinCare', image: 'category-skin' },
   { slug: 'eyes-lashes', label: 'collections.eyesLashes', image: 'category-lashes' },
@@ -46,7 +53,10 @@ export function ShopByCategory() {
                 alt=""
                 sizes={TILE_SIZES}
                 ratio="aspect-[4/5]"
-                imgClassName="transition-transform duration-1000 ease-out-soft group-hover:scale-[1.04]"
+                imgClassName={cn(
+                  'transition-transform duration-1000 ease-out-soft group-hover:scale-[1.04]',
+                  tile.position,
+                )}
               />
               <span className="bg-surface-raised text-content group-hover:bg-content group-hover:text-content-inverse absolute bottom-4 left-4 rounded-full px-4 py-2 text-[0.6875rem] font-semibold tracking-[0.14em] uppercase shadow-sm transition-colors sm:bottom-6 sm:left-6">
                 {t(tile.label)}

@@ -39,7 +39,7 @@ export default function GiftGuidePage() {
     return [
       {
         id: 'sets',
-        image: 'gift-flatlay',
+        image: 'holiday-hair-roses',
         title: t('giftGuide.sets'),
         products: [...sets, ...data.filter((p) => ['2547', '2394'].includes(p.id))],
       },
@@ -57,7 +57,8 @@ export default function GiftGuidePage() {
       },
       {
         id: 'skin',
-        image: 'category-skin',
+        image: 'holiday-skin-set',
+        position: 'object-top',
         title: t('giftGuide.skin'),
         products: collectionProducts(data, 'skin-care').filter((p) => !setIds.has(p.id)),
       },
@@ -105,10 +106,11 @@ export default function GiftGuidePage() {
             ))}
           </ul>
         </div>
-        <div className="relative min-h-80">
+        {/* 3:2 on phones so the whole lineup shows; beside the text from md up. */}
+        <div className="relative aspect-[3/2] md:aspect-auto md:min-h-80">
           <div className="absolute inset-0">
             <Image
-              name="category-sets"
+              name="holiday-lineup"
               alt=""
               sizes="(min-width: 768px) 50vw, 100vw"
               priority

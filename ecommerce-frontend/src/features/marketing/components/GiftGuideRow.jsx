@@ -13,8 +13,9 @@ import { ProductCard } from '@/features/catalog';
  * @param {string} props.title set on the photo
  * @param {object[]} props.products
  * @param {'left'|'right'} [props.side] which side the photo sits on from lg up
+ * @param {string} [props.position] object-position class, e.g. object-top
  */
-export function GiftGuideRow({ id, image, title, products, side = 'left' }) {
+export function GiftGuideRow({ id, image, title, products, side = 'left', position }) {
   if (products.length === 0) return null;
 
   return (
@@ -35,6 +36,7 @@ export function GiftGuideRow({ id, image, title, products, side = 'left' }) {
           sizes="(min-width: 1024px) 50vw, 100vw"
           ratio="aspect-[4/5] lg:aspect-auto"
           className="lg:h-full"
+          imgClassName={position}
         />
         <span
           aria-hidden="true"

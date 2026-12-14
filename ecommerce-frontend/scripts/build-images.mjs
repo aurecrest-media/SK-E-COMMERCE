@@ -73,7 +73,9 @@ async function encode(entry, src) {
 
   const emitted = [];
   for (const w of widths) {
-    if (w > sw && emitted.length) break; // never upscale, but always emit one size
+    // Never upscale. A source between two sizes also gets its own full width,
+    // so a 1122px photo is served at 1122 and not capped at 800.
+    if (emitted.length && emitted[emitted.length - 1] >= sw) break;
     const target = Math.min(w, sw);
     const file = path.join(OUT, `${entry.name}-${target}.avif`);
     if (!FORCE && fs.existsSync(file)) {

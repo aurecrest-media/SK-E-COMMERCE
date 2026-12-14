@@ -295,6 +295,13 @@ const LOCAL_ART = Object.entries({
   'eye-cream-packshot': 'product', // box and bottle cut from the eye cream's main photo
   'argan-duo-packshot': 'product', // shampoo and conditioner, from their own photos
   'argan-color-duo-packshot': 'product', // shampoo, conditioner and color shampoo, from their own photos
+  // Holiday photos the owner sent Dec 14. Some label text in them is slightly
+  // off, so each product keeps its real packshot first.
+  'holiday-hair-roses': 'product', // shampoo, conditioner and mask with red roses (4:5)
+  'holiday-lineup': 'product', // the full lineup with a gift box (3:2)
+  'holiday-haircare-collection': 'product', // shampoo, conditioner and mask, gold gift box
+  'holiday-color-set': 'product', // shampoo, conditioner and color shampoo (3:2)
+  'holiday-skin-set': 'product', // dark spot cream, wrinkle cream and eye serum
 }).map(([name, kind]) => ({ name, file: `scripts/source-images/${name}.jpg`, kind }));
 for (const e of LOCAL_ART) manifest.push(e);
 
@@ -319,6 +326,13 @@ const GALLERIES = {
     'retinal-eye-lift-3',
     'retinal-eye-lift-4',
     'retinal-eye-lift-6',
+  ],
+  'dark-spot-beauty-package': [
+    'dark-spot-beauty-package-0',
+    'holiday-skin-set',
+    'dark-spot-beauty-package-1',
+    'dark-spot-beauty-package-2',
+    'dark-spot-beauty-package-3',
   ],
   'argan-shampoo-conditioner': [
     'argan-duo-packshot',
@@ -418,7 +432,13 @@ const NEW_PACKAGES = [
     excerpt: 'Argan oil shampoo and conditioner with the protein repair hair mask.',
     category: 'packages',
     categories: ['packages', 'hair-mask'],
-    images: ['hair-care-package-trio', 'argan-duo-packshot', 'repair-hair-mask-0'],
+    images: [
+      'hair-care-package-trio',
+      'holiday-haircare-collection',
+      'holiday-hair-roses',
+      'argan-duo-packshot',
+      'repair-hair-mask-0',
+    ],
     colors: [],
   },
   {
@@ -432,7 +452,12 @@ const NEW_PACKAGES = [
     excerpt: 'Argan oil shampoo and conditioner with the color shampoo in your shade.',
     category: 'packages',
     categories: ['packages', 'color-shampoo-hair'],
-    images: ['argan-color-duo-packshot', 'argan-duo-packshot', 'color-dye-shampoo-0'],
+    images: [
+      'argan-color-duo-packshot',
+      'holiday-color-set',
+      'argan-duo-packshot',
+      'color-dye-shampoo-0',
+    ],
     colors: products.find((p) => p.slug === 'color-dye-shampoo')?.variants.colors ?? [],
   },
 ];

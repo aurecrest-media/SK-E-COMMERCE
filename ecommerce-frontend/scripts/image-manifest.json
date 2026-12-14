@@ -563,5 +563,30 @@
     "name": "argan-color-duo-packshot",
     "file": "scripts/source-images/argan-color-duo-packshot.jpg",
     "kind": "product"
+  },
+  {
+    "name": "holiday-hair-roses",
+    "file": "scripts/source-images/holiday-hair-roses.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "holiday-lineup",
+    "file": "scripts/source-images/holiday-lineup.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "holiday-haircare-collection",
+    "file": "scripts/source-images/holiday-haircare-collection.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "holiday-color-set",
+    "file": "scripts/source-images/holiday-color-set.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "holiday-skin-set",
+    "file": "scripts/source-images/holiday-skin-set.jpg",
+    "kind": "product"
   }
 ]

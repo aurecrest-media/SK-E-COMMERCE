@@ -137,7 +137,7 @@ export function MobileNav({ isOpen, onClose, items }) {
             </span>
           </span>
           <Image
-            name="gift-flatlay"
+            name="holiday-haircare-collection"
             alt=""
             sizes="8rem"
             ratio="aspect-square"

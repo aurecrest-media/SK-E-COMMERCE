@@ -1120,5 +1120,54 @@
       400,
       800
     ]
+  },
+  "holiday-hair-roses": {
+    "width": 1122,
+    "height": 1402,
+    "aspect": 0.8003,
+    "widths": [
+      400,
+      800,
+      1122
+    ]
+  },
+  "holiday-lineup": {
+    "width": 1200,
+    "height": 800,
+    "aspect": 1.5,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "holiday-haircare-collection": {
+    "width": 1200,
+    "height": 1097,
+    "aspect": 1.0942,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "holiday-color-set": {
+    "width": 1200,
+    "height": 800,
+    "aspect": 1.5,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "holiday-skin-set": {
+    "width": 760,
+    "height": 1024,
+    "aspect": 0.7422,
+    "widths": [
+      400,
+      760
+    ]
   }
 }
