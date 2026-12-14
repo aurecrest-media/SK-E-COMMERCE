@@ -18,12 +18,14 @@ const MAX_QTY = 99;
 
 /**
  * @param {{productId: string, qty: number, size?: string|null, color?: string|null}[]} items
- * @param {{promoCode?: string|null, promo?: object|null, shippingMethodId?: string}} options
+ * @param {{promoCode?: string|null, promo?: object|null, shippingMethodId?: string,
+ *          overrides?: Map<string, {price: number, inStock: boolean, active: boolean}>}} options
  *   promo: the definition of a code checked elsewhere (a first-order spin code)
+ *   overrides: live price and stock from the database (edited in /admin)
  */
 export function priceOrder(
   items,
-  { promoCode = null, promo = null, shippingMethodId = 'standard' } = {},
+  { promoCode = null, promo = null, shippingMethodId = 'standard', overrides = null } = {},
 ) {
   if (!Array.isArray(items) || items.length === 0) throw new HttpError(422, 'Your bag is empty.');
   if (items.length > MAX_LINES) throw new HttpError(422, 'Too many items in one order.');
@@ -32,8 +34,13 @@ export function priceOrder(
   }
 
   const lines = items.map((item) => {
-    const product = byId.get(String(item?.productId));
-    if (!product) throw new HttpError(422, 'An item in your bag is no longer available.');
+    const base = byId.get(String(item?.productId));
+    if (!base) throw new HttpError(422, 'An item in your bag is no longer available.');
+    const live = overrides?.get(String(base.id));
+    if (live && (!live.active || !live.inStock)) {
+      throw new HttpError(422, `${base.title} is out of stock. Remove it to continue.`);
+    }
+    const product = live && Number.isFinite(live.price) ? { ...base, price: live.price } : base;
     if (!Number.isFinite(product.price)) {
       throw new HttpError(422, `${product.title} is not available to buy yet.`);
     }

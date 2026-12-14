@@ -165,3 +165,51 @@ export function sendOrderStatus(metric, order, items, site, extra = {}) {
     }),
   ]);
 }
+
+/** Staff who get the new order alert, from STAFF_ALERT_EMAILS (comma separated). */
+export function staffAlertEmails() {
+  return String(process.env.STAFF_ALERT_EMAILS ?? '')
+    .split(/[\s,;]+/)
+    .map((email) => email.trim().toLowerCase())
+    .filter((email) => email.includes('@'));
+}
+
+/**
+ * "Staff New Order" to each staff email once an order is paid, for a Klaviyo
+ * flow that emails them with a button to the order in /admin. Carries only
+ * what packing needs: items, shipping method, the customer's first name and
+ * ship-to city and state. The full address stays behind the admin sign-in.
+ */
+export function sendStaffOrderAlert(order, items, site) {
+  const staff = staffAlertEmails();
+  if (!staff.length) return Promise.resolve();
+  const address = order.shipping_address ?? {};
+  const properties = {
+    OrderId: order.number,
+    Total: dollars(order.total_cents),
+    ItemCount: items.reduce((sum, item) => sum + item.quantity, 0),
+    Items: items.map((item) => ({
+      ProductName: item.title,
+      Quantity: item.quantity,
+      IsGift: item.is_gift,
+      ...(item.size ? { Size: item.size } : {}),
+      ...(item.color ? { Color: item.color } : {}),
+    })),
+    ShippingMethod: order.shipping_method,
+    CustomerFirstName: order.first_name ?? '',
+    ShipToCity: address.city ?? '',
+    ShipToState: address.state ?? '',
+    AdminOrderURL: `${site}/admin/orders/${order.number}`,
+  };
+  return safely(
+    staff.map((email) =>
+      sendEvent({
+        email,
+        metric: 'Staff New Order',
+        properties,
+        value: dollars(order.total_cents),
+        uniqueId: `${order.number}-staff-${email}`,
+      }),
+    ),
+  );
+}

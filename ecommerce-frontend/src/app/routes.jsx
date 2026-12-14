@@ -34,6 +34,7 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 const AdminOrdersPage = lazy(() => import('@/pages/admin/AdminOrdersPage'));
 const AdminOrderPage = lazy(() => import('@/pages/admin/AdminOrderPage'));
 const AdminCustomersPage = lazy(() => import('@/pages/admin/AdminCustomersPage'));
+const AdminProductsPage = lazy(() => import('@/pages/admin/AdminProductsPage'));
 
 /**
  * Shared by the browser router (router.jsx) and build-time rendering
@@ -106,6 +107,7 @@ export const routes = [
           { path: 'orders', element: <AdminOrdersPage /> },
           { path: 'orders/:number', element: <AdminOrderPage /> },
           { path: 'customers', element: <AdminCustomersPage /> },
+          { path: 'products', element: <AdminProductsPage /> },
         ],
       },
     ],

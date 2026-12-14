@@ -9,6 +9,7 @@ import { cn } from '@/lib/cn';
 const TABS = [
   { to: ROUTES.ADMIN_ORDERS, label: 'Orders', end: false },
   { to: ROUTES.ADMIN_CUSTOMERS, label: 'Customers', end: true },
+  { to: ROUTES.ADMIN_PRODUCTS, label: 'Products', end: true },
 ];
 
 /**

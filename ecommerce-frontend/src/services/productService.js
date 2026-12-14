@@ -91,12 +91,49 @@ function request(payload) {
   });
 }
 
+let livePromise = null;
+
+/**
+ * Live price and stock, edited in /admin (see /api/catalog). Fetched once per
+ * visit; if it fails, or while pages are rendered at build time, the catalog
+ * file's values stand.
+ * @returns {Promise<Map<string, {price: number, inStock: boolean, active: boolean}>|null>}
+ */
+function liveOverrides() {
+  if (typeof window === 'undefined' || typeof fetch !== 'function') return Promise.resolve(null);
+  if (!livePromise) {
+    livePromise = fetch('/api/catalog')
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body) =>
+        body?.products ? new Map(body.products.map((row) => [String(row.id), row])) : null,
+      )
+      .catch(() => null);
+  }
+  return livePromise;
+}
+
+/** The catalog file with live price and stock on top. */
+async function catalog() {
+  const live = await liveOverrides();
+  if (!live) return productsData;
+  return productsData.map((product) => {
+    const row = live.get(product.id);
+    if (!row) return product;
+    return {
+      ...product,
+      ...(Number.isFinite(row.price) ? { price: row.price } : {}),
+      // Out of stock (or switched off) reads as sold out everywhere.
+      stock: row.inStock && row.active ? product.stock : 0,
+    };
+  });
+}
+
 /**
  * @param {string} [language] e.g. "fr"; English when omitted
  * @returns {Promise<object[]>} every product in the catalog
  */
-export function getProducts(language) {
-  return request(localizeProducts(productsData, language));
+export async function getProducts(language) {
+  return request(localizeProducts(await catalog(), language));
 }
 
 /**
@@ -117,7 +154,7 @@ export function getBaseProduct(id) {
  * @throws {ServiceError} 404 when no product matches
  */
 export async function getProductBySlug(slug, language) {
-  const products = await request(localizeProducts(productsData, language));
+  const products = await request(localizeProducts(await catalog(), language));
   const product = products.find((p) => p.slug === slug);
   if (!product) throw new ServiceError(`No product found for "${slug}".`, 404);
   // The product page also shows key benefits and how-to-use steps.
@@ -132,7 +169,7 @@ export async function getProductBySlug(slug, language) {
  * @throws {ServiceError} 404 when no product matches
  */
 export async function getProductById(id, language) {
-  const products = await request(localizeProducts(productsData, language));
+  const products = await request(localizeProducts(await catalog(), language));
   const product = products.find((p) => p.id === String(id));
   if (!product) throw new ServiceError(`No product found for id "${id}".`, 404);
   return product;
@@ -152,7 +189,7 @@ export function getCategories(language) {
  * @returns {Promise<object[]>}
  */
 export async function getRelatedProducts(slug, language) {
-  const products = await request(localizeProducts(productsData, language));
+  const products = await request(localizeProducts(await catalog(), language));
   const product = products.find((p) => p.slug === slug);
   return relatedTo(product, products, RELATED_PRODUCT_COUNT);
 }

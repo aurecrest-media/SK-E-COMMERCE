@@ -28,3 +28,16 @@ export async function listAdminCustomers() {
   const { customers } = await apiFetch('/api/admin/customers');
   return customers;
 }
+
+/** @returns {Promise<{products: object[], changes: object[]}>} */
+export function listAdminProducts() {
+  return apiFetch('/api/admin/products');
+}
+
+/**
+ * @param {{id: string, priceCents?: number, inStock?: boolean}} body
+ * @returns {Promise<{products: object[], changes: object[]}>}
+ */
+export function updateAdminProduct(body) {
+  return apiFetch('/api/admin/products', { method: 'PATCH', body });
+}

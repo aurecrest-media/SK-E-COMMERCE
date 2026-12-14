@@ -1,4 +1,11 @@
-export { getAdminOrder, listAdminCustomers, listAdminOrders, shipAdminOrder } from './adminService';
+export {
+  getAdminOrder,
+  listAdminCustomers,
+  listAdminOrders,
+  listAdminProducts,
+  shipAdminOrder,
+  updateAdminProduct,
+} from './adminService';
 export {
   addressLines,
   CARRIERS,

@@ -392,7 +392,7 @@ const NEW_PACKAGES = [
   {
     id: '9001',
     slug: 'argan-repair-package',
-    price: 5995, // cost about $16.50; $76.90 bought separately
+    price: 6495, // cost about $16.50; $76.90 bought separately (John, Dec 14)
     title: 'Argan Repair Package',
     subtitle: 'Shampoo, conditioner & hair mask',
     description:
@@ -406,7 +406,7 @@ const NEW_PACKAGES = [
   {
     id: '9002',
     slug: 'argan-color-package',
-    price: 6495, // cost about $17.50; $79.90 bought separately
+    price: 6995, // cost about $17.50; $79.90 bought separately (John, Dec 14)
     title: 'Argan Color Package',
     subtitle: 'Shampoo, conditioner & color shampoo',
     description:
