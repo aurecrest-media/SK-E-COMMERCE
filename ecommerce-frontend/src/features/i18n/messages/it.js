@@ -459,13 +459,20 @@ export const it = {
   },
   aboutPage: {
     eyebrow: 'La nostra storia',
-    title: 'Bellezza radicata nella natura',
-    intro: 'Cura naturale per capelli e pelle, efficace quanto piacevole.',
+    title: 'Vi presentiamo SK Envision',
+    intro:
+      'Un marchio di cura dei capelli nato in famiglia, dall’amore, dalla qualità e da una visione condivisa: capelli più sani e luminosi.',
     heroAlt: 'Noci di argan, crema e una goccia d’olio su pietra calda',
-    mission:
-      'Crediamo che capelli e pelle splendidi nascano da ingredienti onesti, e che la bellezza clean non debba mai essere un compromesso.',
-    whoEyebrow: 'Chi siamo',
-    whoTitle: 'Pensato per routine vere',
+    mission: 'SK sta per Scott e i suoi figli, i visionari dietro il marchio.',
+    whoEyebrow: 'Perché abbiamo iniziato',
+    whoTitle: 'Da un padre di quattro figli',
+    founder: {
+      p1: 'Siamo felici di presentarvi SK Envision, un marchio premium per la cura dei capelli fondato dalla nostra famiglia, nato dall’amore, dalla qualità e da una visione condivisa: capelli più sani e luminosi.',
+      p2: 'Da padre di quattro figli, so quanto contano integrità, cura e costanza. Sono i valori che abbiamo messo in ogni passo della costruzione di questo marchio.',
+      p3: 'Il nome dice tutto. SK Envision sta per Scott e i miei figli. Sono loro i visionari dietro il marchio, e ogni flacone porta il loro nome.',
+      p4: 'Al centro della nostra missione c’è un obiettivo semplice: prodotti per capelli efficaci che facciano davvero la differenza. Grazie per lasciare che la nostra famiglia faccia parte della vostra routine.',
+      signature: 'Scott, fondatore',
+    },
     whoAlt: 'Una donna con la crema correttiva per macchie SK Envision',
     promiseEyebrow: 'La nostra promessa',
     promiseTitle: 'Clean, gentile ed efficace',

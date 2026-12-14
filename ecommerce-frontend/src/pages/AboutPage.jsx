@@ -26,7 +26,7 @@ const INGREDIENTS = [
  * Editorial split block: a tall image beside an eyebrow, heading and copy.
  * `isReversed` puts the image on the right from lg up.
  */
-function Story({ image, alt, eyebrow, heading, body, isReversed = false }) {
+function Story({ image, alt, eyebrow, heading, body, signature, isReversed = false }) {
   return (
     <section>
       <Container width="wide" className="py-16 lg:py-28">
@@ -44,7 +44,13 @@ function Story({ image, alt, eyebrow, heading, body, isReversed = false }) {
             <p className={`${EYEBROW} text-gold-600`}>{eyebrow}</p>
             <h2 className="font-display text-display-sm sm:text-display mt-5">{heading}</h2>
             <span aria-hidden="true" className="bg-gold-400 mt-6 block h-px w-10" />
-            <p className="text-content-muted mt-6 text-lg leading-relaxed">{body}</p>
+            {/* One paragraph, or a short letter: several paragraphs and a signature. */}
+            <div className="text-content-muted mt-6 space-y-4 text-lg leading-relaxed">
+              {(Array.isArray(body) ? body : [body]).map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              {signature && <p className="font-display text-content text-xl">{signature}</p>}
+            </div>
           </div>
         </div>
       </Container>
@@ -165,7 +171,8 @@ export default function AboutPage() {
         alt={t('aboutPage.whoAlt')}
         eyebrow={t('aboutPage.whoEyebrow')}
         heading={t('aboutPage.whoTitle')}
-        body={about.paragraphs[0]}
+        body={['p1', 'p2', 'p3', 'p4'].map((key) => t(`aboutPage.founder.${key}`))}
+        signature={t('aboutPage.founder.signature')}
       />
 
       {/* Numbers band */}

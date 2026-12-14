@@ -455,13 +455,20 @@ export const vi = {
   },
   aboutPage: {
     eyebrow: 'Câu chuyện của chúng tôi',
-    title: 'Vẻ đẹp bắt nguồn từ thiên nhiên',
-    intro: 'Chăm sóc tóc và da tự nhiên, hiệu quả như chính cảm giác dễ chịu khi dùng.',
+    title: 'Giới thiệu SK Envision',
+    intro:
+      'Thương hiệu chăm sóc tóc do gia đình sáng lập, bắt nguồn từ tình yêu, chất lượng và chung một mong muốn: mái tóc khỏe hơn, rạng rỡ hơn.',
     heroAlt: 'Hạt argan, kem dưỡng và giọt dầu trên nền đá ấm',
-    mission:
-      'Chúng tôi tin rằng mái tóc và làn da đẹp bắt đầu từ những thành phần trung thực, và làm đẹp sạch không bao giờ có nghĩa là chấp nhận kém hơn.',
-    whoEyebrow: 'Chúng tôi là ai',
-    whoTitle: 'Dành cho quy trình thật mỗi ngày',
+    mission: 'SK là Scott và các con, những người truyền cảm hứng cho thương hiệu.',
+    whoEyebrow: 'Vì sao chúng tôi bắt đầu',
+    whoTitle: 'Từ một người cha của bốn con',
+    founder: {
+      p1: 'Chúng tôi rất vui được giới thiệu SK Envision, thương hiệu chăm sóc tóc cao cấp do gia đình chúng tôi sáng lập, bắt nguồn từ tình yêu, chất lượng và chung một mong muốn: mái tóc khỏe hơn, rạng rỡ hơn.',
+      p2: 'Là cha của bốn đứa con, tôi hiểu tầm quan trọng của sự chính trực, tận tâm và bền bỉ. Đó là những giá trị chúng tôi đặt vào từng bước xây dựng thương hiệu này.',
+      p3: 'Cái tên đã nói lên tất cả. SK Envision là Scott và các con của tôi. Các con là những người truyền cảm hứng cho thương hiệu, và mỗi chai sản phẩm đều mang tên các con.',
+      p4: 'Trọng tâm sứ mệnh của chúng tôi là một mục tiêu đơn giản: sản phẩm chăm sóc tóc hiệu quả, thật sự tạo nên khác biệt. Cảm ơn bạn đã để gia đình chúng tôi là một phần trong thói quen chăm sóc của bạn.',
+      signature: 'Scott, nhà sáng lập',
+    },
     whoAlt: 'Người phụ nữ cầm kem trị đốm nâu SK Envision',
     promiseEyebrow: 'Cam kết của chúng tôi',
     promiseTitle: 'Sạch, tử tế và hiệu quả',

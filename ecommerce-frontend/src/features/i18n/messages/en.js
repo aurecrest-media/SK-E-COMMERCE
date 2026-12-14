@@ -459,13 +459,20 @@ export const en = {
   },
   aboutPage: {
     eyebrow: 'Our story',
-    title: 'Beauty, rooted in nature',
-    intro: 'Natural hair and skin care, made to work as well as it feels.',
+    title: 'Introducing SK Envision',
+    intro:
+      'A family founded hair care brand, rooted in love, quality and a shared vision for healthier, more radiant hair.',
     heroAlt: 'Argan nuts, cream and a drop of oil on warm stone',
-    mission:
-      'We believe great hair and skin start with honest ingredients, and that clean beauty should never mean settling for less.',
-    whoEyebrow: 'Who we are',
-    whoTitle: 'Made for real routines',
+    mission: 'SK stands for Scott and his kids, the visionaries behind the brand.',
+    whoEyebrow: 'Why we started',
+    whoTitle: 'From a father of four',
+    founder: {
+      p1: 'We are thrilled to introduce you to SK Envision, a premium hair care brand founded by our family and rooted in love, quality and a shared vision for healthier, more radiant hair.',
+      p2: 'As a father of four, I know the importance of integrity, care and consistency. Those are the values we have poured into every step of building this brand.',
+      p3: 'The name says it all. SK Envision stands for Scott and my kids. They are the visionaries behind the brand, and every bottle carries their name.',
+      p4: 'At the heart of our mission is a simple goal: hair care that is effective and truly makes a difference. Thank you for letting our family be part of your routine.',
+      signature: 'Scott, founder',
+    },
     whoAlt: 'A woman holding SK Envision Dark Spot Corrector cream',
     promiseEyebrow: 'Our promise',
     promiseTitle: 'Clean, kind and made to work',

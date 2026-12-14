@@ -461,13 +461,20 @@ export const fr = {
   },
   aboutPage: {
     eyebrow: 'Notre histoire',
-    title: 'La beauté, ancrée dans la nature',
-    intro: 'Des soins naturels pour les cheveux et la peau, aussi efficaces qu’agréables.',
+    title: 'Découvrez SK Envision',
+    intro:
+      'Une marque de soins capillaires familiale, née de l’amour, de la qualité et d’une vision commune : des cheveux plus sains et plus éclatants.',
     heroAlt: 'Noix d’argan, crème et goutte d’huile sur une pierre chaude',
-    mission:
-      'Nous croyons que de beaux cheveux et une belle peau commencent par des ingrédients honnêtes, et que la beauté clean ne doit jamais être un compromis.',
-    whoEyebrow: 'Qui sommes-nous',
-    whoTitle: 'Pensé pour de vraies routines',
+    mission: 'SK, ce sont Scott et ses enfants, les visionnaires derrière la marque.',
+    whoEyebrow: 'Pourquoi nous avons commencé',
+    whoTitle: 'Un père de quatre enfants',
+    founder: {
+      p1: 'Nous sommes ravis de vous présenter SK Envision, une marque de soins capillaires haut de gamme fondée par notre famille, née de l’amour, de la qualité et d’une vision commune : des cheveux plus sains et plus éclatants.',
+      p2: 'Père de quatre enfants, je sais l’importance de l’intégrité, du soin et de la constance. Ce sont les valeurs que nous avons mises dans chaque étape de la création de cette marque.',
+      p3: 'Le nom dit tout. SK Envision signifie Scott et mes enfants. Ce sont eux les visionnaires derrière la marque, et chaque flacon porte leur nom.',
+      p4: 'Au cœur de notre mission, un objectif simple : des soins capillaires efficaces qui font vraiment la différence. Merci de laisser notre famille faire partie de votre routine.',
+      signature: 'Scott, fondateur',
+    },
     whoAlt: 'Une femme tenant la crème correctrice de taches SK Envision',
     promiseEyebrow: 'Notre promesse',
     promiseTitle: 'Clean, bienveillant et efficace',
