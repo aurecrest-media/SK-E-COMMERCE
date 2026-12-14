@@ -101,14 +101,13 @@ export function MegaMenu({ label, columns, feature, isWide = false }) {
           >
             <div
               className={cn(
-                isWide && 'mx-auto grid max-w-[90rem] gap-10 px-8 py-10',
-                // Link columns, then the feature card. Literal classes so Tailwind keeps them.
-                isWide && columns.length === 2 && 'grid-cols-[1fr_1fr_1.3fr]',
-                isWide && columns.length !== 2 && 'grid-cols-[repeat(3,1fr)_1.3fr]',
+                // Link columns sit together on the left, the feature card on the
+                // right, inside a centered container so nothing drifts to the edges.
+                isWide && 'mx-auto flex max-w-6xl items-start gap-16 px-8 py-12 xl:gap-20',
               )}
             >
               {columns.map((column) => (
-                <div key={column.heading}>
+                <div key={column.heading} className={cn(isWide && 'w-48 shrink-0')}>
                   {isWide && (
                     <p className="text-content-subtle mb-4 text-[0.6875rem] font-semibold tracking-[0.14em] uppercase">
                       {column.heading}
@@ -143,12 +142,12 @@ export function MegaMenu({ label, columns, feature, isWide = false }) {
                 <Link
                   to={feature.to}
                   onClick={close}
-                  className="group rounded-card relative block overflow-hidden"
+                  className="group rounded-card relative ml-auto block w-full max-w-[26rem] overflow-hidden"
                 >
                   <Image
                     name={feature.image}
                     alt=""
-                    sizes="24rem"
+                    sizes="26rem"
                     ratio="aspect-[4/3]"
                     imgClassName="object-[50%_30%] transition-transform duration-700 ease-out-soft group-hover:scale-[1.03]"
                   />
