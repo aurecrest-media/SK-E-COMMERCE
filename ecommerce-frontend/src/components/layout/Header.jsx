@@ -90,13 +90,24 @@ const navLinkClass =
  * right, as on Olaplex. Below `lg` the navigation collapses into the drawer
  * behind the menu button, which sits before the monogram.
  */
+/** "shampoo + conditioner" -> "Shampoo + Conditioner". */
+const toTitleCase = (text) =>
+  text.replace(/(^|\s)([a-z])/g, (_, space, letter) => space + letter.toUpperCase());
+
 export function Header() {
-  const { t } = useT();
+  const { t, language } = useT();
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const { count: wishlistCount } = useWishlist();
 
+  // Menu links read in Title Case in English ("Shampoo + Conditioner"), as
+  // John asked; other languages keep their own capitalization.
+  const menuLabel = (key) => (language === 'en' ? toTitleCase(t(key)) : t(key));
   const translateLinks = (links) =>
-    links.map((link) => ({ ...link, label: t(link.label), badge: link.badge && t(link.badge) }));
+    links.map((link) => ({
+      ...link,
+      label: menuLabel(link.label),
+      badge: link.badge && t(link.badge),
+    }));
   const translateColumns = (columns) =>
     columns.map((column) => ({ heading: t(column.heading), links: translateLinks(column.links) }));
 
@@ -210,7 +221,7 @@ export function Header() {
                       : 'border-content/25 text-content',
                   )}
                 >
-                  {t(link.label)}
+                  {menuLabel(link.label)}
                 </Link>
               </li>
             ))}
@@ -222,12 +233,12 @@ export function Header() {
         isOpen={isMobileNavOpen}
         onClose={() => setIsMobileNavOpen(false)}
         items={[
-          { to: ROUTES.SHOP, label: t('nav.shopAll') },
-          { to: ROUTES.GIFT_GUIDE, label: t('nav.giftGuide'), isHoliday: true },
+          { to: ROUTES.SHOP, label: menuLabel('nav.shopAll') },
+          { to: ROUTES.GIFT_GUIDE, label: menuLabel('nav.giftGuide'), isHoliday: true },
           { label: t('nav.shopByProduct'), links: translateLinks(SHOP_COLUMNS[0].links.slice(1)) },
           { label: t('nav.trending'), links: translateLinks(SHOP_COLUMNS[1].links) },
-          { to: BESTSELLERS.to, label: t(BESTSELLERS.label) },
-          { to: GIFT_FINDER.to, label: t(GIFT_FINDER.label) },
+          { to: BESTSELLERS.to, label: menuLabel(BESTSELLERS.label) },
+          { to: GIFT_FINDER.to, label: menuLabel(GIFT_FINDER.label) },
           { to: WELCOME_OFFER_PATH, label: t('nav.offers') },
           {
             label: t('nav.learn'),

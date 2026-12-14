@@ -3,7 +3,7 @@
     "id": "5091",
     "slug": "dark-spot-beauty-package",
     "title": "Dark Spot Beauty Package",
-    "subtitle": "Our best seller",
+    "subtitle": "Skin care gift set of three",
     "description": "",
     "excerpt": "",
     "price": 14900,
@@ -29,7 +29,7 @@
       "colors": []
     },
     "tags": [],
-    "isBestSeller": true
+    "isBestSeller": false
   },
   {
     "id": "2628",
@@ -100,7 +100,7 @@
       "colors": []
     },
     "tags": [],
-    "isBestSeller": false
+    "isBestSeller": true
   },
   {
     "id": "2547",
@@ -130,7 +130,7 @@
       "colors": []
     },
     "tags": [],
-    "isBestSeller": true
+    "isBestSeller": false
   },
   {
     "id": "2394",
@@ -240,7 +240,7 @@
       ]
     },
     "tags": [],
-    "isBestSeller": false
+    "isBestSeller": true
   },
   {
     "id": "1550",
@@ -347,7 +347,7 @@
       "colors": []
     },
     "tags": [],
-    "isBestSeller": false
+    "isBestSeller": true
   },
   {
     "id": "27",
@@ -415,7 +415,7 @@
       "colors": []
     },
     "tags": [],
-    "isBestSeller": false
+    "isBestSeller": true
   },
   {
     "id": "9001",

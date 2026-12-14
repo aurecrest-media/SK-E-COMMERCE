@@ -61,7 +61,7 @@ const OVERRIDES = {
   5091: {
     slug: 'dark-spot-beauty-package',
     title: 'Dark Spot Beauty Package',
-    subtitle: 'Our best seller',
+    subtitle: 'Skin care gift set of three',
   },
   4824: {
     slug: 'hair-care-package',
@@ -373,7 +373,9 @@ const products = rawProducts
           : [],
       },
       tags: (p.tags || []).map((t) => t.slug),
-      isBestSeller: [5091, 2547].includes(p.id),
+      // The four bestsellers the owner named (Dec 14): shampoo, conditioner,
+      // hair mask and color shampoo.
+      isBestSeller: [2621, 26, 28, 1773].includes(p.id),
     };
   });
 

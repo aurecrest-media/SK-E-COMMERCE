@@ -24,7 +24,7 @@ export const POSTS = [
         sections: [
           {
             heading: 'For the skin-care devotee',
-            body: 'The Dark Spot Beauty Package brings our Dark Spot Collagen Cream together with its routine partners in one box. It is our bestseller for a reason, and it arrives ready to give.',
+            body: 'The Dark Spot Beauty Package brings our Dark Spot Collagen Cream together with its routine partners in one box. It arrives gift boxed and ready to give.',
           },
           {
             heading: 'For the one who loves a lash',
@@ -47,7 +47,7 @@ export const POSTS = [
         sections: [
           {
             heading: 'Pour la passionnée de soins',
-            body: 'Le Dark Spot Beauty Package réunit notre Crème collagène anti-taches et ses alliés de routine dans un seul coffret. Notre best-seller, prêt à offrir.',
+            body: 'Le Dark Spot Beauty Package réunit notre Crème collagène anti-taches et ses alliés de routine dans un seul coffret. Prêt à offrir.',
           },
           {
             heading: 'Pour les amoureuses des cils',
@@ -70,7 +70,7 @@ export const POSTS = [
         sections: [
           {
             heading: 'Para la fan del cuidado de la piel',
-            body: 'El Dark Spot Beauty Package reúne nuestra Crema de colágeno antimanchas y sus aliados de rutina en una sola caja. Nuestro más vendido, listo para regalar.',
+            body: 'El Dark Spot Beauty Package reúne nuestra Crema de colágeno antimanchas y sus aliados de rutina en una sola caja. Listo para regalar.',
           },
           {
             heading: 'Para quien ama sus pestañas',
@@ -93,7 +93,7 @@ export const POSTS = [
         sections: [
           {
             heading: 'Per l’appassionata di skincare',
-            body: 'Il Dark Spot Beauty Package riunisce la nostra Crema al collagene anti-macchie e i suoi alleati in un’unica confezione. Il nostro best seller, pronto da regalare.',
+            body: 'Il Dark Spot Beauty Package riunisce la nostra Crema al collagene anti-macchie e i suoi alleati in un’unica confezione. Pronto da regalare.',
           },
           {
             heading: 'Per chi ama le ciglia',
@@ -116,7 +116,7 @@ export const POSTS = [
         sections: [
           {
             heading: 'Cho người mê chăm sóc da',
-            body: 'Bộ làm đẹp trị đốm nâu gồm Kem collagen trị đốm nâu và các sản phẩm đi kèm trong một hộp. Đây là sản phẩm bán chạy nhất của chúng tôi và đã sẵn sàng để tặng.',
+            body: 'Bộ làm đẹp trị đốm nâu gồm Kem collagen trị đốm nâu và các sản phẩm đi kèm trong một hộp. Bộ quà đã sẵn sàng để tặng.',
           },
           {
             heading: 'Cho người yêu hàng mi',

@@ -167,7 +167,10 @@ export const ANNOUNCEMENTS = [
  * Titles are translation keys under `collections.*`. Order here is menu order.
  */
 export const COLLECTIONS = {
-  bestsellers: { title: 'collections.bestsellers', match: { bestSellers: true } },
+  bestsellers: {
+    title: 'collections.bestsellers',
+    match: { bestSellers: true, ids: ['2621', '26', '28', '1773'] },
+  },
   'holiday-sets': { title: 'collections.holidaySets', match: { category: 'packages' } },
   'shampoo-conditioner': {
     title: 'collections.shampooConditioner',
