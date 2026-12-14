@@ -63,7 +63,14 @@ export function Gallery({ images, title }) {
                     : 'border-transparent opacity-70 hover:opacity-100',
                 )}
               >
-                <Image name={name} alt="" sizes="5rem" ratio="aspect-square" />
+                <Image
+                  name={name}
+                  alt=""
+                  sizes="5rem"
+                  ratio="aspect-square"
+                  fit="contain"
+                  className="bg-white!"
+                />
               </button>
             ))}
           </div>
@@ -83,8 +90,10 @@ export function Gallery({ images, title }) {
         alt={t('product.imageAlt', { title, index: safeIndex + 1, total: images.length })}
         sizes="(min-width: 1024px) 50vw, 100vw"
         ratio="aspect-square"
+        // Whole photo, never cropped: wide shots sit on white instead of being cut at the sides.
+        fit="contain"
         priority
-        className="rounded-panel flex-1"
+        className="rounded-panel flex-1 bg-white!"
       />
     </div>
   );
