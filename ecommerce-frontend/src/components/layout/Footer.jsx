@@ -13,7 +13,6 @@ import {
 import { cn } from '@/lib/cn';
 import { Image } from '@/components/ui/Image';
 import { LanguageSelect, useT } from '@/features/i18n';
-import { isPayPalEnabled } from '@/lib/backend';
 import { Container } from './Container';
 import { PaymentMethods } from './PaymentMethods';
 import { SignUpBand } from './SignUpBand';
@@ -213,8 +212,6 @@ export function Footer() {
           <div className="text-content-inverse/50 space-y-3 text-xs lg:text-right">
             <LanguageSelect tone="inverse" />
             <p>{t('footer.rights', { year: new Date().getFullYear() })}</p>
-            {/* Only while checkout is still the demo; gone once PayPal is set up. */}
-            {!isPayPalEnabled && <p>{t('footer.demo')}</p>}
           </div>
         </div>
       </Container>
