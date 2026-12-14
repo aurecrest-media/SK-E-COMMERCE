@@ -3,7 +3,6 @@ import { Link, NavLink } from 'react-router-dom';
 import { FiHeart, FiMenu, FiSearch } from 'react-icons/fi';
 import { cn } from '@/lib/cn';
 import {
-  categoryPath,
   collectionPath,
   quizPath,
   ROUTES,
@@ -23,9 +22,9 @@ const ICON_LINK =
   'text-content hover:bg-ink-100 relative grid size-10 place-items-center rounded-full transition-colors';
 
 /**
- * The Shop menu, by product type, by hair goal, and what is trending. Labels
- * are translation keys; collections are curated (see COLLECTIONS), hair goals
- * reuse the catalog's own categories.
+ * The Shop menu, by product type and what is trending. Labels are
+ * translation keys; collections are curated (see COLLECTIONS). The hair-goal
+ * column was removed (John, Dec 14).
  */
 const SHOP_COLUMNS = [
   {
@@ -38,16 +37,6 @@ const SHOP_COLUMNS = [
       { to: collectionPath('eyes-lashes'), label: 'collections.eyesLashes' },
       { to: collectionPath('body'), label: 'collections.body' },
       { to: collectionPath('holiday-sets'), label: 'collections.holidaySets' },
-    ],
-  },
-  {
-    heading: 'nav.byHairGoal',
-    links: [
-      { to: categoryPath('hair-mask'), label: 'nav.goalRepair' },
-      { to: categoryPath('hair-serum'), label: 'nav.goalFuller' },
-      { to: collectionPath('shampoo-conditioner'), label: 'nav.goalShine' },
-      { to: categoryPath('color-shampoo-hair'), label: 'nav.goalColour' },
-      { to: categoryPath('lash-brow-serum'), label: 'nav.goalLashes' },
     ],
   },
   {
@@ -236,8 +225,7 @@ export function Header() {
           { to: ROUTES.SHOP, label: t('nav.shopAll') },
           { to: ROUTES.GIFT_GUIDE, label: t('nav.giftGuide'), isHoliday: true },
           { label: t('nav.shopByProduct'), links: translateLinks(SHOP_COLUMNS[0].links.slice(1)) },
-          { label: t('nav.shopByHairGoal'), links: translateLinks(SHOP_COLUMNS[1].links) },
-          { label: t('nav.trending'), links: translateLinks(SHOP_COLUMNS[2].links) },
+          { label: t('nav.trending'), links: translateLinks(SHOP_COLUMNS[1].links) },
           { to: BESTSELLERS.to, label: t(BESTSELLERS.label) },
           { to: GIFT_FINDER.to, label: t(GIFT_FINDER.label) },
           { to: WELCOME_OFFER_PATH, label: t('nav.offers') },

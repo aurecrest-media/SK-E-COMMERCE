@@ -101,8 +101,10 @@ export function MegaMenu({ label, columns, feature, isWide = false }) {
           >
             <div
               className={cn(
-                isWide &&
-                  'mx-auto grid max-w-[90rem] grid-cols-[repeat(3,1fr)_1.3fr] gap-10 px-8 py-10',
+                isWide && 'mx-auto grid max-w-[90rem] gap-10 px-8 py-10',
+                // Link columns, then the feature card. Literal classes so Tailwind keeps them.
+                isWide && columns.length === 2 && 'grid-cols-[1fr_1fr_1.3fr]',
+                isWide && columns.length !== 2 && 'grid-cols-[repeat(3,1fr)_1.3fr]',
               )}
             >
               {columns.map((column) => (
