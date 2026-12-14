@@ -2,6 +2,7 @@ import {
   FREE_SHIPPING_THRESHOLD,
   GIFT_WITH_PURCHASE,
   PROMO_CODES,
+  PROMO_EXCLUDED_CATEGORIES,
   SHIPPING_FLAT_RATE,
   SHIPPING_METHODS,
   TAX_RATE,
@@ -34,25 +35,32 @@ export function subtotalOf(lines) {
 }
 
 /**
- * Resolves a user-entered promo code to its definition.
+ * Resolves a user-entered promo code to its definition. A first-order spin
+ * code is not in PROMO_CODES: pass its definition as `known` (the cart keeps
+ * the one the server issued or looked up).
  * @param {string|null|undefined} code
+ * @param {object|null} [known] a definition already resolved for this code
  * @returns {{code: string, type: string, value: number, label: string}|null}
  */
-export function resolvePromo(code) {
+export function resolvePromo(code, known = null) {
   if (!code) return null;
-  return PROMO_CODES[String(code).trim().toUpperCase()] ?? null;
+  const normalized = String(code).trim().toUpperCase();
+  if (known?.code && known.code.toUpperCase() === normalized) return known;
+  return PROMO_CODES[normalized] ?? null;
 }
 
+/** True when codes may take money off this line (holiday sets are excluded). */
+export const isPromoEligible = (line) =>
+  !(line.product.categories ?? []).some((category) => PROMO_EXCLUDED_CATEGORIES.includes(category));
+
 /**
- * @param {number} subtotal in cents
- * @param {string|null} code
- * @returns {number} discount in cents, never more than the subtotal
+ * @param {number} eligibleSubtotal in cents, excluded lines left out
+ * @param {object|null} promo
+ * @returns {number} discount in cents, never more than the eligible subtotal
  */
-export function discountFor(subtotal, code) {
-  const promo = resolvePromo(code);
-  if (!promo) return 0;
-  const raw = promo.type === 'percent' ? Math.round((subtotal * promo.value) / 100) : promo.value;
-  return Math.min(raw, subtotal);
+export function discountFor(eligibleSubtotal, promo) {
+  if (!promo || promo.type !== 'percent') return 0;
+  return Math.min(Math.round((eligibleSubtotal * promo.value) / 100), eligibleSubtotal);
 }
 
 /**
@@ -79,17 +87,38 @@ export function taxFor(taxableAmount) {
 
 /**
  * The single source of truth for an order's money breakdown.
- * @param {{ lines: PricedLine[], promoCode?: string|null, shippingMethodId?: string }} input
+ *
+ * One code per order. Money-off and free-shipping codes count only items that
+ * are not holiday sets; if none qualify, or a minimum is not met, the code
+ * stays in the bag but takes nothing off, and `promoIssue` says why.
+ *
+ * @param {{ lines: PricedLine[], promoCode?: string|null, promo?: object|null,
+ *           shippingMethodId?: string }} input `promo`: a known definition for promoCode
  * @returns {{subtotal:number, discount:number, shipping:number, tax:number, total:number,
  *            itemCount:number, freeShippingRemaining:number, promo:object|null,
+ *            promoApplies:boolean, promoIssue:'excluded'|'minimum'|null,
  *            giftRemaining:number, isGiftUnlocked:boolean}}
  */
-export function calculateTotals({ lines = [], promoCode = null, shippingMethodId = 'standard' }) {
+export function calculateTotals({
+  lines = [],
+  promoCode = null,
+  promo: knownPromo = null,
+  shippingMethodId = 'standard',
+}) {
   const subtotal = subtotalOf(lines);
-  const discount = discountFor(subtotal, promoCode);
+  const promo = resolvePromo(promoCode, knownPromo);
+  const eligibleSubtotal = subtotalOf(lines.filter(isPromoEligible));
+
+  let promoIssue = null;
+  if (promo && promo.type !== 'gift') {
+    if (eligibleSubtotal === 0 && subtotal > 0) promoIssue = 'excluded';
+    else if (promo.minSubtotal && eligibleSubtotal < promo.minSubtotal) promoIssue = 'minimum';
+  }
+  const promoApplies = Boolean(promo) && !promoIssue;
+
+  const discount = promoApplies ? discountFor(eligibleSubtotal, promo) : 0;
   const afterDiscount = subtotal - discount;
-  const promo = resolvePromo(promoCode);
-  const hasFreeShipping = Boolean(promo?.hasFreeShipping);
+  const hasFreeShipping = promoApplies && Boolean(promo.hasFreeShipping);
   const shipping = shippingFor(afterDiscount, shippingMethodId, hasFreeShipping);
   const tax = taxFor(afterDiscount);
 
@@ -104,7 +133,9 @@ export function calculateTotals({ lines = [], promoCode = null, shippingMethodId
       ? 0
       : Math.max(0, FREE_SHIPPING_THRESHOLD - afterDiscount),
     promo,
-    // Gift with purchase counts the bag before discounts, as Olaplex's does.
+    promoApplies,
+    promoIssue,
+    // Gift with purchase counts the bag before discounts.
     giftRemaining: Math.max(0, GIFT_WITH_PURCHASE.THRESHOLD - subtotal),
     isGiftUnlocked: promo?.type === 'gift' && subtotal >= GIFT_WITH_PURCHASE.THRESHOLD,
   };

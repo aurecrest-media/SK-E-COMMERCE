@@ -18,9 +18,13 @@ const MAX_QTY = 99;
 
 /**
  * @param {{productId: string, qty: number, size?: string|null, color?: string|null}[]} items
- * @param {{promoCode?: string|null, shippingMethodId?: string}} options
+ * @param {{promoCode?: string|null, promo?: object|null, shippingMethodId?: string}} options
+ *   promo: the definition of a code checked elsewhere (a first-order spin code)
  */
-export function priceOrder(items, { promoCode = null, shippingMethodId = 'standard' } = {}) {
+export function priceOrder(
+  items,
+  { promoCode = null, promo = null, shippingMethodId = 'standard' } = {},
+) {
   if (!Array.isArray(items) || items.length === 0) throw new HttpError(422, 'Your bag is empty.');
   if (items.length > MAX_LINES) throw new HttpError(422, 'Too many items in one order.');
   if (!SHIPPING_METHODS.some((method) => method.id === shippingMethodId)) {
@@ -44,7 +48,17 @@ export function priceOrder(items, { promoCode = null, shippingMethodId = 'standa
     };
   });
 
-  const totals = calculateTotals({ lines, promoCode, shippingMethodId });
+  const totals = calculateTotals({ lines, promoCode, promo, shippingMethodId });
+  if (promoCode && !totals.promo) throw new HttpError(422, 'That code is not recognized.');
+  if (totals.promoIssue === 'excluded') {
+    throw new HttpError(422, 'Codes do not apply to holiday sets. Remove the code to continue.');
+  }
+  if (totals.promoIssue === 'minimum') {
+    throw new HttpError(
+      422,
+      `This code needs $${totals.promo.minSubtotal / 100} of eligible items. Holiday sets do not count.`,
+    );
+  }
 
   const orderItems = lines.map(({ product, qty, size, color }) => ({
     product_id: String(product.id),

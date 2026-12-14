@@ -16,21 +16,13 @@ import {
 import { RouteFallback } from '@/components/layout/RouteFallback';
 import { ErrorPanel } from '@/components/ui/ErrorPanel';
 import { Container } from '@/components/layout/Container';
-import {
-  CONTACT,
-  FREE_SHIPPING_THRESHOLD,
-  PROMO_CODES,
-  SHOW_STORE_FINDER,
-  SOCIAL_LINKS,
-  SPIN_WHEEL,
-} from '@/lib/constants';
+import { CONTACT, FREE_SHIPPING_THRESHOLD, SHOW_STORE_FINDER, SOCIAL_LINKS } from '@/lib/constants';
 import { discountPercent, formatCurrency } from '@/lib/formatCurrency';
 import { useT } from '@/features/i18n';
 import { StoresBand } from '@/features/stores';
 import { JournalSection } from '@/features/journal';
 
 const FEATURED_COUNT = 8;
-const WELCOME = PROMO_CODES[SPIN_WHEEL.PROMO_CODE];
 
 /**
  * The homepage: SK Envision's own rotating photos, the offer ticker, gifts,
@@ -89,7 +81,7 @@ export default function HomePage() {
 
   const site = content.data;
   const marquee = [
-    t('home.marquee.welcome', { percent: WELCOME.value, code: WELCOME.code }),
+    t('home.marquee.welcome'),
     t('announcements.freeShipping', {
       amount: formatCurrency(FREE_SHIPPING_THRESHOLD, { compact: true }),
     }),

@@ -3,12 +3,13 @@ import { CartContext } from './CartContext';
 
 /**
  * @returns {{
- *   items: object[], promoCode: string|null, itemCount: number, isDrawerOpen: boolean,
+ *   items: object[], promoCode: string|null, promo: object|null, itemCount: number,
+ *   isDrawerOpen: boolean,
  *   addItem: (product: object, options?: object) => void,
  *   setQty: (lineId: string, qty: number) => void,
  *   removeItem: (lineId: string) => void,
  *   clearCart: () => void,
- *   applyPromo: (code: string) => {ok: boolean, message: string},
+ *   applyPromo: (codeOrPromo: string|object) => Promise<{ok: boolean, message: string}>,
  *   removePromo: () => void,
  *   openDrawer: () => void, closeDrawer: () => void,
  * }}

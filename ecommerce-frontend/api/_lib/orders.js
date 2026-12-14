@@ -2,6 +2,7 @@ import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { sendPlacedOrder } from './klaviyo.js';
 import { completedCapture } from './paypal.js';
 import { productById } from './pricing.js';
+import { markRedeemed } from './spinCodes.js';
 import { check, db } from './supabase.js';
 
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no I/O/0/1
@@ -116,6 +117,7 @@ export async function markPaid(order, paypalOrder, site) {
   const didPay = updated.length > 0;
   if (didPay) {
     check(await db().rpc('decrement_stock', { p_order_id: order.id }));
+    await markRedeemed(fresh);
     await sendPlacedOrder(fresh, items, site);
   }
   return { order: fresh, items, didPay };

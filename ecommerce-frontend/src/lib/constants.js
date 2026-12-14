@@ -77,9 +77,6 @@ export const SHIPPING_FLAT_RATE = 690; // $6.90
 export const TAX_RATE = 0.0875; // 8.75%, Fountain Valley CA (CDTFA, effective Oct 1, 2026)
 
 export const PROMO_CODES = {
-  SKGLOW10: { code: 'SKGLOW10', type: 'percent', value: 10, label: '10% off your order' },
-  WELCOME25: { code: 'WELCOME25', type: 'percent', value: 25, label: '25% off your first order' },
-  // Unlocked by finishing a quiz and leaving an email.
   // Gift with purchase: no money off, the GIFT_WITH_PURCHASE products ride along free.
   SKGIFT: {
     code: 'SKGIFT',
@@ -87,6 +84,7 @@ export const PROMO_CODES = {
     value: 0,
     label: 'Free gift with orders over $100',
   },
+  // Unlocked by finishing a quiz and leaving an email.
   QUIZ15: {
     code: 'QUIZ15',
     type: 'percent',
@@ -95,6 +93,12 @@ export const PROMO_CODES = {
     hasFreeShipping: true,
   },
 };
+
+/**
+ * Codes never take money off these categories: the holiday sets are already
+ * priced as deals (John, Dec 14). A bag of only sets cannot use a code.
+ */
+export const PROMO_EXCLUDED_CATEGORIES = ['packages'];
 
 /**
  * Gift with purchase, shown as a progress bar in the cart. Once the bag
@@ -112,19 +116,70 @@ export const QUIZ_PROMO_CODE = 'QUIZ15';
 
 /* ---------------------------- spin wheel ---------------------------- */
 /**
- * Welcome-offer wheel. The segments are what the wheel shows; every spin
- * lands on WIN_INDEX, so every shopper gets the same offer and the code the
- * popup applies always matches where the wheel stops.
+ * First-order welcome wheel (John, Dec 14). The shopper enters an email, the
+ * server draws a prize by WEIGHT (out of 100) and issues a unique code for
+ * that email: one per email, single use, first order only, CODE_TTL_HOURS to
+ * use it. The wheel then lands on a slice for that prize. Average discount
+ * works out near 12%.
  */
+export const SPIN_PRIZES = {
+  pct10: { percentOff: 10, weight: 45, short: '10% off', label: '10% off your first order' },
+  freeship: {
+    freeShipping: true,
+    weight: 30,
+    short: 'free shipping',
+    label: 'Free shipping on your first order',
+  },
+  pct15: { percentOff: 15, weight: 20, short: '15% off', label: '15% off your first order' },
+  pct20: {
+    percentOff: 20,
+    minSubtotal: 5000, // $50.00 of eligible items
+    weight: 5,
+    short: '20% off',
+    label: '20% off your first order of $50 or more',
+  },
+};
+
 export const SPIN_WHEEL = {
-  SEGMENTS: ['5%', '10%', '15%', '20%', '25%', '10%', '15%', '20%'],
-  WIN_INDEX: 4,
-  PROMO_CODE: 'WELCOME25',
+  /** What the wheel shows, clockwise from the top. `prize` keys SPIN_PRIZES. */
+  SEGMENTS: [
+    { label: '10%', prize: 'pct10' },
+    { label: 'FREE SHIP', prize: 'freeship' },
+    { label: '15%', prize: 'pct15' },
+    { label: '10%', prize: 'pct10' },
+    { label: '20%', prize: 'pct20' },
+    { label: 'FREE SHIP', prize: 'freeship' },
+    { label: '15%', prize: 'pct15' },
+    { label: '10%', prize: 'pct10' },
+  ],
+  CODE_TTL_HOURS: 72,
   /** First visit only, and not until the shopper has had a look around. */
   OPEN_DELAY_MS: 8000,
   SPIN_DURATION_S: 5.5,
   FULL_TURNS: 5,
 };
+
+/**
+ * The promo definition the cart and the server price with, from a spin code
+ * row or API answer ({code, prize, expiresAt}).
+ * @returns {object|null}
+ */
+export function spinPromo({ code, prize, expiresAt } = {}) {
+  const def = SPIN_PRIZES[prize];
+  if (!code || !def) return null;
+  return {
+    code,
+    prize,
+    type: def.percentOff ? 'percent' : 'shipping',
+    value: def.percentOff ?? 0,
+    hasFreeShipping: Boolean(def.freeShipping),
+    minSubtotal: def.minSubtotal ?? 0,
+    label: def.label,
+    short: def.short,
+    isFirstOrder: true,
+    expiresAt: expiresAt ?? null,
+  };
+}
 
 /* ------------------------------ contact ----------------------------- */
 /** Business contact details, as listed on skenvisiontime.com's footer. */
@@ -155,7 +210,6 @@ export const SOCIAL_LINKS = [
  */
 export const ANNOUNCEMENTS = [
   { key: 'announcements.freeShipping', values: { amount: `$${FREE_SHIPPING_THRESHOLD / 100}` } },
-  { key: 'announcements.promo', values: { code: PROMO_CODES.SKGLOW10.code } },
   { key: 'announcements.natural' },
 ];
 

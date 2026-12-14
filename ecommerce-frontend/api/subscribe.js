@@ -1,3 +1,5 @@
+import { subscribeProfile } from './_lib/klaviyoProfile.js';
+
 /**
  * POST /api/subscribe — adds one email to SK Envision's Klaviyo email list.
  *
@@ -10,8 +12,6 @@
  * Body: { email: string, firstName?: string, source?: string }
  */
 
-const KLAVIYO_API = 'https://a.klaviyo.com/api';
-const KLAVIYO_REVISION = '2025-01-15';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_FIELD = 200;
 
@@ -38,9 +38,7 @@ export default async function handler(req, res) {
     return send(res, 405, { error: 'Method not allowed' });
   }
 
-  const apiKey = process.env.KLAVIYO_PRIVATE_API_KEY;
-  const listId = process.env.KLAVIYO_LIST_ID;
-  if (!apiKey || !listId) {
+  if (!process.env.KLAVIYO_PRIVATE_API_KEY || !process.env.KLAVIYO_LIST_ID) {
     return send(res, 503, { error: 'Email signups are not configured yet.' });
   }
 
@@ -58,60 +56,9 @@ export default async function handler(req, res) {
   const firstName = clean(body.firstName);
   const source = clean(body.source) || 'Website';
 
-  const headers = {
-    Authorization: `Klaviyo-API-Key ${apiKey}`,
-    revision: KLAVIYO_REVISION,
-    accept: 'application/vnd.api+json',
-    'content-type': 'application/vnd.api+json',
-  };
-
   try {
-    // Subscribe with explicit email marketing consent and add to the list.
-    const subscribe = await fetch(`${KLAVIYO_API}/profile-subscription-bulk-create-jobs`, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
-        data: {
-          type: 'profile-subscription-bulk-create-job',
-          attributes: {
-            custom_source: `SK Envision site: ${source}`,
-            profiles: {
-              data: [
-                {
-                  type: 'profile',
-                  attributes: {
-                    email,
-                    subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } },
-                  },
-                },
-              ],
-            },
-          },
-          relationships: { list: { data: { type: 'list', id: listId } } },
-        },
-      }),
-    });
-
-    if (!subscribe.ok) {
-      console.error('Klaviyo subscribe failed', subscribe.status, await subscribe.text());
-      return send(res, 502, { error: 'Could not sign you up right now.' });
-    }
-
-    // The subscribe job only takes email and consent; set the name separately.
-    if (firstName) {
-      const profile = await fetch(`${KLAVIYO_API}/profile-import`, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({
-          data: {
-            type: 'profile',
-            attributes: { email, first_name: firstName, properties: { signup_source: source } },
-          },
-        }),
-      });
-      if (!profile.ok) console.error('Klaviyo profile update failed', profile.status);
-    }
-
+    const result = await subscribeProfile({ email, firstName, source });
+    if (result === 'failed') return send(res, 502, { error: 'Could not sign you up right now.' });
     return send(res, 202, { ok: true });
   } catch (error) {
     console.error('Klaviyo request error', error);

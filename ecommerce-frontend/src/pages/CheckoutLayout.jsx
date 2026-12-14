@@ -95,7 +95,7 @@ export default function CheckoutLayout() {
     setSubmitError(null);
     const { paypalOrderId } = await startPayPalCheckout({
       items: items.map(({ productId, qty, size, color }) => ({ productId, qty, size, color })),
-      promoCode: totals.promo?.code ?? null,
+      promoCode: totals.promoApplies ? totals.promo.code : null,
       shippingMethodId: form.shippingMethodId,
       shipping: form.shipping,
     }).catch((err) => {
@@ -143,7 +143,7 @@ export default function CheckoutLayout() {
         shipping: form.shipping,
         payment: form.payment,
         shippingMethodId: form.shippingMethodId,
-        promoCode: totals.promo?.code ?? null,
+        promoCode: totals.promoApplies ? totals.promo.code : null,
       });
 
       setPlacedOrderId(order.id);

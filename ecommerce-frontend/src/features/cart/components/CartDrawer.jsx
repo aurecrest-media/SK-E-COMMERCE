@@ -95,16 +95,16 @@ function DrawerLine({ product, price, qty, onQty, onRemove, removeLabel, onNavig
 }
 
 /** Discount code pill with Apply inside it, then the applied code as a chip. */
-function DiscountCode({ promo }) {
+function DiscountCode({ promo, issue }) {
   const { applyPromo, removePromo } = useCart();
   const { t } = useT();
   const [code, setCode] = useState('');
   const [feedback, setFeedback] = useState(null);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     if (!code.trim()) return;
-    const result = applyPromo(code);
+    const result = await applyPromo(code);
     setFeedback(result.ok ? null : result.message);
     if (result.ok) setCode('');
   };
@@ -157,6 +157,13 @@ function DiscountCode({ promo }) {
             <FiX aria-hidden="true" className="size-3.5" />
           </button>
         </span>
+      )}
+      {promo && issue && (
+        <p className="text-content-muted px-1 pt-1.5 text-xs">
+          {issue === 'excluded'
+            ? t('cart.promoExcluded')
+            : t('cart.promoMinimum', { amount: formatCurrency(promo.minSubtotal) })}
+        </p>
       )}
     </div>
   );
@@ -231,7 +238,7 @@ export function CartDrawer() {
       footer={
         hasLines && (
           <div className="space-y-4">
-            <DiscountCode promo={totals.promo} />
+            <DiscountCode promo={totals.promo} issue={totals.promoIssue} />
             <Button to={ROUTES.CHECKOUT} size="lg" isFullWidth onClick={closeDrawer}>
               {t('cart.checkout')}
               <span aria-hidden="true" className="mx-2.5">

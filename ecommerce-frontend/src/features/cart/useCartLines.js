@@ -19,7 +19,7 @@ import { useT } from '@/features/i18n';
  *   gifts: free gift-with-purchase products, once unlocked
  */
 export function useCartLines({ shippingMethodId = 'standard' } = {}) {
-  const { items, promoCode } = useCart();
+  const { items, promoCode, promo } = useCart();
   const { language } = useT();
   const fetchProducts = useCallback(() => getProducts(language), [language]);
   const { data, loading, error } = useAsync(fetchProducts);
@@ -27,8 +27,8 @@ export function useCartLines({ shippingMethodId = 'standard' } = {}) {
   const lines = useMemo(() => toPricedLines(items, data ?? []), [items, data]);
 
   const totals = useMemo(
-    () => calculateTotals({ lines, promoCode, shippingMethodId }),
-    [lines, promoCode, shippingMethodId],
+    () => calculateTotals({ lines, promoCode, promo, shippingMethodId }),
+    [lines, promoCode, promo, shippingMethodId],
   );
 
   const gifts = useMemo(

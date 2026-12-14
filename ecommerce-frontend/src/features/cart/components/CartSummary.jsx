@@ -29,7 +29,8 @@ function Row({ label, value, tone = 'default' }) {
  * @param {boolean} [props.hasShippingEstimate] label shipping as an estimate
  */
 export function CartSummary({ totals, hasShippingEstimate = true }) {
-  const { subtotal, discount, shipping, tax, total, promo, freeShippingRemaining } = totals;
+  const { subtotal, discount, shipping, tax, total, promo, promoIssue, freeShippingRemaining } =
+    totals;
 
   return (
     <div className="space-y-3">
@@ -52,6 +53,14 @@ export function CartSummary({ totals, hasShippingEstimate = true }) {
 
         <Row label="Tax" value={formatCurrency(tax)} />
       </dl>
+
+      {promo && promoIssue && (
+        <p className="rounded-field bg-surface-sunken text-content-muted px-3.5 py-2.5 text-xs">
+          {promoIssue === 'excluded'
+            ? `${promo.code} does not apply to holiday sets.`
+            : `${promo.code} needs ${formatCurrency(promo.minSubtotal)} of eligible items. Holiday sets do not count.`}
+        </p>
+      )}
 
       {freeShippingRemaining > 0 && subtotal > 0 && (
         <p className="rounded-field bg-surface-brand text-brand-700 px-3.5 py-2.5 text-xs">

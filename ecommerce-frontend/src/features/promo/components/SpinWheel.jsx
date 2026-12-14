@@ -25,7 +25,7 @@ const SEGMENT_COLOURS = [
   { fill: '#6b3553', ink: LIGHT_INK }, // plum
   { fill: '#dba644', ink: DARK_INK }, // mustard
   { fill: '#a94a28', ink: LIGHT_INK }, // terracotta
-  { fill: 'url(#spin-wheel-gold)', ink: DARK_INK }, // gold, the winning slice
+  { fill: 'url(#spin-wheel-gold)', ink: DARK_INK }, // gold, the rare 20% slice
   { fill: '#7a2e3b', ink: LIGHT_INK }, // wine
   { fill: '#e4aaa0', ink: DARK_INK }, // dusty rose
   { fill: '#5a3a2e', ink: LIGHT_INK }, // cocoa
@@ -45,11 +45,15 @@ function slicePath(startDeg, endDeg) {
 }
 
 /**
- * Final rotation that parks the winning slice under the pointer at the top,
- * after a few full turns for the drama.
+ * Final rotation that parks the given slice under the pointer at the top,
+ * after a few full turns for the drama, a little off centre so it looks like
+ * a real stop.
+ * @param {number} index
  */
-export const WIN_ROTATION =
-  SPIN_WHEEL.FULL_TURNS * 360 + (360 - (SPIN_WHEEL.WIN_INDEX * SLICE + SLICE / 2));
+function rotationFor(index) {
+  const wobble = (Math.random() - 0.5) * SLICE * 0.5;
+  return SPIN_WHEEL.FULL_TURNS * 360 + (360 - (index * SLICE + SLICE / 2)) + wobble;
+}
 
 /**
  * Starts briskly and spends most of its time slowing down, the way a real
@@ -68,9 +72,10 @@ const SPIN_EASING = 'cubic-bezier(0.3, 0.05, 0.12, 1)';
  *
  * @param {object} props
  * @param {boolean} props.isSpinning
+ * @param {number} props.winIndex the slice to land on (the server picked the prize)
  * @param {() => void} props.onSpinEnd
  */
-export function SpinWheel({ isSpinning, onSpinEnd }) {
+export function SpinWheel({ isSpinning, winIndex = 0, onSpinEnd }) {
   const discRef = useRef(null);
   const onSpinEndRef = useRef(onSpinEnd);
 
@@ -82,7 +87,7 @@ export function SpinWheel({ isSpinning, onSpinEnd }) {
     const disc = discRef.current;
     if (!isSpinning || !disc) return undefined;
 
-    const finalTransform = `rotate(${WIN_ROTATION}deg)`;
+    const finalTransform = `rotate(${rotationFor(winIndex)}deg)`;
     if (typeof disc.animate !== 'function') {
       disc.style.transform = finalTransform;
       onSpinEndRef.current();
@@ -101,7 +106,7 @@ export function SpinWheel({ isSpinning, onSpinEnd }) {
     return () => {
       animation.onfinish = null;
     };
-  }, [isSpinning]);
+  }, [isSpinning, winIndex]);
 
   return (
     <div className="relative mx-auto w-full max-w-[18rem]">
@@ -174,7 +179,7 @@ export function SpinWheel({ isSpinning, onSpinEnd }) {
                 <stop offset="1" stopColor="oklch(0.66 0.12 72)" />
               </linearGradient>
             </defs>
-            {SPIN_WHEEL.SEGMENTS.map((label, index) => {
+            {SPIN_WHEEL.SEGMENTS.map(({ label }, index) => {
               const start = index * SLICE;
               const middle = start + SLICE / 2;
               const [lx, ly] = pointAt(middle, LABEL_RADIUS);
@@ -192,7 +197,7 @@ export function SpinWheel({ isSpinning, onSpinEnd }) {
                     x={lx}
                     y={ly}
                     fill={colour.ink}
-                    fontSize="18"
+                    fontSize={label.includes(' ') ? 12 : 18}
                     fontWeight="500"
                     letterSpacing="0.04em"
                     textAnchor="middle"
@@ -200,7 +205,13 @@ export function SpinWheel({ isSpinning, onSpinEnd }) {
                     transform={`rotate(${middle} ${lx} ${ly})`}
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
-                    {label}
+                    {label.includes(' ')
+                      ? label.split(' ').map((word, line) => (
+                          <tspan key={word} x={lx} dy={line === 0 ? '-0.55em' : '1.15em'}>
+                            {word}
+                          </tspan>
+                        ))
+                      : label}
                   </text>
                 </g>
               );

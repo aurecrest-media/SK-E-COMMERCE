@@ -19,10 +19,10 @@
  *
  * Plain JavaScript with relative imports so Node can load it at build time.
  */
-import { CONTACT, PROMO_CODES, SHIPPING_METHODS } from '../lib/constants.js';
+import { CONTACT, SHIPPING_METHODS, SPIN_WHEEL } from '../lib/constants.js';
 
 /** Shown at the top of every policy. Change it whenever a policy changes. */
-export const POLICY_UPDATED = 'November 11, 2026';
+export const POLICY_UPDATED = 'December 14, 2026';
 
 /** Days a shopper has to start a return, counted from delivery. */
 export const RETURN_WINDOW_DAYS = 30;
@@ -35,7 +35,6 @@ const express = SHIPPING_METHODS.find((m) => m.id === 'express');
 const ADDRESS = CONTACT.ADDRESS_LINES.join(', ');
 const EMAIL = CONTACT.EMAIL;
 const PHONE = CONTACT.PHONE;
-const WELCOME = PROMO_CODES.WELCOME25;
 
 /**
  * A section is a heading plus blocks. A block is a paragraph string,
@@ -429,7 +428,7 @@ const privacy = {
         { subheading: 'Submitting a request' },
         `To submit a request, email ${EMAIL} with the subject line "California Privacy Request" or call ${PHONE}. To protect your information, we verify requests by matching the information you provide with our records, typically by confirming the email address associated with your orders. We will respond within 45 days, or notify you if we need up to an additional 45 days. You may use an authorized agent to submit a request on your behalf; we will require written proof of the agent's authorization and may ask you to verify your identity directly with us.`,
         { subheading: 'Notice of financial incentive' },
-        `We offer discounts, such as ${WELCOME.label.toLowerCase()}, to customers who sign up for our emails or text messages or who provide their email address when completing our gift finder quiz. In exchange, we collect your email address or mobile phone number and, where applicable, your quiz answers. Participation is voluntary, and you may withdraw at any time by unsubscribing or replying STOP; you keep any discount already redeemed. We estimate the value of your personal information to be approximately equal to the value of the discount offered, based on the expected purchases of subscribers and the cost of the offer.`,
+        `We offer discounts, such as a first-order welcome offer won on our spin wheel (10%, 15% or 20% off, or free shipping), to customers who sign up for our emails or text messages or who provide their email address when completing our gift finder quiz. In exchange, we collect your email address or mobile phone number and, where applicable, your quiz answers. Participation is voluntary, and you may withdraw at any time by unsubscribing or replying STOP; you keep any discount already redeemed. We estimate the value of your personal information to be approximately equal to the value of the discount offered, based on the expected purchases of subscribers and the cost of the offer.`,
         { subheading: 'Shine the Light' },
         `California Civil Code section 1798.83 permits California residents to request, once per year, information about the personal information we disclosed to third parties for their own direct marketing purposes. SK Envision does not disclose personal information to third parties for their own direct marketing purposes. You may submit a request to ${EMAIL}.`,
       ],
@@ -526,7 +525,7 @@ const terms = {
     {
       heading: 'Section 7 - Promotions and discount codes',
       blocks: [
-        `Unless otherwise stated, discount codes are limited to one per order, cannot be combined with other offers, have no cash value, cannot be applied to previous orders and apply to merchandise only, excluding shipping and taxes. ${WELCOME.code} provides ${WELCOME.value}% off a customer's first order and may be used once per customer. Each promotion is subject to the dates and conditions stated with the offer. We reserve the right to modify or end any promotion at any time and to cancel orders that misuse a promotion.`,
+        `Unless otherwise stated, discount codes are limited to one per order, cannot be combined with other offers, have no cash value, cannot be applied to previous orders and apply to merchandise only, excluding shipping and taxes. Welcome codes from our spin wheel are issued one per email address, are valid only on the first order placed with that email address, may be used once and expire ${SPIN_WHEEL.CODE_TTL_HOURS} hours after they are issued. The prize is drawn at random: most spins win 10% off or free shipping, some win 15% off, and a few win 20% off orders of $50 or more. Discount codes do not apply to holiday sets and packages, which are already priced as sets. Each promotion is subject to the dates and conditions stated with the offer. We reserve the right to modify or end any promotion at any time and to cancel orders that misuse a promotion.`,
       ],
     },
     {

@@ -91,8 +91,14 @@ const navLinkClass =
  * behind the menu button, which sits before the monogram.
  */
 /** "shampoo + conditioner" -> "Shampoo + Conditioner". */
+const MINOR_WORDS = new Set(['a', 'an', 'and', 'for', 'of', 'on', 'or', 'the', 'to']);
 const toTitleCase = (text) =>
-  text.replace(/(^|\s)([a-z])/g, (_, space, letter) => space + letter.toUpperCase());
+  text
+    .split(' ')
+    .map((word, index) =>
+      index > 0 && MINOR_WORDS.has(word) ? word : word.charAt(0).toUpperCase() + word.slice(1),
+    )
+    .join(' ');
 
 export function Header() {
   const { t, language } = useT();

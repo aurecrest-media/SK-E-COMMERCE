@@ -123,7 +123,10 @@
     "5091": { "title": "Bộ làm đẹp trị đốm nâu", "subtitle": "Bộ ba chăm sóc da, đóng hộp quà" },
     "2628": { "title": "Bộ dầu gội & dầu xả Argan Oil", "subtitle": "Cho mái tóc suôn mượt" },
     "2621": { "title": "Dầu gội Argan Oil", "subtitle": "Mọi loại tóc" },
-    "2547": { "title": "Serum dưỡng mi và lông mày collagen", "subtitle": "Mi và lông mày trông dày hơn" },
+    "2547": {
+      "title": "Serum dưỡng mi và lông mày collagen",
+      "subtitle": "Mi và lông mày trông dày hơn"
+    },
     "2394": {
       "title": "Kem tái tạo vùng mắt SK Envision",
       "subtitle": "Kem dưỡng mắt nhẹ hằng ngày"

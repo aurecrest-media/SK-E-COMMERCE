@@ -7,11 +7,12 @@ import { getLineId } from '@/lib/cartLine';
  * stale number sitting in localStorage.
  *
  * @typedef {{productId: string, size: string|null, color: string|null, qty: number}} CartItem
- * @typedef {{items: CartItem[], promoCode: string|null}} CartState
+ * @typedef {{items: CartItem[], promoCode: string|null, promo: object|null}} CartState
+ * promo: the definition of a first-order welcome code (fixed codes resolve from constants)
  */
 
 /** @type {CartState} */
-export const initialCartState = { items: [], promoCode: null };
+export const initialCartState = { items: [], promoCode: null, promo: null };
 
 const MAX_QTY_PER_LINE = 99;
 
@@ -32,7 +33,11 @@ export function cartReducer(state, action) {
   switch (action.type) {
     case 'HYDRATE': {
       const items = Array.isArray(action.payload?.items) ? action.payload.items.map(normalise) : [];
-      return { items, promoCode: action.payload?.promoCode ?? null };
+      return {
+        items,
+        promoCode: action.payload?.promoCode ?? null,
+        promo: action.payload?.promo ?? null,
+      };
     }
 
     case 'ADD_ITEM': {
@@ -72,10 +77,10 @@ export function cartReducer(state, action) {
       };
 
     case 'APPLY_PROMO':
-      return { ...state, promoCode: action.payload.code };
+      return { ...state, promoCode: action.payload.code, promo: action.payload.promo ?? null };
 
     case 'REMOVE_PROMO':
-      return { ...state, promoCode: null };
+      return { ...state, promoCode: null, promo: null };
 
     case 'CLEAR':
       return initialCartState;

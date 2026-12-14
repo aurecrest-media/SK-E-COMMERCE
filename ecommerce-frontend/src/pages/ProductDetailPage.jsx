@@ -9,7 +9,7 @@ import { Container } from '@/components/layout/Container';
 import { PageShell } from '@/components/layout/PageShell';
 import { useAsync } from '@/hooks/useAsync';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { FREE_SHIPPING_THRESHOLD, PROMO_CODES, ROUTES, SPIN_WHEEL } from '@/lib/constants';
+import { FREE_SHIPPING_THRESHOLD, ROUTES } from '@/lib/constants';
 import { discountPercent, formatCurrency } from '@/lib/formatCurrency';
 import { primaryImage } from '@/lib/productImage';
 import { breadcrumbLd, productLd } from '@/lib/seo';
@@ -19,8 +19,6 @@ import { getProductBySlug, getProducts } from '@/services/productService';
 import { Gallery, ProductPurchasePanel, ProductReviews, RelatedProducts } from '@/features/catalog';
 import { useT } from '@/features/i18n';
 import { OfferMarquee, ShopTheLook } from '@/features/marketing';
-
-const WELCOME = PROMO_CODES[SPIN_WHEEL.PROMO_CODE];
 
 /** Two-column placeholder matching the loaded layout. */
 function DetailSkeleton() {
@@ -124,7 +122,7 @@ export default function ProductDetailPage() {
     t('announcements.freeShipping', {
       amount: formatCurrency(FREE_SHIPPING_THRESHOLD, { compact: true }),
     }),
-    t('home.marquee.welcome', { percent: WELCOME.value, code: WELCOME.code }),
+    t('home.marquee.welcome'),
   ].filter(Boolean);
 
   return (

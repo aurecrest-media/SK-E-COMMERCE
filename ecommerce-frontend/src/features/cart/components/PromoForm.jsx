@@ -16,10 +16,10 @@ export function PromoForm({ promo }) {
   const [code, setCode] = useState('');
   const [feedback, setFeedback] = useState(null);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     if (!code.trim()) return;
-    const result = applyPromo(code);
+    const result = await applyPromo(code);
     setFeedback(result);
     if (result.ok) setCode('');
   };
@@ -29,7 +29,7 @@ export function PromoForm({ promo }) {
       <div className="rounded-field bg-success-50 flex items-center justify-between gap-3 px-3.5 py-2.5">
         <p className="text-success-600 flex items-center gap-2 text-sm font-medium">
           <FiTag aria-hidden="true" className="size-4" />
-          {promo.code} — {promo.label}
+          {promo.code}: {promo.label}
         </p>
         <button
           type="button"
@@ -56,7 +56,7 @@ export function PromoForm({ promo }) {
           id="promo-code"
           value={code}
           onChange={(event) => setCode(event.target.value.toUpperCase())}
-          placeholder="SKGLOW10"
+          placeholder="Enter code"
           autoComplete="off"
           aria-describedby="promo-feedback"
           className="flex-1 uppercase"
@@ -72,7 +72,7 @@ export function PromoForm({ promo }) {
           feedback?.ok === false ? 'text-danger-600 text-xs' : 'text-content-subtle text-xs'
         }
       >
-        {feedback ? feedback.message : 'Try SKGLOW10 for 10% off.'}
+        {feedback ? feedback.message : 'One code per order. Codes do not apply to holiday sets.'}
       </p>
     </form>
   );

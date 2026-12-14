@@ -2,6 +2,7 @@ import { bearerToken, HttpError, readJson, route, send } from '../_lib/http.js';
 import { newOrderNumber, newViewToken } from '../_lib/orders.js';
 import { createPayPalOrder } from '../_lib/paypal.js';
 import { priceOrder } from '../_lib/pricing.js';
+import { isSpinCode, promoForCheckout } from '../_lib/spinCodes.js';
 import { check, db, userFromToken } from '../_lib/supabase.js';
 import { toStateCode } from '../_lib/usStates.js';
 
@@ -48,10 +49,11 @@ export default route(['POST'], async (req, res) => {
 
   const shipping = cleanShipping(body.shipping);
   const shippingMethodId = text(body.shippingMethodId, 40) || 'standard';
-  const { totals, orderItems } = priceOrder(body.items, {
-    promoCode: text(body.promoCode, 40) || null,
-    shippingMethodId,
-  });
+  // One code per order. A first-order spin code is checked against this
+  // email: unused, unexpired, and no earlier order.
+  const promoCode = text(body.promoCode, 40).toUpperCase() || null;
+  const promo = isSpinCode(promoCode) ? await promoForCheckout(promoCode, shipping.email) : null;
+  const { totals, orderItems } = priceOrder(body.items, { promoCode, promo, shippingMethodId });
   if (totals.total <= 0) throw new HttpError(422, 'Your bag is empty.');
 
   const user = await userFromToken(bearerToken(req.headers.authorization));

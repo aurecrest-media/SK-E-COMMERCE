@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'r
 import { STORAGE_KEYS } from '@/lib/constants';
 import { readStorage, writeStorage } from '@/lib/storage';
 import { resolvePromo } from '@/lib/calculateTotals';
+import { lookupWelcomeCode } from '@/services/promoService';
 import { cartFromUrl, trackAddedToCart } from '@/lib/klaviyo';
 import { adAddToCart } from '@/lib/adTags';
 import { CartContext } from './CartContext';
@@ -28,7 +29,7 @@ export function CartProvider({ children }) {
     if (fromLink) {
       dispatch({
         type: 'HYDRATE',
-        payload: { items: fromLink, promoCode: stored?.promoCode ?? null },
+        payload: { items: fromLink, promoCode: stored?.promoCode ?? null, promo: stored?.promo },
       });
       const url = new URL(window.location.href);
       url.searchParams.delete('items');
@@ -68,14 +69,29 @@ export function CartProvider({ children }) {
   const clearCart = useCallback(() => dispatch({ type: 'CLEAR' }), []);
 
   /**
-   * @param {string} code
-   * @returns {{ok: boolean, message: string}} result for inline feedback
+   * Applies one code to the bag (one per order: a new code replaces the old).
+   * Takes a fixed code, a welcome code to look up, or a welcome promo the
+   * wheel already issued.
+   * @param {string|object} codeOrPromo
+   * @returns {Promise<{ok: boolean, message: string}>} result for inline feedback
    */
-  const applyPromo = useCallback((code) => {
-    const promo = resolvePromo(code);
-    if (!promo) return { ok: false, message: 'That code is not recognized.' };
-    dispatch({ type: 'APPLY_PROMO', payload: { code: promo.code } });
-    return { ok: true, message: `${promo.label} applied.` };
+  const applyPromo = useCallback(async (codeOrPromo) => {
+    if (codeOrPromo && typeof codeOrPromo === 'object') {
+      dispatch({ type: 'APPLY_PROMO', payload: { code: codeOrPromo.code, promo: codeOrPromo } });
+      return { ok: true, message: `${codeOrPromo.label} applied.` };
+    }
+    const fixed = resolvePromo(codeOrPromo);
+    if (fixed) {
+      dispatch({ type: 'APPLY_PROMO', payload: { code: fixed.code } });
+      return { ok: true, message: `${fixed.label} applied.` };
+    }
+    try {
+      const promo = await lookupWelcomeCode(String(codeOrPromo).trim().toUpperCase());
+      dispatch({ type: 'APPLY_PROMO', payload: { code: promo.code, promo } });
+      return { ok: true, message: `${promo.label} applied.` };
+    } catch (error) {
+      return { ok: false, message: error.message };
+    }
   }, []);
 
   const removePromo = useCallback(() => dispatch({ type: 'REMOVE_PROMO' }), []);
@@ -91,6 +107,7 @@ export function CartProvider({ children }) {
     () => ({
       items: state.items,
       promoCode: state.promoCode,
+      promo: state.promo,
       itemCount,
       isDrawerOpen,
       addItem,
@@ -105,6 +122,7 @@ export function CartProvider({ children }) {
     [
       state.items,
       state.promoCode,
+      state.promo,
       itemCount,
       isDrawerOpen,
       addItem,
