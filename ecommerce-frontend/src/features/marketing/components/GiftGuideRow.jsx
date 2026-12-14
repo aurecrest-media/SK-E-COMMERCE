@@ -22,7 +22,7 @@ export function GiftGuideRow({ id, image, title, products, side = 'left', framed
   const photo = framed ? (
     <div
       className={cn(
-        'px-4 pt-10 pb-4 sm:px-6 lg:sticky lg:top-24 lg:self-start lg:px-10',
+        'px-4 pt-10 pb-4 sm:px-6 lg:sticky lg:top-24 lg:self-start lg:px-10 lg:pt-6',
         side === 'right' && 'lg:order-2',
       )}
     >
@@ -35,7 +35,7 @@ export function GiftGuideRow({ id, image, title, products, side = 'left', framed
         sizes="(min-width: 1024px) 50vw, 100vw"
         fit="contain"
         isTransparent
-        className="mt-6 lg:h-[calc(100dvh-14rem)]"
+        className="mt-6 lg:h-[calc(100dvh-15.5rem)]"
         imgClassName="rounded-panel block h-auto lg:mx-auto lg:h-full lg:w-auto"
       />
     </div>
