@@ -40,6 +40,7 @@ export default function GiftGuidePage() {
       {
         id: 'sets',
         image: 'holiday-hair-roses',
+        framed: true,
         title: t('giftGuide.sets'),
         products: [...sets, ...data.filter((p) => ['2547', '2394'].includes(p.id))],
       },
@@ -58,7 +59,7 @@ export default function GiftGuidePage() {
       {
         id: 'skin',
         image: 'holiday-skin-set',
-        position: 'object-top',
+        framed: true,
         title: t('giftGuide.skin'),
         products: collectionProducts(data, 'skin-care').filter((p) => !setIds.has(p.id)),
       },
