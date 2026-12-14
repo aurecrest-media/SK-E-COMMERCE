@@ -53,11 +53,12 @@ const SHOP_COLUMNS = [
 /** The one quiz left: the gift finder (hair quiz removed, Dec 10). */
 const GIFT_FINDER = { to: quizPath('gift'), label: 'nav.giftFinder' };
 
-/** The Learn menu: the brand story and the blog. */
+/** The About menu (was Learn, John Dec 14): the brand story, the blog and contact. */
 const LEARN_LINKS = [
-  { to: ROUTES.ABOUT, label: 'nav.aboutUs' },
+  { to: ROUTES.ABOUT, label: 'nav.ourStory' },
   { to: ROUTES.JOURNAL, label: 'nav.blog' },
   ...(SHOW_STORE_FINDER ? [{ to: ROUTES.STORES, label: 'nav.findStore' }] : []),
+  { to: ROUTES.CONTACT, label: 'header.contact' },
 ];
 
 /** Pill row under the header on phones, like Olaplex's. */
@@ -248,10 +249,7 @@ export function Header() {
           { to: WELCOME_OFFER_PATH, label: t('nav.offers') },
           {
             label: t('nav.learn'),
-            links: translateLinks([
-              ...LEARN_LINKS,
-              { to: ROUTES.CONTACT, label: 'header.contact' },
-            ]),
+            links: translateLinks(LEARN_LINKS),
           },
         ]}
       />

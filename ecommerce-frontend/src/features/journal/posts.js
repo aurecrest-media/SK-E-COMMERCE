@@ -24,19 +24,19 @@ export const POSTS = [
         sections: [
           {
             heading: 'For the skin care devotee',
-            body: 'The Dark Spot Beauty Package brings our Dark Spot Collagen Cream together with its routine partners in one box. It arrives gift boxed and ready to give.',
+            body: 'The Dark Spot Beauty Package puts our dark spot cream, wrinkle cream and eye cream in one box. It arrives gift boxed and ready to give.',
           },
           {
             heading: 'For the one who loves a lash',
-            body: 'The Collagen Lash & Brow Serum is a small gift with a visible pay-off: one stroke along the lash line each night, and lashes and brows that look fuller and longer.',
+            body: 'The Collagen Lash & Brow Serum is a small gift that is easy to use: one stroke along the lash line each night for lashes and brows that look fuller and longer.',
           },
           {
             heading: 'For great hair days, every day',
-            body: 'The Argan Repair Package is a complete three-step routine built around argan oil: shampoo, conditioner and the Protein Repair Hair Mask for a weekly reset.',
+            body: 'The Argan Repair Package is a full argan oil routine in three steps: shampoo, conditioner and the Protein Repair Hair Mask once a week.',
           },
           {
             heading: 'Wrap it in gold',
-            body: 'Every order ships in our signature packaging. Holiday sets are a limited-time edition, so order early if you have a date in mind.',
+            body: 'Holiday sets are made for the season, so order early if you need them by a certain date.',
           },
         ],
       },
@@ -142,7 +142,7 @@ export const POSTS = [
     products: ['2628', '28', '29'],
     copy: {
       en: {
-        title: 'Your three-step argan oil hair routine',
+        title: 'Your argan oil hair routine in three steps',
         excerpt:
           'How to build a wash day around argan oil for softer, shinier hair, whatever your hair type.',
         sections: [
@@ -152,15 +152,15 @@ export const POSTS = [
           },
           {
             heading: 'Step 2: Condition',
-            body: 'Work the Argan Oil Conditioner from mid-lengths to ends, comb it through with your fingers, and rinse after a minute or two to detangle and add shine.',
+            body: 'Work the Argan Oil Conditioner through the lengths and ends, comb it through with your fingers, and rinse after a minute or two to detangle and add shine.',
           },
           {
             heading: 'Step 3: Repair, once a week',
-            body: 'Swap the conditioner for the Protein Repair Hair Mask once a week. Leave it on for five to ten minutes. Dry, coloured or heat-styled hair will feel the difference.',
+            body: 'Swap the conditioner for the Protein Repair Hair Mask once a week. Leave it on for five to ten minutes. It is made for dry, coloured or heat styled hair.',
           },
           {
             heading: 'Bonus: care for the roots',
-            body: 'For a nourished scalp and fuller-looking hair, finish with a few drops of the Organic Scalp & Hair Serum on a clean scalp, massaged in with your fingertips. It conditions; it is not a treatment for hair loss.',
+            body: 'For a nourished scalp and hair that looks fuller, finish with a few drops of the Organic Scalp & Hair Serum on a clean scalp, massaged in with your fingertips. It conditions. It is not a treatment for hair loss.',
           },
         ],
       },

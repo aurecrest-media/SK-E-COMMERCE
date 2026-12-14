@@ -24,7 +24,7 @@
     "id": "52",
     "slug": "lash-brow-serum",
     "name": "Lash & Brow Serum",
-    "description": "Lash and brow serums for fuller, longer-looking lashes.",
+    "description": "Lash and brow serums for lashes that look fuller and longer.",
     "count": 1
   },
   {
@@ -45,14 +45,14 @@
     "id": "21",
     "slug": "hair-mask",
     "name": "Hair Masks",
-    "description": "Deep protein treatments for dry, over-processed hair.",
+    "description": "Deep protein treatments for dry, overprocessed hair.",
     "count": 7
   },
   {
     "id": "19",
     "slug": "hair-serum",
     "name": "Hair Serums",
-    "description": "Lightweight scalp serums for fuller-looking hair.",
+    "description": "Lightweight scalp serums for hair that looks fuller.",
     "count": 6
   },
   {

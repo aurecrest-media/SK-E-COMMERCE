@@ -51,7 +51,7 @@ export const en = {
     statusEmpty: 'Cart is empty',
     title: 'Shopping cart',
     giftAway: 'You are {amount} away from a free gift.',
-    giftUnlocked: "Congrats! You've unlocked a free gift!",
+    giftUnlocked: 'Your bag qualifies for a free gift.',
     giftAdded: 'Your free gift is in your bag.',
     useCode: 'Use code: {code}',
     giftProgress: 'Progress toward a free gift',
@@ -96,7 +96,7 @@ export const en = {
     wishlist: 'Wishlist',
     signIn: 'Sign in',
     rights: '© {year} SK Envision. All rights reserved.',
-    demo: 'Demo storefront — no real orders are placed and no payments are processed.',
+    demo: 'Demo store. No real orders are placed and no payments are processed.',
     payments: 'Accepted payment methods',
   },
   product: {
@@ -213,7 +213,7 @@ export const en = {
       pause: 'Pause offers',
       welcome: 'Spin to win a first order offer',
       sets: 'Save up to {percent}% on holiday sets',
-      limited: 'Limited-time holiday edition',
+      limited: 'Holiday edition',
     },
     holiday: {
       label: 'Holiday sets and gifts',
@@ -280,7 +280,8 @@ export const en = {
     goalShine: 'Soft, shiny hair',
     goalColour: 'Refresh my colour',
     goalLashes: 'Longer lashes & brows',
-    learn: 'Learn',
+    learn: 'About',
+    ourStory: 'Our story',
     aboutUs: 'About us',
     blog: 'Blog',
     shopByProduct: 'Shop by product',
@@ -312,7 +313,7 @@ export const en = {
       'price-asc': 'Price: low to high',
       'price-desc': 'Price: high to low',
       'rating-desc': 'Top rated',
-      'name-asc': 'Name: A–Z',
+      'name-asc': 'Name: A to Z',
     },
   },
   journal: {
@@ -331,12 +332,12 @@ export const en = {
     retake: 'Retake the quiz',
     teaser: {
       title: 'Want a personalized routine?',
-      body: 'Take our quick quiz and unlock an exclusive offer.',
+      body: 'Take our quick quiz and get an offer on your order.',
       step: 'Step 1',
       cta: 'Take the hair quiz',
     },
     unlock: {
-      title: 'Unlock {percent}% off + free shipping',
+      title: 'Get {percent}% off + free shipping',
       body: 'Save your results and get the code for your next order.',
       email: 'Email',
       phone: 'Phone number',
@@ -348,7 +349,7 @@ export const en = {
       skip: 'Skip',
     },
     results: {
-      unlocked: '{percent}% off + free shipping unlocked. Code {code} is applied to your bag.',
+      unlocked: '{percent}% off + free shipping. Code {code} is in your bag.',
       addAll: 'Add all to bag · {price}',
       emailTitle: 'Email yourself your results',
       emailBody:
@@ -390,7 +391,7 @@ export const en = {
         dailyHeat: 'I use a heat tool daily (blow-dryer, flat iron, curling iron)',
         tipTitle: 'Why does this matter?',
         tipBody:
-          'Heat, tight styles and rough towel-drying all wear down the hair’s outer layer. Knowing your routine tells us how much repair to build in.',
+          'Heat, tight styles and rubbing hair dry with a towel all wear down the outer layer of the hair. Your routine tells us how much repair to build in.',
       },
     },
     gift: {
@@ -423,7 +424,7 @@ export const en = {
   },
   giftGuide: {
     title: 'Gift big with great hair and glowing skin',
-    body: 'Limited-edition sets, stocking stuffers and bestsellers, wrapped and ready for everyone on your list.',
+    body: 'Holiday sets, stocking stuffers and bestsellers, wrapped and ready for everyone on your list.',
     sets: 'Holiday sets',
     under50: 'Gifts under $50',
     bestsellers: 'Bestsellers to gift',
@@ -500,7 +501,7 @@ export const en = {
       },
       botanicals: {
         name: 'Botanical extracts',
-        body: 'Plant-based nutrients that nourish without harsh chemicals.',
+        body: 'Nutrients from plants that nourish without harsh chemicals.',
       },
     },
     valuesTitle: 'What we stand by',

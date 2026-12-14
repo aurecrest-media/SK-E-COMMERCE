@@ -62,6 +62,10 @@ const OVERRIDES = {
     slug: 'dark-spot-beauty-package',
     title: 'Dark Spot Beauty Package',
     subtitle: 'Skin care gift set of three',
+    // The source had no description. Contents from the package photo.
+    description:
+      'Three of our skin care creams in one gift box: the Dark Spot Collagen Cream, the Collagen Anti-Aging Wrinkle Cream and the SK Envision Eye Renewal Cream. Together they moisturize, help even out the look of skin tone and help skin look smoother and firmer.\n\nHow to use: apply the dark spot cream to areas of uneven tone and the wrinkle cream to your face and neck, morning and night. Pat the eye cream around the eyes. Wear sunscreen in the morning, and patch test first if you have sensitive skin.',
+    excerpt: 'Our dark spot cream, wrinkle cream and eye cream in one gift box.',
   },
   4824: {
     slug: 'hair-care-package',
@@ -70,13 +74,17 @@ const OVERRIDES = {
     // The source copy offered a 15% subscription discount that does not
     // exist, and "limited-time" urgency. Rewritten Nov 2026.
     description:
-      'Our complete hair care routine in one order: argan oil shampoo, argan oil conditioner and the protein repair hair mask. Together they cleanse, condition and treat dry or damaged hair, leaving it soft, smooth and easier to manage.\n\nHow to use: wash with the shampoo, then work the conditioner through mid-lengths to ends and rinse. Once a week, use the hair mask in place of the conditioner.',
-    excerpt: 'Shampoo, conditioner and hair mask for a complete at-home routine.',
+      'Our complete hair care routine in one order: argan oil shampoo, argan oil conditioner and the protein repair hair mask. Together they cleanse, condition and treat dry or damaged hair, leaving it soft, smooth and easier to manage.\n\nHow to use: wash with the shampoo, then work the conditioner through the lengths and ends, then rinse. Once a week, use the hair mask in place of the conditioner.',
+    excerpt: 'Shampoo, conditioner and hair mask for a complete routine at home.',
   },
   2628: {
     slug: 'argan-shampoo-conditioner',
     title: 'Argan Oil Shampoo & Conditioner Duo',
     subtitle: 'For silky smooth hair',
+    // Plain rewrite (Dec 2026) of the source copy.
+    description:
+      'Our argan oil shampoo and conditioner, sold together. The shampoo gently cleans hair and scalp, and the conditioner adds moisture and detangles. Argan oil leaves hair soft, smooth and shiny, with less frizz.\n\nMade for straight, wavy, curly and coily hair.\n\nHow to use: massage the shampoo into wet hair and rinse. Work the conditioner through the lengths and ends, leave it for a minute or two, then rinse.',
+    excerpt: 'Argan oil shampoo and conditioner for soft, smooth, shiny hair.',
   },
   2621: {
     slug: 'argan-shampoo',
@@ -91,7 +99,7 @@ const OVERRIDES = {
     // Image files keep their original names.
     asset: 'lash-growth-serum',
     title: 'Collagen Lash & Brow Serum',
-    subtitle: 'Fuller-looking lashes & brows',
+    subtitle: 'For fuller looking lashes & brows',
     // Cosmetic wording only: no new-growth or "in 4 weeks" promises.
     description:
       'A nourishing serum for lashes and brows. Used every night, it conditions them so they look longer, fuller and stronger, and helps reduce the look of thin, brittle lashes.\n\nHow to use: each night, sweep one stroke along the upper lash line of clean, dry eyes, like a liquid liner, and apply to brows the same way. Avoid contact with the eyes, and stop using it if irritation occurs.',
@@ -103,15 +111,15 @@ const OVERRIDES = {
     title: 'SK Envision Eye Renewal Cream',
     subtitle: 'Lightweight daily eye cream',
     description:
-      'A lightweight eye cream made for the delicate skin around your eyes. It absorbs quickly, layers well under makeup, and helps the eye area look smoother, brighter and more rested with daily use.\n\nHow to use: pat a small amount around the eye area, morning or night. Patch-test first and avoid direct contact with eyes.',
+      'A lightweight eye cream made for the delicate skin around your eyes. It absorbs quickly, layers well under makeup, and helps the eye area look smoother, brighter and more rested with daily use.\n\nHow to use: pat a small amount around the eye area, morning or night. Patch test first and avoid direct contact with the eyes.',
   },
   1958: {
     slug: 'dark-spot-collagen-cream',
     title: 'Dark Spot Collagen Cream',
-    subtitle: 'For a more even-looking tone',
+    subtitle: 'For a more even skin tone',
     // Cosmetic wording only: no "collagen production" or "deep penetration".
     description:
-      'A brightening daily cream for uneven skin tone. With regular use it helps fade the look of dark spots and discoloration, for a more even, radiant-looking complexion.\n\nCollagen moisturizes and helps skin look plumper, smoother and firmer. It absorbs quickly with no greasy finish.\n\nHow to use: apply to clean, dry skin morning and night, focusing on areas of uneven tone. Always follow with sunscreen in the morning. If you have sensitive skin, patch-test first.',
+      'A brightening daily cream for uneven skin tone. With regular use it helps fade the look of dark spots and discoloration, so skin looks more even and radiant.\n\nCollagen moisturizes and helps skin look plumper, smoother and firmer. It absorbs quickly with no greasy finish.\n\nHow to use: apply to clean, dry skin morning and night, focusing on areas of uneven tone. Always follow with sunscreen in the morning. If you have sensitive skin, patch test first.',
   },
   1773: {
     slug: 'color-dye-shampoo',
@@ -126,6 +134,10 @@ const OVERRIDES = {
     slug: 'collagen-anti-aging-cream',
     title: 'Collagen Anti-Aging Wrinkle Cream',
     subtitle: 'Firms & smooths',
+    // Plain rewrite (Dec 2026) of the source copy. Cosmetic "look" wording only.
+    description:
+      'A rich daily face cream with collagen. It moisturizes and helps reduce the look of fine lines and wrinkles, so skin looks smoother, firmer and more radiant.\n\nHow to use: smooth over a clean face and neck, morning and night. Wear sunscreen in the morning, and patch test first if you have sensitive skin.',
+    excerpt: 'A daily collagen cream that helps skin look smoother and firmer.',
   },
   29: {
     slug: 'scalp-hair-serum',
@@ -142,19 +154,25 @@ const OVERRIDES = {
     subtitle: 'Dry & damaged hair',
     // Repair and conditioning only: no follicle or new-growth claims.
     description:
-      'A rich protein treatment for dry, damaged hair. It deeply moisturizes, smooths the look of split ends, helps reduce breakage and leaves hair soft, shiny and easier to manage.\n\nMade with nourishing proteins and conditioning ingredients, it turns your weekly wash into a simple at-home treatment.\n\nHow to use: after shampooing, apply generously to damp hair from mid-lengths to ends. Leave on for 5 to 10 minutes, then rinse. Use once or twice a week.',
+      'A rich protein treatment for dry, damaged hair. It deeply moisturizes, smooths the look of split ends, helps reduce breakage and leaves hair soft, shiny and easier to manage.\n\nMade with nourishing proteins and conditioning ingredients, it turns your weekly wash into a simple treatment at home.\n\nHow to use: after shampooing, apply generously to damp hair, from the middle of the lengths to the ends. Leave on for 5 to 10 minutes, then rinse. Use once or twice a week.',
   },
-  27: { slug: 'foot-peel-mask', title: 'Foot Peel Mask', subtitle: 'With moisturizing gel' },
+  27: {
+    slug: 'foot-peel-mask',
+    title: 'Foot Peel Mask',
+    subtitle: 'With moisturizing gel',
+    // Plain rewrite (Dec 2026) of the source copy.
+    description:
+      'A peel mask for dry, rough and calloused feet. You wear the booties for an hour, and over the next week the dry, dead skin peels away to show softer, smoother skin underneath. The moisturizing gel keeps your feet soft while they peel.\n\nHow to use: put the booties on clean, dry feet, leave them on for 60 minutes, then rinse. Peeling starts after 3 to 7 days. Do not pull the skin. Use the moisturizing gel each day.',
+    excerpt: 'Peels away dry, rough skin for softer, smoother feet.',
+  },
   26: {
     slug: 'argan-conditioner',
     title: 'Argan Oil Conditioner',
     subtitle: 'Detangles & hydrates',
-    edits: [
-      [
-        'Each use strengthens your hair from the inside out, restoring its natural elasticity and shine.',
-        'Each use leaves hair feeling stronger, with more bounce and shine.',
-      ],
-    ],
+    // Plain rewrite (Dec 2026) of the source copy.
+    description:
+      'A conditioner with natural argan oil for all hair types. It adds moisture, detangles and smooths frizz, so hair is soft, shiny and easy to style.\n\nUse it after the Argan Oil Shampoo, or on its own after any shampoo.\n\nHow to use: after shampooing, work it through the lengths and ends, comb through with your fingers, leave it for a minute or two, then rinse.',
+    excerpt: 'Argan oil conditioner that adds moisture and detangles.',
   },
 };
 
@@ -396,7 +414,7 @@ const NEW_PACKAGES = [
     title: 'Argan Repair Package',
     subtitle: 'Shampoo, conditioner & hair mask',
     description:
-      'Argan oil shampoo, argan oil conditioner and the protein repair hair mask in one order. Together they cleanse, condition and treat dry or damaged hair, leaving it soft, smooth and easier to manage.\n\nHow to use: wash with the shampoo, then work the conditioner through mid-lengths to ends and rinse. Once or twice a week, use the hair mask in place of the conditioner and leave it on for 5 to 10 minutes.',
+      'Argan oil shampoo, argan oil conditioner and the protein repair hair mask in one order. Together they cleanse, condition and treat dry or damaged hair, leaving it soft, smooth and easier to manage.\n\nHow to use: wash with the shampoo, then work the conditioner through the lengths and ends, then rinse. Once or twice a week, use the hair mask in place of the conditioner and leave it on for 5 to 10 minutes.',
     excerpt: 'Argan oil shampoo and conditioner with the protein repair hair mask.',
     category: 'packages',
     categories: ['packages', 'hair-mask'],
@@ -446,15 +464,15 @@ const CATEGORY_NAMES = {
   packages: 'Bundles',
 };
 const CATEGORY_COPY = {
-  'hair-serum': 'Lightweight scalp serums for fuller-looking hair.',
-  'hair-mask': 'Deep protein treatments for dry, over-processed hair.',
+  'hair-serum': 'Lightweight scalp serums for hair that looks fuller.',
+  'hair-mask': 'Deep protein treatments for dry, overprocessed hair.',
   'shampoo-conditioner': 'Argan-oil cleansing and conditioning for every hair type.',
   'color-shampoo-hair': 'Refresh your hair colour in the shower.',
   'foot-peel-mask': 'Exfoliating peels for cracked heels and callused skin.',
   'dark-spot': 'Brightening formulas that fade pigmentation and even tone.',
   'face-lifting-collagen-cream': 'Collagen creams that firm, lift and smooth.',
   'eye-cream-anti-aging-organic': 'Targeted care for fine lines and tired eyes.',
-  'lash-brow-serum': 'Lash and brow serums for fuller, longer-looking lashes.',
+  'lash-brow-serum': 'Lash and brow serums for lashes that look fuller and longer.',
   packages: 'Complete routines, bundled in one order.',
 };
 const categories = rawCats
