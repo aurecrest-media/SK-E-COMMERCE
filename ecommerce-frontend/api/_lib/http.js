@@ -66,9 +66,14 @@ export function requireEnv(name) {
   return value;
 }
 
-/** Public site address for links in emails: SITE_URL, else the request's host. */
+/**
+ * Public site address for links in emails: SITE_URL, else the live domain in
+ * production (PayPal's webhook may call the vercel.app address), else the
+ * request's host for previews.
+ */
 export function siteUrl(req) {
   if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/+$/, '');
+  if (process.env.VERCEL_ENV === 'production') return 'https://skenvisiontime.com';
   const host = req.headers?.['x-forwarded-host'] ?? req.headers?.host;
   return host ? `https://${host}` : '';
 }

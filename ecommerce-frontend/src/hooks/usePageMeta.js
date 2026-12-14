@@ -38,11 +38,10 @@ export function usePageMeta({ title, description, path, image, type = 'website',
   const ldText = jsonLd ? JSON.stringify(jsonLd) : '';
 
   useEffect(() => {
-    const origin = window.location.origin;
     const url = `${CANONICAL_ORIGIN}${path ?? window.location.pathname}`;
     const fullTitle = pageTitle(title);
     const text = snippet(description || DEFAULT_DESCRIPTION);
-    const imageUrl = `${origin}${image || DEFAULT_IMAGE}`;
+    const imageUrl = `${CANONICAL_ORIGIN}${image || DEFAULT_IMAGE}`;
 
     document.title = fullTitle;
     setMeta('name', 'description', text);
