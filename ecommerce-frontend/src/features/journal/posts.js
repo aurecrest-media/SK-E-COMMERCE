@@ -20,10 +20,10 @@ export const POSTS = [
       en: {
         title: 'The SK Envision holiday gift guide',
         excerpt:
-          'Five gifts for everyone on your list, from the skin-care devotee to the friend who has everything.',
+          'Five gifts for everyone on your list, from the skin care devotee to the friend who has everything.',
         sections: [
           {
-            heading: 'For the skin-care devotee',
+            heading: 'For the skin care devotee',
             body: 'The Dark Spot Beauty Package brings our Dark Spot Collagen Cream together with its routine partners in one box. It arrives gift boxed and ready to give.',
           },
           {

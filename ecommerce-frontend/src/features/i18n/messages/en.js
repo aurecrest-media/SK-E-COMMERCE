@@ -397,7 +397,7 @@ export const en = {
       loves: {
         question: 'What do they love most?',
         hair: 'Great hair days',
-        skin: 'Their skin-care routine',
+        skin: 'Their skin care routine',
         eyes: 'Lashes & eyes',
         pampering: 'A little of everything',
       },
@@ -418,7 +418,7 @@ export const en = {
     sets: 'Holiday sets',
     under50: 'Gifts under $50',
     bestsellers: 'Bestsellers to gift',
-    skin: 'Skin-care gifts',
+    skin: 'Skin care gifts',
     tickerWrapped: 'Hair goals, wrapped',
     tickerQuiz: 'Take the gift finder quiz',
     quizTitle: 'Not sure what to give?',
