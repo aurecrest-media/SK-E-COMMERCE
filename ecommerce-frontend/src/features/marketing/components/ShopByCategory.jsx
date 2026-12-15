@@ -6,12 +6,12 @@ import { useT } from '@/features/i18n';
 
 /** Four tiles, each a staged shot in the holiday palette, each a curated collection. */
 const TILES = [
-  // Pinned to the top so the set's own title is never cropped off.
+  // The full holiday lineup (Dec 15); the skin set photo had "organic" text.
   {
     slug: 'holiday-sets',
     label: 'collections.holidaySets',
-    image: 'holiday-skin-set',
-    position: 'object-top',
+    image: 'holiday-lineup-gold',
+    position: 'object-center',
   },
   { slug: 'shampoo-conditioner', label: 'collections.hair', image: 'category-hair' },
   { slug: 'skin-care', label: 'collections.skinCare', image: 'category-skin' },

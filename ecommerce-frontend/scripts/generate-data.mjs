@@ -301,7 +301,8 @@ const LOCAL_ART = Object.entries({
   'holiday-lineup': 'product', // the full lineup with a gift box (3:2)
   'holiday-haircare-collection': 'product', // shampoo, conditioner and mask, gold gift box
   'holiday-color-set': 'product', // shampoo, conditioner and color shampoo (3:2)
-  'holiday-skin-set': 'product', // dark spot cream, wrinkle cream and eye serum
+  // holiday-skin-set is no longer used: it shows "organic" text (John, Dec 15).
+  'holiday-skin-set': 'product',
   // Sent Dec 15. Only this lineup is used: the others show an "organic"
   // badge or a "hair growth" serum label.
   'holiday-lineup-gold': 'product', // full lineup, gold ribbon and candles (3:2)
@@ -332,7 +333,6 @@ const GALLERIES = {
   ],
   'dark-spot-beauty-package': [
     'dark-spot-beauty-package-0',
-    'holiday-skin-set',
     'dark-spot-beauty-package-1',
     'dark-spot-beauty-package-2',
     'dark-spot-beauty-package-3',

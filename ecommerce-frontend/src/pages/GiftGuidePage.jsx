@@ -58,7 +58,7 @@ export default function GiftGuidePage() {
       },
       {
         id: 'skin',
-        image: 'holiday-skin-set',
+        image: 'category-skin',
         framed: true,
         title: t('giftGuide.skin'),
         products: collectionProducts(data, 'skin-care').filter((p) => !setIds.has(p.id)),
