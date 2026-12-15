@@ -49,7 +49,7 @@
     "images": [
       "argan-duo-packshot",
       "argan-shampoo-conditioner-1",
-      "argan-shampoo-conditioner-2",
+      "category-hair",
       "argan-shampoo-conditioner-3",
       "argan-shampoo-conditioner-4"
     ],
@@ -81,7 +81,6 @@
     "images": [
       "argan-shampoo-0",
       "argan-shampoo-conditioner-3",
-      "argan-shampoo-conditioner-2",
       "argan-shampoo-conditioner-1",
       "argan-shampoo-conditioner-4",
       "argan-shampoo-1"
@@ -230,7 +229,7 @@
         "Black",
         "Blonde",
         "Red Wine",
-        "Dark Brown Coffee 25"
+        "Dark Brown Coffee"
       ]
     },
     "tags": [],
@@ -390,7 +389,6 @@
     "images": [
       "argan-conditioner-0",
       "argan-shampoo-conditioner-3",
-      "argan-shampoo-conditioner-2",
       "argan-shampoo-conditioner-1",
       "argan-shampoo-conditioner-4",
       "argan-conditioner-1"
@@ -466,7 +464,7 @@
         "Black",
         "Blonde",
         "Red Wine",
-        "Dark Brown Coffee 25"
+        "Dark Brown Coffee"
       ]
     },
     "tags": [],

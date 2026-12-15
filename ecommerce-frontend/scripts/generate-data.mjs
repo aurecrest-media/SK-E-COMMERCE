@@ -177,7 +177,11 @@ const OVERRIDES = {
 };
 
 /** Shade names as shoppers should read them (the source has typos). */
-const COLOR_NAMES = { 'Chest Nut Brown': 'Chestnut Brown', Blond: 'Blonde' };
+const COLOR_NAMES = {
+  'Chest Nut Brown': 'Chestnut Brown',
+  Blond: 'Blonde',
+  'Dark Brown Coffee 25': 'Dark Brown Coffee',
+};
 
 /**
  * Size choices. SK sells one size of the argan shampoo, conditioner, duo and
@@ -340,11 +344,15 @@ const GALLERIES = {
   'argan-shampoo-conditioner': [
     'argan-duo-packshot',
     'argan-shampoo-conditioner-1',
-    'argan-shampoo-conditioner-2',
+    // Was argan-shampoo-conditioner-2, which said "Stimulate hair growth" (John, Dec 15).
+    'category-hair',
     'argan-shampoo-conditioner-3',
     'argan-shampoo-conditioner-4',
   ],
 };
+
+/** Old-site photos kept off every gallery: "Stimulate hair growth" is a drug-style claim (John, Dec 15). */
+const HIDDEN_IMAGES = new Set(['argan-shampoo-conditioner-2']);
 
 /** Category slugs as shoppers see them in links (the source slug made a growth claim). */
 const CATEGORY_SLUGS = { 'eye-lashes-growth-serum': 'lash-brow-serum' };
@@ -396,7 +404,9 @@ const products = rawProducts
       categories: p.categories.map((c) => catSlug(c.slug)),
       images:
         GALLERIES[o.slug] ??
-        p.images.map((img) => imageIndex.get(img.src.split('?')[0])).filter(Boolean),
+        p.images
+          .map((img) => imageIndex.get(img.src.split('?')[0]))
+          .filter((name) => name && !HIDDEN_IMAGES.has(name)),
       // Stars and counts come only from the reviews moved over from the old
       // site (src/data/reviews.json), never from the old site's totals.
       ...reviewStats(String(p.id)),
