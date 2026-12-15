@@ -169,9 +169,7 @@ export function Header() {
                 <FiSearch aria-hidden="true" className="size-[1.1875rem]" />
               </Link>
 
-              <span className="hidden sm:block">
-                <AccountMenu />
-              </span>
+              <AccountMenu />
 
               <Link
                 to={ROUTES.WISHLIST}

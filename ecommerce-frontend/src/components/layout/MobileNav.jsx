@@ -5,7 +5,6 @@ import { Drawer } from '@/components/ui/Drawer';
 import { Image } from '@/components/ui/Image';
 import { cn } from '@/lib/cn';
 import { quizPath, ROUTES } from '@/lib/constants';
-import { useAuth } from '@/features/auth';
 import { LanguageSelect, useT } from '@/features/i18n';
 import { BrandMark } from './BrandMark';
 
@@ -76,7 +75,6 @@ function Section({ label, links, isOpen, onToggle, onNavigate }) {
  *   labels already translated; an item with `links` renders as a collapsible section
  */
 export function MobileNav({ isOpen, onClose, items }) {
-  const { isAuthenticated, user, signOut } = useAuth();
   const { t } = useT();
   const [openSection, setOpenSection] = useState(null);
 
@@ -145,38 +143,8 @@ export function MobileNav({ isOpen, onClose, items }) {
           />
         </Link>
 
-        <div className="space-y-4 px-6 pt-8 pb-10">
-          {isAuthenticated ? (
-            <div className="space-y-3">
-              <p className="text-content-subtle truncate text-xs">{user.email}</p>
-              <Link to={ROUTES.ORDERS} onClick={onClose} className={SMALL_LINK}>
-                <FiPackage aria-hidden="true" className="size-4" />
-                {t('account.orders')}
-              </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  signOut();
-                }}
-                className={SMALL_LINK}
-              >
-                <FiLogOut aria-hidden="true" className="size-4" />
-                {t('account.signOut')}
-              </button>
-            </div>
-          ) : (
-            <div className="flex items-center gap-5">
-              <Link to={ROUTES.SIGN_IN} onClick={onClose} className={SMALL_LINK}>
-                <FiUser aria-hidden="true" className="size-4" />
-                {t('account.signIn')}
-              </Link>
-              <Link to={ROUTES.SIGN_UP} onClick={onClose} className={SMALL_LINK}>
-                {t('account.signUp')}
-              </Link>
-            </div>
-          )}
-        </div>
+        {/* Sign in and the account menu live on the person icon in the header (John, Dec 15). */}
+        <div className="pb-10" />
       </nav>
     </Drawer>
   );
