@@ -114,7 +114,7 @@ export default function ContactPage() {
                   rows={6}
                   placeholder="Tell us what you need…"
                   aria-invalid={Boolean(form.errors.message) || undefined}
-                  className={`rounded-field bg-surface-raised placeholder:text-content-subtle w-full border px-3.5 py-3 text-[0.9375rem] ${
+                  className={`rounded-card bg-surface-raised placeholder:text-content-subtle w-full border px-3.5 py-3 text-[0.9375rem] ${
                     form.errors.message
                       ? 'border-danger-500'
                       : 'border-border hover:border-border-strong focus:border-brand-600'
