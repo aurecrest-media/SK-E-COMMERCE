@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FiArrowRight, FiChevronDown, FiLogOut, FiPackage, FiUser } from 'react-icons/fi';
+import { FiArrowRight, FiChevronDown } from 'react-icons/fi';
 import { Drawer } from '@/components/ui/Drawer';
 import { Image } from '@/components/ui/Image';
 import { cn } from '@/lib/cn';
@@ -12,8 +12,6 @@ const TITLE_ID = 'mobile-nav-title';
 const ROW =
   'border-holiday-600/35 flex w-full items-center justify-between border-b px-6 py-5 text-left text-[1.0625rem] font-medium tracking-[0.1em] uppercase';
 const SUB_LINK = 'block py-2.5 text-base text-content-muted transition-colors hover:text-content';
-const SMALL_LINK =
-  'flex items-center gap-2 text-sm text-content-muted transition-colors hover:text-content';
 
 /**
  * One collapsible row. The panel animates its height with a grid-rows
