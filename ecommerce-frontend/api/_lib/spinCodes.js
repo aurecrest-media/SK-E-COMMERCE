@@ -61,6 +61,23 @@ export async function hasPlacedOrder(email) {
   return rows.length > 0;
 }
 
+/**
+ * True when this email already has a paid order that used `code`. For codes
+ * limited to one use per email, such as QUIZ15. Emails are stored lowercase.
+ */
+export async function hasUsedCode(code, email) {
+  const rows = check(
+    await db()
+      .from('orders')
+      .select('id')
+      .eq('email', String(email).toLowerCase())
+      .eq('promo_code', code)
+      .not('status', 'in', '(pending,cancelled)')
+      .limit(1),
+  );
+  return rows.length > 0;
+}
+
 /** Issues the email's one code, or returns the one it already has. */
 export async function issueCode(email) {
   const existing = await findByEmail(email);

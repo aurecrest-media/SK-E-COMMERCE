@@ -573,7 +573,7 @@ const content = {
     },
     {
       title: 'Free shipping over $75',
-      body: 'Flat $6.90 shipping below that, calculated at checkout.',
+      body: 'Flat $8.95 shipping below that, calculated at checkout.',
     },
     {
       title: '30-day returns',

@@ -3,7 +3,8 @@ import { newOrderNumber, newViewToken } from '../_lib/orders.js';
 import { createPayPalOrder } from '../_lib/paypal.js';
 import { loadCatalogOverrides } from '../_lib/catalog.js';
 import { priceOrder } from '../_lib/pricing.js';
-import { isSpinCode, promoForCheckout } from '../_lib/spinCodes.js';
+import { PROMO_CODES } from '../../src/lib/constants.js';
+import { hasUsedCode, isSpinCode, promoForCheckout } from '../_lib/spinCodes.js';
 import { check, db, userFromToken } from '../_lib/supabase.js';
 import { toStateCode } from '../_lib/usStates.js';
 
@@ -54,6 +55,9 @@ export default route(['POST'], async (req, res) => {
   // email: unused, unexpired, and no earlier order.
   const promoCode = text(body.promoCode, 40).toUpperCase() || null;
   const promo = isSpinCode(promoCode) ? await promoForCheckout(promoCode, shipping.email) : null;
+  if (PROMO_CODES[promoCode]?.onePerEmail && (await hasUsedCode(promoCode, shipping.email))) {
+    throw new HttpError(422, `${promoCode} has already been used with this email.`);
+  }
   const overrides = await loadCatalogOverrides();
   const { totals, orderItems } = priceOrder(body.items, {
     promoCode,

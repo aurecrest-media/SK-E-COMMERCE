@@ -74,7 +74,7 @@ export const categoryPath = (categorySlug) => `/shop?category=${encodeURICompone
 /** All prices are integer minor units (cents) to keep the math exact. */
 export const CURRENCY = 'USD';
 export const FREE_SHIPPING_THRESHOLD = 7500; // $75.00
-export const SHIPPING_FLAT_RATE = 690; // $6.90
+export const SHIPPING_FLAT_RATE = 895; // $8.95 (John, Dec 14)
 export const TAX_RATE = 0.0875; // 8.75%, Fountain Valley CA (CDTFA, effective Oct 1, 2026)
 
 export const PROMO_CODES = {
@@ -92,6 +92,8 @@ export const PROMO_CODES = {
     value: 15,
     label: '15% off + free shipping',
     hasFreeShipping: true,
+    // One paid order per email (John, Dec 14). Checked on the server.
+    onePerEmail: true,
   },
 };
 
