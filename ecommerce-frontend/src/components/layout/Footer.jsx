@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiMail, FiMinus, FiPhone, FiPlus } from 'react-icons/fi';
-import { SiFacebook, SiInstagram, SiPinterest, SiTiktok } from 'react-icons/si';
+import { SiFacebook, SiInstagram, SiPinterest, SiTiktok, SiYoutube } from 'react-icons/si';
 import {
   collectionPath,
   COLLECTIONS,
@@ -48,6 +48,7 @@ const SOCIAL_ICONS = {
   instagram: SiInstagram,
   tiktok: SiTiktok,
   pinterest: SiPinterest,
+  youtube: SiYoutube,
 };
 
 const COLUMN_HEADING =

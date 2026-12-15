@@ -201,6 +201,7 @@ export const SOCIAL_LINKS = [
     label: 'Pinterest',
     href: 'https://www.pinterest.com/skenvision_revitalize/',
   },
+  { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@sk-envision' },
 ];
 
 /* --------------------------- announcements -------------------------- */
