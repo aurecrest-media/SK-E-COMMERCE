@@ -9,6 +9,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { BrandMark } from '@/components/layout/BrandMark';
 import { useAsync } from '@/hooks/useAsync';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { cn } from '@/lib/cn';
 import { CONTACT, ROUTES } from '@/lib/constants';
 import { formatCurrency } from '@/lib/formatCurrency';
 import {
@@ -163,10 +164,15 @@ function ShipForm({ order, onShipped }) {
   );
 }
 
-/** Only shown when printing: what goes in the box. */
-function PackingSlip({ order }) {
+/** What goes in the box: shown on screen before printing, and always when printing. */
+function PackingSlip({ order, isShown }) {
   return (
-    <div className="hidden text-black print:block">
+    <div
+      className={cn(
+        'text-black print:block',
+        isShown ? 'rounded-card bg-white p-6 shadow-sm print:p-0 print:shadow-none' : 'hidden',
+      )}
+    >
       <div className="flex items-start justify-between gap-6">
         <BrandMark size="lg" />
         <div className="text-right text-sm">
@@ -225,7 +231,15 @@ export default function AdminOrderPage() {
   const fetchOrder = useCallback(() => getAdminOrder(number), [number]);
   const { data, loading, error, refetch } = useAsync(fetchOrder);
   const [saved, setSaved] = useState(null);
+  const [isSlipShown, setIsSlipShown] = useState(false);
   const order = saved?.number === number ? saved : data;
+
+  // Show the slip on screen first, then print. Phones (iOS above all) printed a
+  // blank page when the slip was only revealed by the print stylesheet.
+  const printSlip = () => {
+    setIsSlipShown(true);
+    window.setTimeout(() => window.print(), 400);
+  };
 
   const back = (
     <Link
@@ -262,7 +276,7 @@ export default function AdminOrderPage() {
 
   return (
     <>
-      <div className="space-y-5 print:hidden">
+      <div className={cn('space-y-5 print:hidden', isSlipShown && 'hidden')}>
         {back}
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -270,7 +284,7 @@ export default function AdminOrderPage() {
           <Badge variant={status.variant} size="md">
             {status.label}
           </Badge>
-          <Button variant="secondary" size="sm" className="ml-auto" onClick={() => window.print()}>
+          <Button variant="secondary" size="sm" className="ml-auto" onClick={printSlip}>
             <FiPrinter aria-hidden="true" className="size-4" />
             Print packing slip
           </Button>
@@ -333,6 +347,24 @@ export default function AdminOrderPage() {
                     <FiExternalLink aria-hidden="true" className="size-3.5" />
                   </a>
                 )}
+                {order.paypalCaptureId && order.status === 'paid' && (
+                  <div className="bg-surface-sunken mb-4 rounded-lg p-3 text-sm">
+                    <a
+                      href="https://www.paypal.com/shiplabel/home"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-brand-700 inline-flex items-center gap-1.5 font-semibold hover:underline"
+                    >
+                      Buy the shipping label in PayPal
+                      <FiExternalLink aria-hidden="true" className="size-3.5" />
+                    </a>
+                    <p className="text-content-muted mt-1">
+                      Opens this payment in PayPal. Choose Ship to buy and print the label. The
+                      tracking number should come back here on its own within about 15 minutes. If
+                      it does not, type it in below.
+                    </p>
+                  </div>
+                )}
                 <ShipForm key={order.status} order={order} onShipped={setSaved} />
               </>
             ) : (
@@ -379,7 +411,19 @@ export default function AdminOrderPage() {
         </Panel>
       </div>
 
-      <PackingSlip order={order} />
+      {isSlipShown && (
+        <div className="mb-6 flex flex-wrap items-center gap-3 print:hidden">
+          <Button variant="secondary" size="sm" onClick={() => setIsSlipShown(false)}>
+            <FiArrowLeft aria-hidden="true" className="size-4" />
+            Back to order
+          </Button>
+          <Button size="sm" onClick={() => window.print()}>
+            <FiPrinter aria-hidden="true" className="size-4" />
+            Print
+          </Button>
+        </div>
+      )}
+      <PackingSlip order={order} isShown={isSlipShown} />
     </>
   );
 }
