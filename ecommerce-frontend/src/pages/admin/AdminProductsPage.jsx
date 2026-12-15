@@ -3,11 +3,14 @@ import { FiPackage } from 'react-icons/fi';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { Image } from '@/components/ui/Image';
 import { Input } from '@/components/ui/Input';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { useAsync } from '@/hooks/useAsync';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { formatCurrency } from '@/lib/formatCurrency';
+import { cardImage } from '@/lib/productImage';
+import { getBaseProduct } from '@/services/productService';
 import {
   AdminError,
   formatDateTime,
@@ -59,68 +62,87 @@ function ProductRow({ product, onSave }) {
   };
 
   const fieldId = `price-${product.id}`;
+  const base = getBaseProduct(product.id);
+  const photo = base ? cardImage(base) : null;
   const isChanged = toCents(price) !== product.priceCents;
 
   return (
-    <li className="rounded-card border-border bg-surface-raised border p-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="font-semibold">{product.title}</span>
-        {product.inStock ? (
-          <Badge variant="success">In stock</Badge>
-        ) : (
-          <Badge variant="danger">Out of stock</Badge>
+    <li className="rounded-card border-border bg-surface-raised flex gap-4 border p-4">
+      {/* The shop's own card photo, so staff can see which item this is. */}
+      <div className="bg-surface rounded-field size-16 shrink-0 overflow-hidden sm:size-24">
+        {photo && (
+          <Image
+            name={photo}
+            alt=""
+            sizes="6rem"
+            ratio="aspect-square"
+            fit="contain"
+            isTransparent
+            className="size-full"
+          />
         )}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-end gap-3">
-        <form onSubmit={handlePrice} className="flex items-end gap-2">
-          <div>
-            <label htmlFor={fieldId} className="text-content-muted block text-xs">
-              Price (USD)
-            </label>
-            <Input
-              id={fieldId}
-              inputMode="decimal"
-              value={price}
-              onChange={(event) => {
-                setPrice(event.target.value);
-                setStatus(null);
-              }}
-              prefix={<span aria-hidden="true">$</span>}
-              className="mt-1 h-10 w-32"
-            />
-          </div>
-          <Button type="submit" size="sm" disabled={!isChanged || isSaving}>
-            Save price
-          </Button>
-        </form>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-semibold">{product.title}</span>
+          {product.inStock ? (
+            <Badge variant="success">In stock</Badge>
+          ) : (
+            <Badge variant="danger">Out of stock</Badge>
+          )}
+        </div>
 
-        <Button
-          type="button"
-          size="sm"
-          variant="secondary"
-          disabled={isSaving}
-          onClick={() =>
-            save(
-              { inStock: !product.inStock },
-              product.inStock ? 'Marked out of stock.' : 'Marked in stock.',
-            )
+        <div className="mt-3 flex flex-wrap items-end gap-3">
+          <form onSubmit={handlePrice} className="flex items-end gap-2">
+            <div>
+              <label htmlFor={fieldId} className="text-content-muted block text-xs">
+                Price (USD)
+              </label>
+              <Input
+                id={fieldId}
+                inputMode="decimal"
+                value={price}
+                onChange={(event) => {
+                  setPrice(event.target.value);
+                  setStatus(null);
+                }}
+                prefix={<span aria-hidden="true">$</span>}
+                className="mt-1 h-10 w-32"
+              />
+            </div>
+            <Button type="submit" size="sm" disabled={!isChanged || isSaving}>
+              Save price
+            </Button>
+          </form>
+
+          <Button
+            type="button"
+            size="sm"
+            variant="secondary"
+            disabled={isSaving}
+            onClick={() =>
+              save(
+                { inStock: !product.inStock },
+                product.inStock ? 'Marked out of stock.' : 'Marked in stock.',
+              )
+            }
+          >
+            {product.inStock ? 'Mark out of stock' : 'Mark in stock'}
+          </Button>
+        </div>
+
+        <p
+          aria-live="polite"
+          className={
+            status?.tone === 'error'
+              ? 'text-danger-600 mt-2 min-h-4 text-xs'
+              : 'text-success-600 mt-2 min-h-4 text-xs'
           }
         >
-          {product.inStock ? 'Mark out of stock' : 'Mark in stock'}
-        </Button>
+          {status?.text}
+        </p>
       </div>
-
-      <p
-        aria-live="polite"
-        className={
-          status?.tone === 'error'
-            ? 'text-danger-600 mt-2 min-h-4 text-xs'
-            : 'text-success-600 mt-2 min-h-4 text-xs'
-        }
-      >
-        {status?.text}
-      </p>
     </li>
   );
 }
