@@ -101,9 +101,10 @@ export function MegaMenu({ label, columns, feature, isWide = false }) {
           >
             <div
               className={cn(
-                // Link columns sit together on the left, the feature card on the
-                // right, inside a centered container so nothing drifts to the edges.
-                isWide && 'mx-auto flex max-w-6xl items-start gap-16 px-8 py-12 xl:gap-20',
+                // Same width and gutters as the header, so the first column lines
+                // up under the logo and the feature card ends under the icons.
+                isWide &&
+                  'mx-auto flex w-full max-w-[90rem] items-start gap-16 px-10 py-12 xl:gap-28',
               )}
             >
               {columns.map((column) => (
@@ -142,12 +143,12 @@ export function MegaMenu({ label, columns, feature, isWide = false }) {
                 <Link
                   to={feature.to}
                   onClick={close}
-                  className="group rounded-card relative ml-auto block w-full max-w-[26rem] overflow-hidden"
+                  className="group rounded-card relative ml-auto block w-full max-w-[26rem] overflow-hidden xl:max-w-[30rem]"
                 >
                   <Image
                     name={feature.image}
                     alt=""
-                    sizes="26rem"
+                    sizes="(min-width: 1280px) 30rem, 26rem"
                     ratio="aspect-[4/3]"
                     imgClassName="object-[50%_30%] transition-transform duration-700 ease-out-soft group-hover:scale-[1.03]"
                   />
