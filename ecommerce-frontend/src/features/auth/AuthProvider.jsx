@@ -58,6 +58,12 @@ export function AuthProvider({ children }) {
       identify({ email: user.email, name: user.name });
       return { ok: true };
     } catch (error) {
+      // 202: the account exists and Supabase emailed a confirmation link.
+      // That is good news, shown as its own screen, never as an error.
+      if (error?.status === 202) {
+        dispatch({ type: 'SUBMIT_FAILURE', payload: null });
+        return { ok: false, needsConfirmation: true };
+      }
       const message = error?.message ?? 'Something went wrong. Please try again.';
       dispatch({ type: 'SUBMIT_FAILURE', payload: message });
       return { ok: false, error: message };

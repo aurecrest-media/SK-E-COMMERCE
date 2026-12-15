@@ -129,6 +129,21 @@ export async function signUp(input) {
 }
 
 /**
+ * Sends the sign-up confirmation email again.
+ * @param {string} email
+ */
+export async function resendConfirmation(email) {
+  if (!isAuthBackendEnabled) return;
+  const supabase = await getSupabase();
+  const { error } = await supabase.auth.resend({
+    type: 'signup',
+    email: String(email).trim().toLowerCase(),
+    options: { emailRedirectTo: `${window.location.origin}/sign-in` },
+  });
+  if (error) throw authError(error);
+}
+
+/**
  * @param {{email: string, password: string}} input
  * @returns {Promise<{id:string,name:string,email:string}>}
  */
