@@ -296,6 +296,8 @@ export const STORAGE_KEYS = {
   ORDERS: 'skenvision.orders.v1',
   CHECKOUT: 'skenvision.checkout.v1',
   SPIN_WHEEL: 'skenvision.spinWheel.v1',
+  /** The id of this browser's spin, so a refresh shows the same prize. */
+  SPIN_ATTEMPT: 'skenvision.spinAttempt.v1',
   LANGUAGE: 'skenvision.language.v1',
   AD_OPT_OUT: 'skenvision.adOptOut.v1',
 };

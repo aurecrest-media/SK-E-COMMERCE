@@ -233,10 +233,13 @@ export const vi = {
     eyebrow: 'Ưu đãi chào mừng',
     spinTitle: 'Quay để trúng thưởng',
     spinBody:
-      'Nhập email và quay để trúng giảm 10%, 15%, 20% hoặc miễn phí vận chuyển cho đơn hàng đầu tiên.',
+      'Quay để trúng giảm 10%, 15%, 20% hoặc miễn phí vận chuyển cho đơn hàng đầu tiên, rồi nhập email để nhận thưởng.',
     spin: 'Quay vòng quay',
     spinning: 'Đang quay…',
     landed: 'Bạn đã trúng {prize}!',
+    claimBody: 'Nhập email để nhận giải cho đơn hàng đầu tiên.',
+    claimButton: 'Nhận giải thưởng',
+    claiming: 'Đang gửi…',
     emailLabel: 'Địa chỉ email',
     emailPlaceholder: 'Địa chỉ email',
     claimedTitle: 'Bạn đã trúng {prize}',
@@ -257,7 +260,7 @@ export const vi = {
     startShopping: 'Bắt đầu mua sắm',
     noThanks: 'Không, cảm ơn',
     legal:
-      'Khi nhập email, bạn đồng ý nhận email tiếp thị từ SK Envision. Việc đồng ý không phải là điều kiện để mua hàng. Có thể hủy đăng ký bất cứ lúc nào. Mỗi email một giải, chỉ cho đơn hàng đầu tiên, mỗi đơn một mã. Mã hết hạn 72 giờ sau khi quay và không áp dụng cho bộ quà lễ hội, phí vận chuyển hoặc thuế.',
+      'Khi nhập email, bạn đồng ý nhận email tiếp thị từ SK Envision. Việc đồng ý không phải là điều kiện để mua hàng. Có thể hủy đăng ký bất cứ lúc nào. Mỗi email một giải, chỉ cho đơn hàng đầu tiên, mỗi đơn một mã. Mã hết hạn 72 giờ sau khi nhận và không áp dụng cho bộ quà lễ hội, phí vận chuyển hoặc thuế.',
   },
   nav: {
     byProduct: 'Theo sản phẩm',

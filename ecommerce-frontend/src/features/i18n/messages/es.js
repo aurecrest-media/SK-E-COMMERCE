@@ -238,10 +238,13 @@ export const es = {
     eyebrow: 'Oferta de bienvenida',
     spinTitle: 'Gira y gana',
     spinBody:
-      'Escribe tu email y gira para ganar un 10 %, 15 % o 20 % de descuento, o envío gratis en tu primer pedido.',
+      'Gira para ganar un 10 %, 15 % o 20 % de descuento, o envío gratis en tu primer pedido. Después, escribe tu email para reclamarlo.',
     spin: 'Girar la ruleta',
     spinning: 'Girando…',
     landed: '¡Has ganado {prize}!',
+    claimBody: 'Escribe tu email para reclamarlo en tu primer pedido.',
+    claimButton: 'Reclamar mi premio',
+    claiming: 'Reclamando…',
     emailLabel: 'Correo electrónico',
     emailPlaceholder: 'Correo electrónico',
     claimedTitle: 'Has ganado {prize}',
@@ -262,7 +265,7 @@ export const es = {
     startShopping: 'Empezar a comprar',
     noThanks: 'No, gracias',
     legal:
-      'Al escribir tu email, aceptas recibir emails de marketing de SK Envision. El consentimiento no es condición de compra. Date de baja cuando quieras. Un premio por email, solo en el primer pedido, un código por pedido. El código caduca 72 horas después de girar y no se aplica a sets navideños, envío ni impuestos.',
+      'Al escribir tu email, aceptas recibir emails de marketing de SK Envision. El consentimiento no es condición de compra. Date de baja cuando quieras. Un premio por email, solo en el primer pedido, un código por pedido. El código caduca 72 horas después de reclamarlo y no se aplica a sets navideños, envío ni impuestos.',
   },
   nav: {
     byProduct: 'Por producto',

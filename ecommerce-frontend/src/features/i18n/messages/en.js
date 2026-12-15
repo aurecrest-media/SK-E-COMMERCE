@@ -236,10 +236,13 @@ export const en = {
     eyebrow: 'Welcome offer',
     spinTitle: 'Spin to win',
     spinBody:
-      'Enter your email and spin for 10%, 15% or 20% off, or free shipping on your first order.',
+      'Spin for 10%, 15% or 20% off, or free shipping on your first order. Then enter your email to claim it.',
     spin: 'Spin the wheel',
     spinning: 'Spinning…',
     landed: 'You won {prize}!',
+    claimBody: 'Enter your email to claim it on your first order.',
+    claimButton: 'Claim my prize',
+    claiming: 'Claiming…',
     emailLabel: 'Email address',
     emailPlaceholder: 'Email address',
     claimedTitle: 'You won {prize}',
@@ -260,7 +263,7 @@ export const en = {
     startShopping: 'Start shopping',
     noThanks: 'No thanks',
     legal:
-      'By entering your email, you agree to receive marketing emails from SK Envision. Consent is not a condition of purchase. Unsubscribe anytime. One prize per email, first order only, one code per order. The code expires 72 hours after you spin and does not apply to holiday sets, shipping or tax.',
+      'By entering your email, you agree to receive marketing emails from SK Envision. Consent is not a condition of purchase. Unsubscribe anytime. One prize per email, first order only, one code per order. The code expires 72 hours after you claim it and does not apply to holiday sets, shipping or tax.',
   },
   nav: {
     byProduct: 'By product',

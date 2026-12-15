@@ -236,10 +236,13 @@ export const fr = {
     eyebrow: 'Offre de bienvenue',
     spinTitle: 'Tournez pour gagner',
     spinBody:
-      'Saisissez votre e-mail et tentez -10 %, -15 %, -20 % ou la livraison offerte sur votre première commande.',
+      'Tentez -10 %, -15 %, -20 % ou la livraison offerte sur votre première commande, puis saisissez votre e-mail pour en profiter.',
     spin: 'Faire tourner la roue',
     spinning: 'La roue tourne…',
     landed: 'Vous avez gagné : {prize} !',
+    claimBody: 'Saisissez votre e-mail pour profiter de votre lot sur votre première commande.',
+    claimButton: 'Récupérer mon lot',
+    claiming: 'Envoi…',
     emailLabel: 'Adresse e-mail',
     emailPlaceholder: 'Adresse e-mail',
     claimedTitle: 'Gagné : {prize}',
@@ -261,7 +264,7 @@ export const fr = {
     startShopping: 'Commencer mes achats',
     noThanks: 'Non merci',
     legal:
-      'En saisissant votre e-mail, vous acceptez de recevoir des e-mails marketing de SK Envision. Ce consentement n’est pas une condition d’achat. Désinscription à tout moment. Un lot par e-mail, première commande uniquement, un code par commande. Le code expire 72 heures après le tirage et ne s’applique ni aux coffrets des fêtes, ni à la livraison, ni aux taxes.',
+      'En saisissant votre e-mail, vous acceptez de recevoir des e-mails marketing de SK Envision. Ce consentement n’est pas une condition d’achat. Désinscription à tout moment. Un lot par e-mail, première commande uniquement, un code par commande. Le code expire 72 heures après sa récupération et ne s’applique ni aux coffrets des fêtes, ni à la livraison, ni aux taxes.',
   },
   nav: {
     byProduct: 'Par produit',

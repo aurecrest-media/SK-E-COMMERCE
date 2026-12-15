@@ -1,4 +1,4 @@
-import { randomBytes, randomInt } from 'node:crypto';
+import { createHash, randomBytes, randomInt } from 'node:crypto';
 import { PROMO_CODES, SPIN_PRIZES, SPIN_WHEEL, spinPromo } from '../../src/lib/constants.js';
 import { HttpError } from './http.js';
 import { check, db } from './supabase.js';
@@ -78,13 +78,17 @@ export async function hasUsedCode(code, email) {
   return rows.length > 0;
 }
 
-/** Issues the email's one code, or returns the one it already has. */
-export async function issueCode(email) {
+/**
+ * Issues the email's one code, or returns the one it already has.
+ * @param {string} email
+ * @param {string} [wonPrize] the prize of the spin being claimed
+ */
+export async function issueCode(email, wonPrize) {
   const existing = await findByEmail(email);
   if (existing) return { row: existing, isNew: false };
 
   const expiresAt = new Date(Date.now() + SPIN_WHEEL.CODE_TTL_HOURS * 3600 * 1000);
-  const prize = drawPrize();
+  const prize = SPIN_PRIZES[wonPrize] ? wonPrize : drawPrize();
   const def = SPIN_PRIZES[prize];
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const { data, error } = await db()
@@ -108,6 +112,72 @@ export async function issueCode(email) {
   }
   throw new Error('Could not issue a spin code');
 }
+
+/* ------------------------- spin first, email after ------------------------- */
+const SPIN_TTL_MS = SPIN_WHEEL.CODE_TTL_HOURS * 3600 * 1000;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** The visitor's network, hashed: never stored as a raw IP address. */
+export function ipHash(req) {
+  const forwarded = String(req.headers?.['x-forwarded-for'] ?? '')
+    .split(',')[0]
+    .trim();
+  const ip = forwarded || req.socket?.remoteAddress || 'unknown';
+  const salt = process.env.SUPABASE_SERVICE_ROLE_KEY ?? 'sk-envision';
+  return createHash('sha256').update(`${salt}:${ip}`).digest('hex');
+}
+
+const isFresh = (row) => Date.now() - new Date(row.created_at).getTime() < SPIN_TTL_MS;
+
+export async function findSpin(id) {
+  if (!UUID.test(String(id ?? ''))) return null;
+  return check(await db().from('spin_attempts').select('*').eq('id', id).maybeSingle());
+}
+
+/**
+ * One spin per browser and per network for 72 hours. The browser sends back
+ * the spin it was given; failing that, the network's latest spin is reused.
+ * Only when neither exists is a new prize drawn. So a refresh, a second tab
+ * or clearing storage on the same connection lands on the same prize.
+ */
+export async function spinOnce(req, knownId) {
+  const known = await findSpin(knownId);
+  if (known && isFresh(known)) return known;
+
+  const hash = ipHash(req);
+  const since = new Date(Date.now() - SPIN_TTL_MS).toISOString();
+  const recent = check(
+    await db()
+      .from('spin_attempts')
+      .select('*')
+      .eq('ip_hash', hash)
+      .gte('created_at', since)
+      .order('created_at', { ascending: false })
+      .limit(1),
+  );
+  if (recent[0]) return recent[0];
+
+  return check(
+    await db()
+      .from('spin_attempts')
+      .insert({ ip_hash: hash, prize: drawPrize() })
+      .select('*')
+      .single(),
+  );
+}
+
+/** Records which email claimed a spin. */
+export async function markSpinClaimed(spin, email) {
+  if (spin.claimed_email) return;
+  check(
+    await db()
+      .from('spin_attempts')
+      .update({ claimed_email: email, claimed_at: new Date().toISOString() })
+      .eq('id', spin.id),
+  );
+}
+
+export { isFresh as isSpinFresh };
 
 /** The promo definition for a row, as the cart and pricing use it. */
 export const promoFromRow = (row) =>

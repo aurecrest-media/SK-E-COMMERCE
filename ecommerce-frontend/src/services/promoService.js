@@ -14,15 +14,35 @@ async function readError(response, fallback) {
 }
 
 /**
- * Spins for this email. Resolves to the promo definition for the bag.
- * @param {string} email
- * @returns {Promise<object>} promo
+ * Spins the wheel, before any email. The server draws and keeps the prize:
+ * sending back the same spinId, or spinning again from the same network,
+ * returns the same prize.
+ * @param {string} [spinId]
+ * @returns {Promise<{ spinId: string, prize: string }>}
  */
-export async function spinForOffer(email) {
+export async function spinWheel(spinId) {
   const response = await fetch('/api/promo/spin', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email }),
+    body: JSON.stringify({ spinId }),
+  });
+  if (!response.ok) {
+    throw new Error(await readError(response, 'The wheel is not available right now.'));
+  }
+  return response.json();
+}
+
+/**
+ * Claims a spin's prize with an email. Resolves to the promo for the bag.
+ * @param {string} spinId
+ * @param {string} email
+ * @returns {Promise<object>} promo
+ */
+export async function claimOffer(spinId, email) {
+  const response = await fetch('/api/promo/claim', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ spinId, email }),
   });
   if (!response.ok) {
     throw new Error(await readError(response, 'The wheel is not available right now.'));

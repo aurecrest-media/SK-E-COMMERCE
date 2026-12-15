@@ -12,7 +12,7 @@ import { ROUTES, SPIN_WHEEL, STORAGE_KEYS } from '@/lib/constants';
 import { email as validateEmail } from '@/lib/validators';
 import { useCart } from '@/features/cart';
 import { useT } from '@/features/i18n';
-import { spinForOffer } from '@/services/promoService';
+import { claimOffer, spinWheel } from '@/services/promoService';
 import { ConfettiBurst } from './ConfettiBurst';
 import { SpinWheel } from './SpinWheel';
 
@@ -38,17 +38,20 @@ function slotFor(prize) {
 
 /**
  * First-visit welcome offer, in a two-panel layout: the gift still life on
- * the left, the wheel and offer on the right. The shopper enters an email and
- * spins; the server draws the prize (mostly 10% off or free shipping, some
- * 15%, rarely 20% on $50+) and issues a code for that email only, first order
- * only, good for 72 hours. The wheel lands on that prize and the code goes
- * into the bag. Shown once per browser, never on checkout, and only after a
- * short delay. Any link to `?offer=welcome` opens it at once.
+ * the left, the wheel and offer on the right. The shopper spins first, with
+ * no email; the server draws the prize (mostly 10% off or free shipping, some
+ * 15%, rarely 20% on $50+) and keeps it, so a refresh or a second spin lands
+ * on the same prize. After the confetti the shopper enters an email to claim
+ * it, and the server issues a code for that email only, first order only,
+ * good for 72 hours, which goes into the bag. Shown once per browser, never
+ * on checkout, and only after a short delay. Any link to `?offer=welcome`
+ * opens it at once.
  *
  * Built on Overlay directly (like Modal and Drawer) because the image panel
  * needs the full height of the dialog, which Modal's header row would break.
  *
- * Step: 'spin' (email) → 'spinning' → 'landed' (brief pause) → 'claimed'.
+ * Step: 'spin' → 'spinning' → 'landed' (confetti, brief pause) → 'claim' (email)
+ * → 'claimed'.
  */
 export function SpinWheelPopup() {
   const { pathname, search } = useLocation();
@@ -56,11 +59,13 @@ export function SpinWheelPopup() {
   const { t, language } = useT();
   const { applyPromo } = useCart();
   const [hasSeen, setHasSeen] = useLocalStorage(STORAGE_KEYS.SPIN_WHEEL, false);
+  const [spinId, setSpinId] = useLocalStorage(STORAGE_KEYS.SPIN_ATTEMPT, null);
   const [isOpen, setIsOpen] = useState(false);
   const [step, setStep] = useState('spin');
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
   const [isSending, setIsSending] = useState(false);
+  const [prize, setPrize] = useState(null);
   const [promo, setPromo] = useState(null);
   const [winIndex, setWinIndex] = useState(0);
   const [confettiOrigin, setConfettiOrigin] = useState(null);
@@ -68,7 +73,8 @@ export function SpinWheelPopup() {
 
   const isCheckout = pathname.startsWith(ROUTES.CHECKOUT);
   const isWheelStep = step === 'spin' || step === 'spinning' || step === 'landed';
-  const prizeName = promo ? t(`welcome.prizes.${promo.prize}`) : '';
+  const wonPrize = promo?.prize ?? prize;
+  const prizeName = wonPrize ? t(`welcome.prizes.${wonPrize}`) : '';
   const expires = promo?.expiresAt
     ? new Intl.DateTimeFormat(language, {
         month: 'long',
@@ -81,7 +87,7 @@ export function SpinWheelPopup() {
   // Hold on the stopped wheel for a beat so the prize under the pointer lands.
   useEffect(() => {
     if (step !== 'landed') return undefined;
-    const id = window.setTimeout(() => setStep('claimed'), LANDED_PAUSE_MS);
+    const id = window.setTimeout(() => setStep('claim'), LANDED_PAUSE_MS);
     return () => window.clearTimeout(id);
   }, [step]);
 
@@ -117,22 +123,39 @@ export function SpinWheelPopup() {
     navigate({ pathname, search: rest ? `?${rest}` : '' }, { replace: true });
   };
 
-  const handleSpin = async (event) => {
-    event?.preventDefault();
+  // Spin first: the server draws the prize and keeps it for this browser.
+  const handleSpin = async () => {
     if (step !== 'spin' || isSending) return;
-    const message = validateEmail(email);
-    if (message) {
+    setIsSending(true);
+    setError('');
+    try {
+      const spin = await spinWheel(spinId ?? undefined);
+      setSpinId(spin.spinId);
+      setPrize(spin.prize);
+      setWinIndex(slotFor(spin.prize));
+      setStep('spinning');
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setIsSending(false);
+    }
+  };
+
+  // Then the email, to claim what the wheel landed on.
+  const handleClaim = async (event) => {
+    event.preventDefault();
+    if (step !== 'claim' || isSending) return;
+    if (validateEmail(email)) {
       setError(t('quiz.unlock.emailError'));
       return;
     }
     setIsSending(true);
     try {
-      const won = await spinForOffer(email.trim());
+      const won = await claimOffer(spinId, email.trim());
       setPromo(won);
-      setWinIndex(slotFor(won.prize));
       applyPromo(won);
       setHasSeen(true);
-      setStep('spinning');
+      setStep('claimed');
     } catch (err) {
       setError(err.message);
     } finally {
@@ -192,11 +215,7 @@ export function SpinWheelPopup() {
             />
 
             {isWheelStep && (
-              <form
-                onSubmit={handleSpin}
-                noValidate
-                className="mt-5 flex w-full flex-col items-center"
-              >
+              <div className="mt-5 flex w-full flex-col items-center">
                 <p className="text-gold-600 text-[0.6875rem] font-semibold tracking-[0.2em] uppercase">
                   {t('welcome.eyebrow')}
                 </p>
@@ -214,50 +233,17 @@ export function SpinWheelPopup() {
 
                 {step === 'spin' ? (
                   <div className="mt-7 w-full max-w-xs">
-                    <label htmlFor="spin-email" className="sr-only">
-                      {t('welcome.emailLabel')}
-                    </label>
-                    <Input
-                      id="spin-email"
-                      type="email"
-                      autoComplete="email"
-                      value={email}
-                      onChange={(event) => {
-                        setEmail(event.target.value);
-                        setError('');
-                      }}
-                      placeholder={t('welcome.emailPlaceholder')}
-                      hasError={Boolean(error)}
-                      aria-describedby="spin-email-feedback"
-                      className="h-12"
-                    />
-                    <p
-                      id="spin-email-feedback"
-                      aria-live="polite"
-                      className="text-danger-600 mt-1 min-h-4 text-left text-xs"
-                    >
-                      {error}
-                    </p>
                     <Button
-                      type="submit"
+                      type="button"
                       size="lg"
                       isFullWidth
-                      className="mt-2"
+                      onClick={handleSpin}
                       disabled={isSending}
                     >
                       {isSending ? t('welcome.spinning') : t('welcome.spin')}
                     </Button>
-                    {/* Consent and offer terms at the point of sign-up (CAN-SPAM, CCPA
-                        notice at collection and financial-incentive notice). */}
-                    <p className="text-content-muted mt-3 text-left text-[0.6875rem] leading-snug">
-                      {t('welcome.legal')}{' '}
-                      <Link to={ROUTES.TERMS} onClick={close} className="text-content underline">
-                        {t('footer.terms')}
-                      </Link>
-                      {' · '}
-                      <Link to={ROUTES.PRIVACY} onClick={close} className="text-content underline">
-                        {t('footer.privacy')}
-                      </Link>
+                    <p aria-live="polite" className="text-danger-600 mt-2 min-h-4 text-xs">
+                      {error}
                     </p>
                   </div>
                 ) : (
@@ -270,6 +256,63 @@ export function SpinWheelPopup() {
                       : t('welcome.landed', { prize: prizeName })}
                   </p>
                 )}
+              </div>
+            )}
+
+            {step === 'claim' && (
+              <form
+                onSubmit={handleClaim}
+                noValidate
+                className="mt-6 flex w-full max-w-xs flex-col items-center"
+              >
+                <p className="text-gold-600 text-[0.6875rem] font-semibold tracking-[0.2em] uppercase">
+                  {t('welcome.eyebrow')}
+                </p>
+                <h2 id={TITLE_ID} className="font-display mt-2 text-3xl tracking-tight uppercase">
+                  {t('welcome.landed', { prize: prizeName })}
+                </h2>
+                <p className="text-content-muted mt-2 text-sm">{t('welcome.claimBody')}</p>
+                <div className="mt-6 w-full">
+                  <label htmlFor="spin-email" className="sr-only">
+                    {t('welcome.emailLabel')}
+                  </label>
+                  <Input
+                    id="spin-email"
+                    type="email"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(event) => {
+                      setEmail(event.target.value);
+                      setError('');
+                    }}
+                    placeholder={t('welcome.emailPlaceholder')}
+                    hasError={Boolean(error)}
+                    aria-describedby="spin-email-feedback"
+                    className="h-12"
+                  />
+                  <p
+                    id="spin-email-feedback"
+                    aria-live="polite"
+                    className="text-danger-600 mt-1 min-h-4 text-left text-xs"
+                  >
+                    {error}
+                  </p>
+                  <Button type="submit" size="lg" isFullWidth className="mt-2" disabled={isSending}>
+                    {isSending ? t('welcome.claiming') : t('welcome.claimButton')}
+                  </Button>
+                  {/* Consent and offer terms at the point of sign-up (CAN-SPAM, CCPA
+                      notice at collection and financial-incentive notice). */}
+                  <p className="text-content-muted mt-3 text-left text-[0.6875rem] leading-snug">
+                    {t('welcome.legal')}{' '}
+                    <Link to={ROUTES.TERMS} onClick={close} className="text-content underline">
+                      {t('footer.terms')}
+                    </Link>
+                    {' · '}
+                    <Link to={ROUTES.PRIVACY} onClick={close} className="text-content underline">
+                      {t('footer.privacy')}
+                    </Link>
+                  </p>
+                </div>
               </form>
             )}
 
