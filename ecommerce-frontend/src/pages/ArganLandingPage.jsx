@@ -98,7 +98,7 @@ export default function ArganLandingPage() {
       {/* Video (or the package photo) first, then the offer. */}
       <Container width="wide" className="pt-6 pb-14 lg:pt-12 lg:pb-20">
         <div className="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] md:gap-14">
-          <div className="rounded-panel bg-surface-raised shadow-lifted mx-auto w-full max-w-sm overflow-hidden">
+          <div className="rounded-panel bg-surface-raised shadow-lifted mx-auto w-full max-w-[15rem] overflow-hidden sm:max-w-xs md:max-w-sm">
             {HERO_VIDEO ? (
               <video
                 src={HERO_VIDEO.src}
