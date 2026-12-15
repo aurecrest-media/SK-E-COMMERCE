@@ -71,7 +71,9 @@ export function SpinWheelPopup() {
   const [confettiOrigin, setConfettiOrigin] = useState(null);
   const wheelRef = useRef(null);
 
-  const isCheckout = pathname.startsWith(ROUTES.CHECKOUT);
+  // Never over checkout, and not on the creator landing page, where the
+  // package (a holiday set, which codes don't apply to) is the one offer.
+  const isCheckout = pathname.startsWith(ROUTES.CHECKOUT) || pathname === '/argan';
   const isWheelStep = step === 'spin' || step === 'spinning' || step === 'landed';
   const wonPrize = promo?.prize ?? prize;
   const prizeName = wonPrize ? t(`welcome.prizes.${wonPrize}`) : '';
