@@ -446,7 +446,7 @@ export const vi = {
   },
   seo: {
     collection:
-      'Mua {name} từ SK Envision: chăm sóc tóc và da tự nhiên với dầu argan, collagen và chiết xuất thực vật. Miễn phí vận chuyển tại Mỹ cho đơn từ 75 $.',
+      'Mua {name} từ SK Envision: chăm sóc tóc và da tự nhiên với dầu argan, collagen và chiết xuất thực vật. Miễn phí vận chuyển tại Mỹ cho đơn từ 89 $.',
     shopTitle: 'Tất cả sản phẩm',
     shop: 'Tất cả sản phẩm SK Envision: dầu gội và dầu xả dầu argan, mặt nạ tóc, serum dưỡng da đầu, kem trị đốm nâu và collagen, serum dưỡng mi và bộ quà.',
     about:

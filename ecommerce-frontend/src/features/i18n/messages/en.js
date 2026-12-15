@@ -450,7 +450,7 @@ export const en = {
   },
   seo: {
     collection:
-      'Shop {name} from SK Envision: natural hair and skin care made with argan oil, collagen and botanical extracts. Free US shipping over $75.',
+      'Shop {name} from SK Envision: natural hair and skin care made with argan oil, collagen and botanical extracts. Free US shipping over $89.',
     shopTitle: 'Shop all products',
     shop: 'Shop every SK Envision product: argan oil shampoo and conditioner, hair masks, scalp serum, dark spot and collagen creams, lash and brow serum and gift sets.',
     about:

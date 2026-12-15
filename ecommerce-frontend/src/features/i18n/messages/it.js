@@ -450,7 +450,7 @@ export const it = {
   },
   seo: {
     collection:
-      'Acquista {name} di SK Envision: cura naturale di capelli e pelle con olio di argan, collagene ed estratti botanici. Spedizione gratuita negli USA da 75 $.',
+      'Acquista {name} di SK Envision: cura naturale di capelli e pelle con olio di argan, collagene ed estratti botanici. Spedizione gratuita negli USA da 89 $.',
     shopTitle: 'Tutti i prodotti',
     shop: 'Tutti i prodotti SK Envision: shampoo e balsamo all’olio di argan, maschere, siero per il cuoio capelluto, creme anti-macchie e al collagene, siero ciglia e set regalo.',
     about:

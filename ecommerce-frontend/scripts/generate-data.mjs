@@ -559,7 +559,7 @@ const content = {
     },
     {
       q: 'Do you ship internationally?',
-      a: 'Not yet. We ship within the United States only, and orders over $75 ship free.',
+      a: 'Not yet. We ship within the United States only, and orders over $89 ship free.',
     },
   ],
   benefits: [
@@ -572,7 +572,7 @@ const content = {
       body: 'Never tested on animals, with responsible packaging wherever possible.',
     },
     {
-      title: 'Free shipping over $75',
+      title: 'Free shipping over $89',
       body: 'Flat $8.95 shipping below that, calculated at checkout.',
     },
     {

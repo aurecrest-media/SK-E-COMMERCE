@@ -452,7 +452,7 @@ export const es = {
   },
   seo: {
     collection:
-      'Compra {name} de SK Envision: cuidado natural del pelo y la piel con aceite de argán, colágeno y extractos botánicos. Envío gratis en EE. UU. desde 75 $.',
+      'Compra {name} de SK Envision: cuidado natural del pelo y la piel con aceite de argán, colágeno y extractos botánicos. Envío gratis en EE. UU. desde 89 $.',
     shopTitle: 'Todos los productos',
     shop: 'Todos los productos SK Envision: champú y acondicionador de aceite de argán, mascarillas, sérum para el cuero cabelludo, cremas antimanchas y de colágeno, sérum de pestañas y sets de regalo.',
     about:

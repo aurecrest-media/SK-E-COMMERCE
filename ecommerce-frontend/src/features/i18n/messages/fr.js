@@ -452,7 +452,7 @@ export const fr = {
   },
   seo: {
     collection:
-      'Achetez {name} chez SK Envision : soins naturels des cheveux et de la peau à l’huile d’argan, au collagène et aux extraits botaniques. Livraison offerte aux États-Unis dès 75 $.',
+      'Achetez {name} chez SK Envision : soins naturels des cheveux et de la peau à l’huile d’argan, au collagène et aux extraits botaniques. Livraison offerte aux États-Unis dès 89 $.',
     shopTitle: 'Tous les produits',
     shop: 'Tous les produits SK Envision : shampooing et après-shampooing à l’huile d’argan, masques, sérum pour le cuir chevelu, crèmes anti-taches et au collagène, sérum pour cils et coffrets.',
     about:

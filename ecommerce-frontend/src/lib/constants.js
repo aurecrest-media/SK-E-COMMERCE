@@ -73,7 +73,7 @@ export const categoryPath = (categorySlug) => `/shop?category=${encodeURICompone
 /* ------------------------------ money ------------------------------ */
 /** All prices are integer minor units (cents) to keep the math exact. */
 export const CURRENCY = 'USD';
-export const FREE_SHIPPING_THRESHOLD = 7500; // $75.00
+export const FREE_SHIPPING_THRESHOLD = 8900; // $89.00 (John, Dec 14)
 export const SHIPPING_FLAT_RATE = 895; // $8.95 (John, Dec 14)
 export const TAX_RATE = 0.0875; // 8.75%, Fountain Valley CA (CDTFA, effective Oct 1, 2026)
 
