@@ -27,7 +27,7 @@ const INCLUDED = [
 /**
  * The creator video at the top (vertical, 9:16). Leave null to show the
  * package photo; set { src, poster } once Leslie's or Scott's video is in
- * /public/video, e.g. { src: '/video/argan-ugc.mp4', poster: '/video/argan-ugc.jpg' }.
+ * /public/video (the frame turns 9:16 for it), e.g. { src: '/video/argan-ugc.mp4', poster: '/video/argan-ugc.jpg' }.
  */
 const HERO_VIDEO = null;
 
@@ -98,7 +98,7 @@ export default function ArganLandingPage() {
       {/* Video (or the package photo) first, then the offer. */}
       <Container width="wide" className="pt-6 pb-14 lg:pt-12 lg:pb-20">
         <div className="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] md:gap-14">
-          <div className="rounded-panel bg-surface-raised shadow-lifted mx-auto w-full max-w-[15rem] overflow-hidden sm:max-w-xs md:max-w-sm">
+          <div className="rounded-panel bg-surface-raised shadow-lifted mx-auto w-full max-w-[18rem] overflow-hidden sm:max-w-xs md:max-w-sm">
             {HERO_VIDEO ? (
               <video
                 src={HERO_VIDEO.src}
@@ -112,10 +112,10 @@ export default function ArganLandingPage() {
               />
             ) : (
               <Image
-                name="holiday-argan-trio"
+                name="holiday-hair-roses"
                 alt={t('landing.argan.mediaAlt')}
                 sizes="(min-width: 768px) 24rem, 90vw"
-                ratio="aspect-[9/16]"
+                ratio="aspect-[4/5]"
                 priority
               />
             )}
