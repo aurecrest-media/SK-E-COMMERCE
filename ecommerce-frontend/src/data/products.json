@@ -57,10 +57,7 @@
     "reviewCount": 8,
     "stock": 11,
     "variants": {
-      "sizes": [
-        "8 oz duo",
-        "17 oz duo"
-      ],
+      "sizes": [],
       "colors": []
     },
     "tags": [],
@@ -93,10 +90,7 @@
     "reviewCount": 0,
     "stock": 14,
     "variants": {
-      "sizes": [
-        "8 oz",
-        "17 oz"
-      ],
+      "sizes": [],
       "colors": []
     },
     "tags": [],
@@ -340,10 +334,7 @@
     "reviewCount": 17,
     "stock": 10,
     "variants": {
-      "sizes": [
-        "8 oz",
-        "16 oz"
-      ],
+      "sizes": [],
       "colors": []
     },
     "tags": [],
@@ -408,10 +399,7 @@
     "reviewCount": 12,
     "stock": 23,
     "variants": {
-      "sizes": [
-        "8 oz",
-        "17 oz"
-      ],
+      "sizes": [],
       "colors": []
     },
     "tags": [],

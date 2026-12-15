@@ -179,12 +179,12 @@ const OVERRIDES = {
 /** Shade names as shoppers should read them (the source has typos). */
 const COLOR_NAMES = { 'Chest Nut Brown': 'Chestnut Brown', Blond: 'Blonde' };
 
-/** Size axes that exist on the real products (bottle sizes shown on packaging). */
+/**
+ * Size choices. SK sells one size of the argan shampoo, conditioner, duo and
+ * hair mask, so they have no size picker: the 8 oz options had no source and
+ * were removed (John, Dec 15). Scalp serum sizes are unconfirmed.
+ */
 const SIZES = {
-  'argan-shampoo': ['8 oz', '17 oz'],
-  'argan-conditioner': ['8 oz', '17 oz'],
-  'argan-shampoo-conditioner': ['8 oz duo', '17 oz duo'],
-  'repair-hair-mask': ['8 oz', '16 oz'],
   'scalp-hair-serum': ['2 oz', '4 oz'],
 };
 
