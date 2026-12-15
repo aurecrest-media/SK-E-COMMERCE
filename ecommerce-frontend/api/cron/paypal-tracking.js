@@ -57,6 +57,11 @@ export default route(['GET'], async (req, res) => {
     }
   }
 
-  if (shipped.length) console.log('Shipped from PayPal tracking:', shipped.join(', '));
+  // One line per run, so the Vercel logs show the check is alive.
+  console.log(
+    `PayPal tracking check: ${orders.length} checked, ${shipped.length} shipped` +
+      (shipped.length ? ` (${shipped.join(', ')})` : '') +
+      (failed.length ? `, ${failed.length} failed` : ''),
+  );
   return send(res, 200, { checked: orders.length, shipped, failed });
 });
