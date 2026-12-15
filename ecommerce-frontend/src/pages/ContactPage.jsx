@@ -7,6 +7,7 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { PageShell } from '@/components/layout/PageShell';
 import { useForm } from '@/hooks/useForm';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { apiFetch } from '@/lib/backend';
 import { CONTACT, ROUTES } from '@/lib/constants';
 import { email as validateEmail, required } from '@/lib/validators';
 
@@ -28,28 +29,24 @@ const DETAILS = [
   { icon: FiMapPin, label: 'Mailing address', value: CONTACT.ADDRESS_LINES.join(', ') },
 ];
 
-/**
- * The form has no mail server behind it, so it hands the message to the
- * shopper's own email app, addressed to us and filled in. Nothing is lost
- * and replies land in their inbox.
- */
-function openEmailDraft({ name, email, subject, message }) {
-  const body = `${message.trim()}\n\n${name.trim()}\n${email.trim()}`;
-  window.location.href = `mailto:${CONTACT.EMAIL}?subject=${encodeURIComponent(
-    subject.trim(),
-  )}&body=${encodeURIComponent(body)}`;
-}
-
 export default function ContactPage() {
   usePageMeta({ title: 'Contact us', path: '/contact' });
   const [isSent, setIsSent] = useState(false);
+  const [sendError, setSendError] = useState('');
+  const [website, setWebsite] = useState('');
 
+  // Sent to /api/contact: saved for /admin > Messages and emailed to the store inbox.
   const form = useForm({
     initialValues: { name: '', email: '', subject: '', message: '' },
     schema: SCHEMA,
-    onSubmit: (values) => {
-      openEmailDraft(values);
-      setIsSent(true);
+    onSubmit: async (values) => {
+      setSendError('');
+      try {
+        await apiFetch('/api/contact', { method: 'POST', body: { ...values, website } });
+        setIsSent(true);
+      } catch (err) {
+        setSendError(err.message);
+      }
     },
   });
 
@@ -68,14 +65,9 @@ export default function ContactPage() {
               <span className="bg-success-50 text-success-600 grid size-12 place-items-center rounded-full">
                 <FiCheckCircle aria-hidden="true" className="size-6" />
               </span>
-              <h2 className="font-display mt-5 text-2xl">Almost there</h2>
+              <h2 className="font-display mt-5 text-2xl">Message sent</h2>
               <p className="text-content-muted mt-2 text-sm leading-relaxed">
-                Your email app should have opened with your message ready to send. Press send there
-                and we will reply within one business day. Nothing opened? Email us at{' '}
-                <a href={`mailto:${CONTACT.EMAIL}`} className="text-content font-medium underline">
-                  {CONTACT.EMAIL}
-                </a>
-                .
+                Thank you. We will reply to your email within one business day.
               </p>
               <Button
                 variant="secondary"
@@ -131,8 +123,30 @@ export default function ContactPage() {
                 />
               </FormField>
 
-              <Button type="submit" size="lg" className="self-start">
-                Continue in email
+              {/* Left empty by people; bots fill it in. */}
+              <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                <label htmlFor="website">Website</label>
+                <input
+                  id="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(event) => setWebsite(event.target.value)}
+                />
+              </div>
+
+              {sendError && (
+                <p role="alert" className="text-danger-600 text-sm">
+                  {sendError} You can also email us at{' '}
+                  <a href={`mailto:${CONTACT.EMAIL}`} className="font-medium underline">
+                    {CONTACT.EMAIL}
+                  </a>
+                  .
+                </p>
+              )}
+
+              <Button type="submit" size="lg" className="self-start" disabled={form.isSubmitting}>
+                {form.isSubmitting ? 'Sending…' : 'Send message'}
               </Button>
             </form>
           )}

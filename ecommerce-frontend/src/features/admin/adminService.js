@@ -24,6 +24,11 @@ export async function shipAdminOrder(body) {
   return order;
 }
 
+export async function listAdminMessages() {
+  const { messages } = await apiFetch('/api/admin/messages');
+  return messages;
+}
+
 export async function listAdminCustomers() {
   const { customers } = await apiFetch('/api/admin/customers');
   return customers;

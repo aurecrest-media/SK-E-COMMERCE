@@ -35,6 +35,7 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 const AdminOrdersPage = lazy(() => import('@/pages/admin/AdminOrdersPage'));
 const AdminOrderPage = lazy(() => import('@/pages/admin/AdminOrderPage'));
 const AdminCustomersPage = lazy(() => import('@/pages/admin/AdminCustomersPage'));
+const AdminMessagesPage = lazy(() => import('@/pages/admin/AdminMessagesPage'));
 const AdminProductsPage = lazy(() => import('@/pages/admin/AdminProductsPage'));
 
 /**
@@ -109,6 +110,7 @@ export const routes = [
           { index: true, element: <Navigate to="orders" replace /> },
           { path: 'orders', element: <AdminOrdersPage /> },
           { path: 'orders/:number', element: <AdminOrderPage /> },
+          { path: 'messages', element: <AdminMessagesPage /> },
           { path: 'customers', element: <AdminCustomersPage /> },
           { path: 'products', element: <AdminProductsPage /> },
         ],
