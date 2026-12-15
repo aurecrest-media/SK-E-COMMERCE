@@ -225,7 +225,14 @@ export function SpinWheelPopup() {
                   {t('welcome.spinTitle')}
                 </h2>
                 <p className="text-content-muted mt-2 max-w-xs text-sm">{t('welcome.spinBody')}</p>
-                <div ref={wheelRef} className="mt-6 w-full">
+                {/* A tap anywhere on the wheel spins it too (John, Dec 15). The
+                    Spin button below stays the keyboard and screen reader way in,
+                    and handleSpin still allows one spin only. */}
+                <div
+                  ref={wheelRef}
+                  onClick={handleSpin}
+                  className={cn('mt-6 w-full', step === 'spin' && !isSending && 'cursor-pointer')}
+                >
                   <SpinWheel
                     isSpinning={step === 'spinning' || step === 'landed'}
                     winIndex={winIndex}
