@@ -26,6 +26,7 @@ const OrdersPage = lazy(() => import('@/pages/OrdersPage'));
 const OrderConfirmationPage = lazy(() => import('@/pages/OrderConfirmationPage'));
 const CollectionPage = lazy(() => import('@/pages/CollectionPage'));
 const GiftGuidePage = lazy(() => import('@/pages/GiftGuidePage'));
+const ArganLandingPage = lazy(() => import('@/pages/ArganLandingPage'));
 const QuizPage = lazy(() => import('@/pages/QuizPage'));
 const JournalPage = lazy(() => import('@/pages/JournalPage'));
 const JournalPostPage = lazy(() => import('@/pages/JournalPostPage'));
@@ -51,6 +52,8 @@ export const routes = [
       { path: 'shop/:slug', element: <ProductDetailPage /> },
       { path: 'collections/:slug', element: <CollectionPage /> },
       { path: 'gift-guide', element: <GiftGuidePage /> },
+      // Creator video landing page; not in the menus, noindex (Dec 15).
+      { path: 'argan', element: <ArganLandingPage /> },
       { path: 'quiz/:quizId', element: <QuizPage /> },
       { path: 'journal', element: <JournalPage /> },
       { path: 'journal/:slug', element: <JournalPostPage /> },

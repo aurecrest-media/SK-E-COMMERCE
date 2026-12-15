@@ -2,6 +2,7 @@ import { apiFetch, getAccessToken, isPayPalEnabled } from '@/lib/backend';
 import { MOCK_LATENCY_MS, STORAGE_KEYS } from '@/lib/constants';
 import { readStorage, writeStorage } from '@/lib/storage';
 import { ServiceError } from './productService';
+import { readAttribution } from '@/lib/attribution';
 
 /**
  * Order persistence. With PayPal configured (see lib/backend.js) orders live
@@ -108,7 +109,10 @@ export async function getOrderById(orderId, viewToken = null) {
  * @returns {Promise<{paypalOrderId: string, orderNumber: string}>}
  */
 export function startPayPalCheckout(draft) {
-  return apiFetch('/api/checkout/create', { method: 'POST', body: draft });
+  return apiFetch('/api/checkout/create', {
+    method: 'POST',
+    body: { ...draft, attribution: readAttribution() },
+  });
 }
 
 /**

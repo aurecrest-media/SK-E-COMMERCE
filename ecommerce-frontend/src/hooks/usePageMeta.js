@@ -34,7 +34,15 @@ const CANONICAL_ORIGIN = (import.meta.env.VITE_SITE_URL || 'https://skenvisionti
   '',
 );
 
-export function usePageMeta({ title, description, path, image, type = 'website', jsonLd }) {
+export function usePageMeta({
+  title,
+  description,
+  path,
+  image,
+  type = 'website',
+  jsonLd,
+  noindex = false,
+}) {
   const ldText = jsonLd ? JSON.stringify(jsonLd) : '';
 
   useEffect(() => {
@@ -59,5 +67,9 @@ export function usePageMeta({ title, description, path, image, type = 'website',
     const ld = headTag('script', 'id', 'ld-json');
     ld.setAttribute('type', 'application/ld+json');
     ld.textContent = ldText;
-  }, [title, description, path, image, type, ldText]);
+
+    // Pages kept out of search for now (e.g. the creator landing pages).
+    const robots = headTag('meta', 'name', 'robots');
+    robots.setAttribute('content', noindex ? 'noindex, nofollow' : 'index, follow');
+  }, [title, description, path, image, type, ldText, noindex]);
 }

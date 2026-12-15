@@ -65,6 +65,7 @@ export function toAdminOrder(order, items = []) {
     },
     shippingMethod: order.shipping_method,
     promoCode: order.promo_code,
+    source: order.utm ?? null,
     totals: {
       subtotal: order.subtotal_cents,
       discount: order.discount_cents,

@@ -111,7 +111,7 @@ export default function GiftGuidePage() {
         <div className="relative aspect-[3/2] md:aspect-auto md:min-h-80">
           <div className="absolute inset-0">
             <Image
-              name="holiday-lineup"
+              name="holiday-lineup-gold"
               alt=""
               sizes="(min-width: 768px) 50vw, 100vw"
               priority

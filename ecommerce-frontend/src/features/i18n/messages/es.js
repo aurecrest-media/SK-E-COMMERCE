@@ -55,6 +55,53 @@ export const es = {
     signIn: '¿Ya lo confirmaste? Inicia sesión',
     close: 'Cerrar',
   },
+  landing: {
+    argan: {
+      eyebrow: 'El pack Argan Repair',
+      title: 'Cabello suave y liso en tres pasos sencillos',
+      subtitle:
+        'Champú de aceite de argán, acondicionador de aceite de argán y la mascarilla reparadora con proteínas, juntos en un solo pedido.',
+      buyNow: 'Comprar ahora',
+      addToBag: 'Añadir a la cesta',
+      soldOut: 'Agotado',
+      priceNote: 'Los impuestos y el envío se suman al pagar.',
+      trustShipping: 'Envío gratis en pedidos de más de {amount}',
+      trustCrueltyFree: 'Cruelty-free, nunca probado en animales',
+      trustReturns: 'Devoluciones en 30 días de productos sin abrir',
+      benefitsTitle: 'Por qué funciona',
+      benefit1Title: 'Aceite de argán',
+      benefit1Body:
+        'Rico en vitamina E y ácidos grasos para un cabello suave, brillante y manejable.',
+      benefit2Title: 'Proteínas',
+      benefit2Body:
+        'La mascarilla ayuda a reconstruir el cabello seco y dañado y a reducir la rotura.',
+      benefit3Title: 'Una rutina sencilla',
+      benefit3Body: 'Limpia, acondiciona y trata con tres productos hechos para funcionar juntos.',
+      includedTitle: 'Qué incluye',
+      howTitle: 'Cómo se usa',
+      step1: 'Lava con el champú de aceite de argán y aclara.',
+      step2: 'Aplica el acondicionador en medios y puntas, y aclara.',
+      step3:
+        'Una o dos veces por semana, usa la mascarilla en lugar del acondicionador y déjala actuar de 5 a 10 minutos.',
+      faqTitle: 'Preguntas',
+      faq1Q: '¿Para qué tipos de cabello es?',
+      faq1A: 'Para todo tipo de cabello. Está pensado sobre todo para el cabello seco o dañado.',
+      faq2Q: '¿Cada cuánto uso la mascarilla?',
+      faq2A:
+        'Una o dos veces por semana, en lugar del acondicionador. Déjala de 5 a 10 minutos y aclara.',
+      faq3Q: '¿Cuánto cuesta el envío?',
+      faq3A:
+        'El envío estándar en EE. UU. cuesta {rate} y es gratis en pedidos de más de {amount}.',
+      faq4Q: '¿Puedo devolverlo?',
+      faq4A:
+        'Sí. Los productos sin abrir se pueden devolver en los 30 días siguientes a la entrega con reembolso completo.',
+      faq5Q: '¿Puedo enviarlo como regalo?',
+      faq5A: 'Sí. Escribe la dirección en EE. UU. de la persona al pagar.',
+      ctaTitle: '¿Lista para un cabello más suave?',
+      mediaAlt: 'Champú, acondicionador y mascarilla de aceite de argán de SK Envision',
+      photoAlt: 'El pack Argan Repair con una caja de regalo dorada',
+    },
+  },
   cart: {
     open: 'Abrir la cesta, {count} artículos',
     openEmpty: 'Abrir la cesta, vacía',

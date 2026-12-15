@@ -105,6 +105,10 @@ function orderProps(order, items, site) {
     Shipping: dollars(order.shipping_cents),
     Tax: dollars(order.tax_cents),
     ShippingMethod: order.shipping_method,
+    // Where the order came from (utm tags on the link), for Klaviyo reports.
+    UtmSource: order.utm?.utm_source ?? '',
+    UtmCampaign: order.utm?.utm_campaign ?? '',
+    UtmContent: order.utm?.utm_content ?? '',
     Items: lines,
     ShippingAddress: {
       FirstName: order.first_name ?? '',

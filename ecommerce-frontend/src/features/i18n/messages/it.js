@@ -55,6 +55,53 @@ export const it = {
     signIn: 'Già confermato? Accedi',
     close: 'Chiudi',
   },
+  landing: {
+    argan: {
+      eyebrow: 'Il kit Argan Repair',
+      title: 'Capelli morbidi e lisci in tre semplici passaggi',
+      subtitle:
+        'Shampoo all’olio di argan, balsamo all’olio di argan e la maschera riparatrice alle proteine, insieme in un unico ordine.',
+      buyNow: 'Acquista ora',
+      addToBag: 'Aggiungi al carrello',
+      soldOut: 'Esaurito',
+      priceNote: 'Tasse e spedizione si aggiungono al checkout.',
+      trustShipping: 'Spedizione gratuita per ordini oltre {amount}',
+      trustCrueltyFree: 'Cruelty-free, mai testato sugli animali',
+      trustReturns: 'Resi entro 30 giorni per i prodotti non aperti',
+      benefitsTitle: 'Perché funziona',
+      benefit1Title: 'Olio di argan',
+      benefit1Body:
+        'Ricco di vitamina E e acidi grassi per capelli morbidi, luminosi e facili da gestire.',
+      benefit2Title: 'Proteine',
+      benefit2Body:
+        'La maschera aiuta a ricostruire i capelli secchi e danneggiati e a ridurre le rotture.',
+      benefit3Title: 'Una routine semplice',
+      benefit3Body: 'Lava, condiziona e tratta con tre prodotti pensati per funzionare insieme.',
+      includedTitle: 'Cosa include',
+      howTitle: 'Come si usa',
+      step1: 'Lava con lo shampoo all’olio di argan e risciacqua.',
+      step2: 'Distribuisci il balsamo su lunghezze e punte, poi risciacqua.',
+      step3:
+        'Una o due volte a settimana, usa la maschera al posto del balsamo e lasciala in posa da 5 a 10 minuti.',
+      faqTitle: 'Domande',
+      faq1Q: 'Per quali tipi di capelli è?',
+      faq1A: 'Per tutti i tipi di capelli, in particolare per quelli secchi o danneggiati.',
+      faq2Q: 'Ogni quanto usare la maschera?',
+      faq2A:
+        'Una o due volte a settimana, al posto del balsamo. Lasciala in posa da 5 a 10 minuti, poi risciacqua.',
+      faq3Q: 'Quanto costa la spedizione?',
+      faq3A:
+        'La spedizione standard negli Stati Uniti costa {rate} ed è gratuita per ordini oltre {amount}.',
+      faq4Q: 'Posso restituirlo?',
+      faq4A:
+        'Sì. I prodotti non aperti si possono restituire entro 30 giorni dalla consegna con rimborso completo.',
+      faq5Q: 'Posso regalarlo?',
+      faq5A: 'Sì. Inserisci al checkout l’indirizzo negli Stati Uniti della persona.',
+      ctaTitle: 'Pronta per capelli più morbidi?',
+      mediaAlt: 'Shampoo, balsamo e maschera all’olio di argan SK Envision',
+      photoAlt: 'Il kit Argan Repair con una scatola regalo dorata',
+    },
+  },
   cart: {
     open: 'Apri il carrello, {count} articoli',
     openEmpty: 'Apri il carrello, vuoto',

@@ -10,6 +10,7 @@ import { AnnouncementBar } from './AnnouncementBar';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { RouteFallback } from './RouteFallback';
+import { captureAttribution } from '@/lib/attribution';
 
 /**
  * Chrome that persists across every route.
@@ -25,6 +26,7 @@ export function RootLayout() {
   // Ad platforms count page views by route, since the app never reloads.
   useEffect(() => {
     adPageView();
+    captureAttribution(search, pathname);
   }, [pathname, search]);
 
   return (

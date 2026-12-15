@@ -302,6 +302,11 @@ const LOCAL_ART = Object.entries({
   'holiday-haircare-collection': 'product', // shampoo, conditioner and mask, gold gift box
   'holiday-color-set': 'product', // shampoo, conditioner and color shampoo (3:2)
   'holiday-skin-set': 'product', // dark spot cream, wrinkle cream and eye serum
+  // Sent Dec 15. The green-ribbon shot is cropped before the dark spot box (its
+  // "organic" badge) and the trio shot before the serum (its label name).
+  'holiday-lineup-gold': 'product', // full lineup, gold ribbon and candles (3:2)
+  'holiday-color-green': 'product', // shampoo, conditioner and color shampoo, green ribbon
+  'holiday-argan-trio': 'product', // shampoo, conditioner and mask, tall (11:20)
 }).map(([name, kind]) => ({ name, file: `scripts/source-images/${name}.jpg`, kind }));
 for (const e of LOCAL_ART) manifest.push(e);
 
@@ -434,6 +439,7 @@ const NEW_PACKAGES = [
     categories: ['packages', 'hair-mask'],
     images: [
       'hair-care-package-trio',
+      'holiday-argan-trio',
       'holiday-haircare-collection',
       'holiday-hair-roses',
       'argan-duo-packshot',
@@ -455,6 +461,7 @@ const NEW_PACKAGES = [
     images: [
       'argan-color-duo-packshot',
       'holiday-color-set',
+      'holiday-color-green',
       'argan-duo-packshot',
       'color-dye-shampoo-0',
     ],

@@ -55,6 +55,53 @@ export const fr = {
     signIn: 'Déjà confirmé ? Connectez-vous',
     close: 'Fermer',
   },
+  landing: {
+    argan: {
+      eyebrow: 'Le coffret Argan Repair',
+      title: 'Des cheveux doux et lisses en trois étapes',
+      subtitle:
+        'Shampooing à l’huile d’argan, après-shampooing à l’huile d’argan et masque réparateur aux protéines, réunis en une seule commande.',
+      buyNow: 'Acheter maintenant',
+      addToBag: 'Ajouter au panier',
+      soldOut: 'Épuisé',
+      priceNote: 'Les taxes et la livraison sont ajoutées au paiement.',
+      trustShipping: 'Livraison offerte dès {amount} d’achat',
+      trustCrueltyFree: 'Cruelty-free, jamais testé sur les animaux',
+      trustReturns: 'Retours sous 30 jours pour les produits non ouverts',
+      benefitsTitle: 'Pourquoi ça marche',
+      benefit1Title: 'Huile d’argan',
+      benefit1Body:
+        'Riche en vitamine E et en acides gras pour des cheveux doux, brillants et faciles à coiffer.',
+      benefit2Title: 'Protéines',
+      benefit2Body:
+        'Le masque aide à reconstruire les cheveux secs et abîmés et à limiter la casse.',
+      benefit3Title: 'Une routine simple',
+      benefit3Body: 'Lavez, démêlez et soignez avec trois produits conçus pour aller ensemble.',
+      includedTitle: 'Ce qui est inclus',
+      howTitle: 'Mode d’emploi',
+      step1: 'Lavez avec le shampooing à l’huile d’argan, puis rincez.',
+      step2: 'Appliquez l’après-shampooing sur les longueurs et les pointes, puis rincez.',
+      step3:
+        'Une ou deux fois par semaine, remplacez l’après-shampooing par le masque et laissez poser 5 à 10 minutes.',
+      faqTitle: 'Questions',
+      faq1Q: 'Pour quels types de cheveux ?',
+      faq1A: 'Tous les types de cheveux, et plus particulièrement les cheveux secs ou abîmés.',
+      faq2Q: 'À quelle fréquence utiliser le masque ?',
+      faq2A:
+        'Une ou deux fois par semaine, à la place de l’après-shampooing. Laissez poser 5 à 10 minutes, puis rincez.',
+      faq3Q: 'Combien coûte la livraison ?',
+      faq3A:
+        'La livraison standard aux États-Unis coûte {rate}, et elle est offerte dès {amount} d’achat.',
+      faq4Q: 'Puis-je le retourner ?',
+      faq4A:
+        'Oui. Les produits non ouverts peuvent être retournés sous 30 jours après la livraison pour un remboursement complet.',
+      faq5Q: 'Puis-je l’offrir ?',
+      faq5A: 'Oui. Saisissez l’adresse aux États-Unis du destinataire au moment du paiement.',
+      ctaTitle: 'Prête pour des cheveux plus doux ?',
+      mediaAlt: 'Shampooing, après-shampooing et masque à l’huile d’argan SK Envision',
+      photoAlt: 'Le coffret Argan Repair avec une boîte cadeau dorée',
+    },
+  },
   cart: {
     open: 'Ouvrir le panier, {count} articles',
     openEmpty: 'Ouvrir le panier, vide',

@@ -306,6 +306,17 @@ export default function AdminOrderPage() {
               <span className="text-content-muted">Shipping: </span>
               {shippingLabel(order.shippingMethod)}
             </p>
+            {order.source && (
+              <p className="mt-1 text-sm">
+                <span className="text-content-muted">Came from: </span>
+                {[order.source.utm_source, order.source.utm_campaign, order.source.utm_content]
+                  .filter(Boolean)
+                  .join(' · ')}
+                {order.source.landing && (
+                  <span className="text-content-muted"> (landed on {order.source.landing})</span>
+                )}
+              </p>
+            )}
           </Panel>
 
           <Panel title={order.status === 'fulfilled' ? 'Shipment' : 'Ship this order'}>

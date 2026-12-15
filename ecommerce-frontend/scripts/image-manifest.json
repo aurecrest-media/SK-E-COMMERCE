@@ -588,5 +588,20 @@
     "name": "holiday-skin-set",
     "file": "scripts/source-images/holiday-skin-set.jpg",
     "kind": "product"
+  },
+  {
+    "name": "holiday-lineup-gold",
+    "file": "scripts/source-images/holiday-lineup-gold.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "holiday-color-green",
+    "file": "scripts/source-images/holiday-color-green.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "holiday-argan-trio",
+    "file": "scripts/source-images/holiday-argan-trio.jpg",
+    "kind": "product"
   }
 ]

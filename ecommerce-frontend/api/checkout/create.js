@@ -23,6 +23,18 @@ const ZIP = /^\d{5}(-\d{4})?$/;
 
 const text = (value, max = 120) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
 
+/** The utm_* tags the browser remembered (see src/lib/attribution.js), or null. */
+function cleanAttribution(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  const tags = Object.fromEntries(
+    [...keys, 'landing', 'capturedAt']
+      .map((key) => [key, text(raw[key], 100)])
+      .filter(([, v]) => v),
+  );
+  return keys.some((key) => tags[key]) ? tags : null;
+}
+
 function cleanShipping(raw = {}) {
   const shipping = {
     firstName: text(raw.firstName, 60),
@@ -91,6 +103,7 @@ export default route(['POST'], async (req, res) => {
         total_cents: totals.total,
         promo_code: totals.promo?.code ?? null,
         shipping_method: shippingMethodId,
+        utm: cleanAttribution(body.attribution),
         shipping_address: {
           address1: shipping.address1,
           address2: shipping.address2,

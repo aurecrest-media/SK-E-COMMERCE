@@ -1169,5 +1169,34 @@
       400,
       760
     ]
+  },
+  "holiday-lineup-gold": {
+    "width": 1200,
+    "height": 800,
+    "aspect": 1.5,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "holiday-color-green": {
+    "width": 1000,
+    "height": 1024,
+    "aspect": 0.9766,
+    "widths": [
+      400,
+      800,
+      1000
+    ]
+  },
+  "holiday-argan-trio": {
+    "width": 770,
+    "height": 1402,
+    "aspect": 0.5492,
+    "widths": [
+      400,
+      770
+    ]
   }
 }
