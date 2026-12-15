@@ -191,10 +191,6 @@ export const fr = {
     related: 'Vous aimerez aussi',
     reviewsTitle: 'Avis',
     reviewsCount: '{count} avis',
-    reviewsSource:
-      "Avis transférés de notre ancien site web, avec les mots d'origine de chaque client.",
-    reviewsShared:
-      'Les avis sur les mêmes produits vendus ailleurs sur le site sont inclus et indiqués.',
     reviewOf: 'Avis sur',
     reviewVerified: 'Acheteur vérifié',
     reviewsMore: "Voir plus d'avis",

@@ -237,7 +237,7 @@ export default function ArganLandingPage() {
 
       {/* Real reviews of the products in the package (labelled by product). */}
       <Container width="wide" className="pt-14">
-        {product && <ProductReviews productId={product.id} products={catalog ?? []} hideNote />}
+        {product && <ProductReviews productId={product.id} products={catalog ?? []} />}
       </Container>
 
       {/* FAQ */}

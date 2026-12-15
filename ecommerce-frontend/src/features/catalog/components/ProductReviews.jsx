@@ -33,13 +33,12 @@ const SHARED_REVIEWS = {
  * out when they were moved (Nov 2026). "Verified buyer" only where the old
  * store marked the review verified.
  *
- * `hideNote` drops the line about where the reviews came from (the Argan
- * landing page, John's ask Dec 15); each shared review keeps its "Review of"
- * label either way.
+ * No note on where the reviews came from (John, Dec 15); each review from
+ * another listing keeps its "Review of" label, which is the disclosure.
  *
- * @param {{ productId: string, products?: object[], hideNote?: boolean }} props
+ * @param {{ productId: string, products?: object[] }} props
  */
-export function ProductReviews({ productId, products = [], hideNote = false }) {
+export function ProductReviews({ productId, products = [] }) {
   const { t, language } = useT();
   const [shown, setShown] = useState(PAGE);
   const own = REVIEWS[productId] ?? [];
@@ -69,12 +68,6 @@ export function ProductReviews({ productId, products = [], hideNote = false }) {
           </h2>
           {average !== null && <Rating value={average} reviewCount={own.length} size="md" />}
         </div>
-        {!hideNote && (
-          <p className="text-content-subtle max-w-md text-sm">
-            {t('product.reviewsSource')}
-            {shared.length > 0 && ` ${t('product.reviewsShared')}`}
-          </p>
-        )}
       </div>
 
       <ul className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2">

@@ -189,9 +189,6 @@ export const en = {
     related: 'You may also like',
     reviewsTitle: 'Reviews',
     reviewsCount: '{count} reviews',
-    reviewsSource:
-      "Reviews moved from our previous website, shown with each reviewer's original words.",
-    reviewsShared: 'Reviews of the same products sold in other listings are included and labelled.',
     reviewOf: 'Review of',
     reviewVerified: 'Verified buyer',
     reviewsMore: 'Show more reviews',
