@@ -1,6 +1,6 @@
 import { HttpError, readJson, route, send, siteUrl } from '../_lib/http.js';
 import { requireAdmin, toAdminOrder } from '../_lib/admin.js';
-import { sendOrderStatus } from '../_lib/klaviyo.js';
+import { markShipped, pushTrackingToPayPal } from '../_lib/fulfillment.js';
 import { loadOrder } from '../_lib/orders.js';
 import { check, db } from '../_lib/supabase.js';
 
@@ -11,6 +11,9 @@ import { check, db } from '../_lib/supabase.js';
  *
  * The first time an order is marked shipped, Klaviyo gets Fulfilled Order
  * with the carrier and tracking number, which starts the shipped email.
+ * The tracking is also copied to the PayPal payment, unless PayPal has it.
+ * Orders whose label was bought in PayPal are shipped automatically by
+ * /api/cron/paypal-tracking; this stays as the manual way and the backup.
  */
 export default route(['POST'], async (req, res) => {
   await requireAdmin(req);
@@ -39,48 +42,17 @@ export default route(['POST'], async (req, res) => {
         .eq('id', order.id)
         .select('*'),
     );
+    await pushTrackingToPayPal(order, carrier, trackingNumber);
     return send(res, 200, { ok: true, order: toAdminOrder(fixed ?? order, items) });
   }
   if (order.status !== 'paid') throw new HttpError(409, `This order is ${order.status}, not paid.`);
 
-  const [updated] = check(
-    await db()
-      .from('orders')
-      .update({
-        status: 'fulfilled',
-        fulfilled_at: new Date().toISOString(),
-        carrier: carrier || null,
-        tracking_number: trackingNumber || null,
-      })
-      .eq('id', order.id)
-      .eq('status', 'paid')
-      .select('*'),
-  );
-  if (updated) {
-    await sendOrderStatus('Fulfilled Order', updated, items, siteUrl(req), {
-      Carrier: carrier,
-      TrackingNumber: trackingNumber,
-      TrackingURL: trackingUrl(carrier, trackingNumber),
-    });
-  }
+  const updated = await markShipped(order, items, {
+    carrier,
+    trackingNumber,
+    site: siteUrl(req),
+  });
+  if (updated) await pushTrackingToPayPal(updated, carrier, trackingNumber);
   const { order: fresh, items: freshItems } = await loadOrder('id', order.id);
   return send(res, 200, { ok: true, order: toAdminOrder(fresh, freshItems) });
 });
-
-/** The carrier's own tracking page, for the shipped email's button. */
-function trackingUrl(carrier, number) {
-  if (!number) return '';
-  const n = encodeURIComponent(number);
-  switch (carrier.toLowerCase()) {
-    case 'usps':
-      return `https://tools.usps.com/go/TrackConfirmAction?tLabels=${n}`;
-    case 'ups':
-      return `https://www.ups.com/track?tracknum=${n}`;
-    case 'fedex':
-      return `https://www.fedex.com/fedextrack/?trknbr=${n}`;
-    case 'dhl':
-      return `https://www.dhl.com/us-en/home/tracking.html?tracking-id=${n}`;
-    default:
-      return '';
-  }
-}

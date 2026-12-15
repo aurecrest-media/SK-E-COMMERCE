@@ -392,5 +392,11 @@
         }
       ]
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/paypal-tracking",
+      "schedule": "*/15 * * * *"
+    }
   ]
 }

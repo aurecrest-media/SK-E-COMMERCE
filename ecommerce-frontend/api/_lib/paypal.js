@@ -150,6 +150,37 @@ export function completedCapture(paypalOrder) {
 }
 
 /**
+ * The shipment trackers on a payment (capture), newest PayPal knows of.
+ * @param {string} captureId
+ * @returns {Promise<object[]>}
+ */
+export async function listPayPalTrackers(captureId) {
+  try {
+    const json = await call(
+      `/v1/shipping/trackers?transaction_id=${encodeURIComponent(captureId)}`,
+    );
+    return json.trackers ?? json.tracker_identifiers ?? [];
+  } catch (error) {
+    // No tracking on this payment yet.
+    if (error.status === 404 || error.issue === 'RESOURCE_NOT_FOUND') return [];
+    throw error;
+  }
+}
+
+/**
+ * Adds tracking to a captured order (Orders v2).
+ * @param {string} paypalOrderId
+ * @param {object} tracker { capture_id, tracking_number, carrier, notify_payer, ... }
+ */
+export function addPayPalTracking(paypalOrderId, tracker) {
+  return call(`/v2/checkout/orders/${encodeURIComponent(paypalOrderId)}/track`, {
+    method: 'POST',
+    requestId: `track-${tracker.capture_id}-${tracker.tracking_number}`,
+    body: tracker,
+  });
+}
+
+/**
  * Asks PayPal whether a webhook delivery is genuine.
  * @param {Record<string, string>} headers request headers (lower-case keys)
  * @param {object} event the parsed body
