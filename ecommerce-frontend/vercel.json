@@ -352,6 +352,10 @@
   ],
   "rewrites": [
     {
+      "source": "/feeds/google.xml",
+      "destination": "/api/feeds/google"
+    },
+    {
       "source": "/((?!api/|assets/|img/|og/).*)",
       "destination": "/spa.html"
     }

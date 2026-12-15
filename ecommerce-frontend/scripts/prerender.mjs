@@ -503,6 +503,30 @@ await Promise.all(
   }),
 );
 
+/* ------------------------ marketplace feed images ------------------------ */
+
+// Square packshots on white for the Google product feed (/feeds/google.xml):
+// one plain photo per product, chosen in marketplace-listings.json, as JPEG
+// because Merchant Center does not take AVIF.
+const listings = read('src/data/marketplace-listings.json');
+fs.mkdirSync(path.join(DIST, 'og', 'feed'), { recursive: true });
+await Promise.all(
+  products.map(async (product) => {
+    const listing = listings.products[String(product.id)];
+    const source = listing?.image && biggest(listing.image);
+    if (!source) return;
+    try {
+      await sharp(path.join(DIST, source))
+        .resize(1000, 1000, { fit: 'contain', background: '#ffffff' })
+        .flatten({ background: '#ffffff' })
+        .jpeg({ quality: 85, mozjpeg: true })
+        .toFile(path.join(DIST, 'og', 'feed', `${product.slug}.jpg`));
+    } catch (error) {
+      console.warn(`feed image ${product.slug} skipped: ${error.message}`);
+    }
+  }),
+);
+
 console.log(
   `prerendered ${pages.length - fallbacks} of ${pages.length} routes as full pages for ${ORIGIN}, plus sitemap.xml, robots.txt, llms.txt`,
 );
