@@ -12,7 +12,7 @@
       "heading": "Chi è SK Envision",
       "paragraphs": [
         "In SK Envision creiamo con passione prodotti naturali di alta gamma per capelli e corpo, che danno sicurezza e favoriscono una bellezza sana. Selezioniamo con cura ingredienti di origine naturale di alta qualità per sviluppare formule che nutrono, proteggono e rivitalizzano pelle e capelli, senza inutili sostanze chimiche aggressive.",
-        "Il nostro impegno va oltre la bellezza. Crediamo in una cura clean, sostenibile ed etica: pratiche cruelty-free e, quando possibile, confezioni rispettose dell’ambiente. Ogni prodotto è pensato per dare risultati concreti restando delicato per l’uso quotidiano."
+        "Il nostro impegno va oltre la bellezza. Crediamo in una cura clean, sostenibile ed etica, con confezioni rispettose dell’ambiente quando possibile. Ogni prodotto è pensato per dare risultati concreti restando delicato per l’uso quotidiano."
       ]
     },
     "ingredients": {
@@ -48,10 +48,6 @@
         "a": "Ogni formula si basa su ingredienti di origine naturale: estratti botanici, vitamine e nutrienti essenziali. Escludiamo le sostanze chimiche aggressive che seccano i capelli e irritano la pelle."
       },
       {
-        "q": "Testate sugli animali?",
-        "a": "No. Tutta la linea è cruelty-free e usiamo confezioni rispettose dell’ambiente ogni volta che possiamo."
-      },
-      {
         "q": "Quando si vedono i risultati?",
         "a": "Dipende dal prodotto e da te. Maschere e balsami di solito fanno una differenza percepibile dopo due o tre lavaggi; sieri e creme sono pensati per l’uso quotidiano per diverse settimane."
       },
@@ -70,8 +66,8 @@
         "body": "Estratti botanici, vitamine e nutrienti essenziali, senza sostanze chimiche aggressive."
       },
       {
-        "title": "Cruelty-free",
-        "body": "Mai testato sugli animali, con confezioni responsabili quando possibile."
+        "title": "Pagamento sicuro",
+        "body": "Paga con PayPal o con carta, tramite PayPal."
       },
       {
         "title": "Spedizione gratuita oltre 89 $",

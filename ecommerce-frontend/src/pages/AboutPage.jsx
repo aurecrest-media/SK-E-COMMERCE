@@ -119,7 +119,6 @@ export default function AboutPage() {
       suffix: ratings.reviews >= 1000 ? '+' : '',
       label: t('aboutPage.stats.reviews'),
     },
-    { value: '100', suffix: '%', label: t('aboutPage.stats.crueltyFree') },
     { value: String(RETURN_WINDOW_DAYS), suffix: '', label: t('aboutPage.stats.returns') },
   ].filter(Boolean);
 
@@ -178,7 +177,7 @@ export default function AboutPage() {
       {/* Numbers band */}
       <section className="bg-surface-inverse text-content-inverse">
         <Container width="wide" className="py-16 lg:py-20">
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3">
             {stats.map((stat) => (
               <div
                 key={stat.label}

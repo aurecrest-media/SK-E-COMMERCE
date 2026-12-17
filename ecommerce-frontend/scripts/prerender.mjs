@@ -431,7 +431,7 @@ fs.writeFileSync(
 
 > ${DEFAULT_DESCRIPTION}
 
-${BRAND} is a natural hair and skin care brand based at ${CONTACT.ADDRESS_LINES.join(', ')}. Formulas use naturally derived ingredients such as argan oil, collagen, proteins and botanical extracts, and are cruelty-free. Prices are in US dollars. Orders over ${money(FREE_SHIPPING_THRESHOLD)} ship free in the US; unopened products can be returned within ${RETURN_WINDOW_DAYS} days of delivery.
+${BRAND} is a natural hair and skin care brand based at ${CONTACT.ADDRESS_LINES.join(', ')}. Formulas use naturally derived ingredients such as argan oil, collagen, proteins and botanical extracts. Prices are in US dollars. Orders over ${money(FREE_SHIPPING_THRESHOLD)} ship free in the US; unopened products can be returned within ${RETURN_WINDOW_DAYS} days of delivery.
 
 Contact: ${CONTACT.PHONE} · ${CONTACT.EMAIL}
 

@@ -7,7 +7,7 @@ export const es = {
     label: 'Anuncios',
     freeShipping: 'Envío gratis en pedidos superiores a {amount}',
     promo: '10 % de descuento con el código {code}',
-    natural: 'De origen natural · Libre de crueldad animal',
+    natural: 'De origen natural',
   },
   header: {
     skip: 'Ir al contenido',
@@ -66,7 +66,6 @@ export const es = {
       soldOut: 'Agotado',
       priceNote: 'Los impuestos y el envío se suman al pagar.',
       trustShipping: 'Envío gratis en pedidos de más de {amount}',
-      trustCrueltyFree: 'Cruelty-free, nunca probado en animales',
       trustReturns: 'Devoluciones en 30 días de productos sin abrir',
       benefitsTitle: 'Por qué funciona',
       benefit1Title: 'Aceite de argán',
@@ -247,7 +246,6 @@ export const es = {
       imageAlt: 'Ingredientes botánicos que usamos en toda la gama',
       claimBotanical: 'Extractos botánicos',
       claimFree: 'Sin parabenos ni sulfatos',
-      claimCrueltyFree: 'Libre de crueldad animal',
       cta: 'Nuestra historia',
     },
     looks: {
@@ -516,7 +514,7 @@ export const es = {
     shopTitle: 'Todos los productos',
     shop: 'Todos los productos SK Envision: champú y acondicionador de aceite de argán, mascarillas, sérum para el cuero cabelludo, cremas antimanchas y de colágeno, sérum de pestañas y sets de regalo.',
     about:
-      'SK Envision crea cuidado natural premium para el pelo y la piel, con ingredientes de origen natural, sin crueldad animal y sin químicos agresivos.',
+      'SK Envision crea cuidado natural premium para el pelo y la piel, con ingredientes de origen natural y sin químicos agresivos.',
     stores:
       'Encuentra SK Envision en salones, boutiques y spas de Orange County, San Diego y Los Ángeles.',
   },
@@ -543,7 +541,6 @@ export const es = {
     stats: {
       rating: 'Valoración media',
       reviews: 'Reseñas de clientes',
-      crueltyFree: 'Libre de crueldad',
       returns: 'Días para devoluciones',
     },
     ingredientsEyebrow: 'Lo que lleva',

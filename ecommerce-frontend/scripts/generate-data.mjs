@@ -542,7 +542,7 @@ const content = {
     heading: 'About SK Envision',
     paragraphs: [
       'SK Envision makes premium natural hair and body care with naturally derived ingredients. Our formulas nourish and protect hair and skin without unnecessary harsh chemicals.',
-      'We never test on animals, and we choose environmentally responsible packaging whenever we can. Every product is made to work well and to be gentle enough for everyday use.',
+      'We choose environmentally responsible packaging whenever we can. Every product is made to work well and to be gentle enough for everyday use.',
     ],
   },
   ingredients: {
@@ -557,10 +557,6 @@ const content = {
     {
       q: 'Are your products really all natural?',
       a: 'Every formula is built on naturally derived ingredients such as botanical extracts, vitamins and nutrients. We leave out the harsh chemicals that strip hair and irritate skin.',
-    },
-    {
-      q: 'Do you test on animals?',
-      a: 'No. We follow cruelty-free practices across the whole range and use environmentally responsible packaging wherever it is available to us.',
     },
     {
       q: 'How long until I see results?',
@@ -581,8 +577,8 @@ const content = {
       body: 'Botanical extracts, vitamins and nutrients, with no harsh chemicals.',
     },
     {
-      title: 'Cruelty-free',
-      body: 'Never tested on animals, with responsible packaging wherever possible.',
+      title: 'Secure checkout',
+      body: 'Pay with PayPal or a card, through PayPal.',
     },
     {
       title: 'Free shipping over $89',

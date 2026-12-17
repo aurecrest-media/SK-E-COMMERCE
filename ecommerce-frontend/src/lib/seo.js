@@ -5,7 +5,8 @@
  * a static HTML file per route at build time, for crawlers that do not run
  * JavaScript. Keep this file free of `@/` imports so Node can load it.
  */
-import { CURRENCY } from './constants.js';
+import { CURRENCY, FREE_SHIPPING_THRESHOLD, SHIPPING_FLAT_RATE } from './constants.js';
+import { RETURN_WINDOW_DAYS } from '../data/policies.js';
 
 export const BRAND = 'SK Envision';
 export const DEFAULT_DESCRIPTION =
@@ -87,8 +88,44 @@ export function productLd(product, origin, imagePath) {
         availability:
           product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
         itemCondition: 'https://schema.org/NewCondition',
+        shippingDetails: shippingLd(product.price),
+        hasMerchantReturnPolicy: returnPolicyLd(),
       },
     }),
+  };
+}
+
+/**
+ * Shipping for one item on its own, as the shipping policy states it: US
+ * only, $8.95 standard, free at $89, processed in 1 to 2 business days and
+ * delivered in 4 to 7. Google shows this in product results.
+ */
+function shippingLd(priceCents) {
+  return {
+    '@type': 'OfferShippingDetails',
+    shippingRate: {
+      '@type': 'MonetaryAmount',
+      value: money(priceCents >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FLAT_RATE),
+      currency: CURRENCY,
+    },
+    shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' },
+    deliveryTime: {
+      '@type': 'ShippingDeliveryTime',
+      handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2, unitCode: 'DAY' },
+      transitTime: { '@type': 'QuantitativeValue', minValue: 4, maxValue: 7, unitCode: 'DAY' },
+    },
+  };
+}
+
+/** The returns policy: unopened, within the window, by mail, customer pays return postage. */
+function returnPolicyLd() {
+  return {
+    '@type': 'MerchantReturnPolicy',
+    applicableCountry: 'US',
+    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+    merchantReturnDays: RETURN_WINDOW_DAYS,
+    returnMethod: 'https://schema.org/ReturnByMail',
+    returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
   };
 }
 

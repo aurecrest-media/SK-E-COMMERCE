@@ -7,7 +7,7 @@ export const it = {
     label: 'Annunci',
     freeShipping: 'Spedizione gratuita per ordini oltre {amount}',
     promo: '10% di sconto con il codice {code}',
-    natural: 'Di origine naturale · Cruelty-free',
+    natural: 'Di origine naturale',
   },
   header: {
     skip: 'Vai al contenuto',
@@ -66,7 +66,6 @@ export const it = {
       soldOut: 'Esaurito',
       priceNote: 'Tasse e spedizione si aggiungono al checkout.',
       trustShipping: 'Spedizione gratuita per ordini oltre {amount}',
-      trustCrueltyFree: 'Cruelty-free, mai testato sugli animali',
       trustReturns: 'Resi entro 30 giorni per i prodotti non aperti',
       benefitsTitle: 'Perché funziona',
       benefit1Title: 'Olio di argan',
@@ -245,7 +244,6 @@ export const it = {
       imageAlt: 'Gli ingredienti botanici usati in tutta la linea',
       claimBotanical: 'Estratti botanici',
       claimFree: 'Senza parabeni né solfati',
-      claimCrueltyFree: 'Cruelty-free',
       cta: 'La nostra storia',
     },
     looks: {
@@ -514,7 +512,7 @@ export const it = {
     shopTitle: 'Tutti i prodotti',
     shop: 'Tutti i prodotti SK Envision: shampoo e balsamo all’olio di argan, maschere, siero per il cuoio capelluto, creme anti-macchie e al collagene, siero ciglia e set regalo.',
     about:
-      'SK Envision crea prodotti naturali di alta qualità per capelli e pelle, con ingredienti di origine naturale, cruelty-free e senza sostanze chimiche aggressive.',
+      'SK Envision crea prodotti naturali di alta qualità per capelli e pelle, con ingredienti di origine naturale e senza sostanze chimiche aggressive.',
     stores:
       'Trova SK Envision in saloni, boutique e spa di Orange County, San Diego e Los Angeles.',
   },
@@ -541,7 +539,6 @@ export const it = {
     stats: {
       rating: 'Valutazione media',
       reviews: 'Recensioni clienti',
-      crueltyFree: 'Cruelty-free',
       returns: 'Giorni per il reso',
     },
     ingredientsEyebrow: 'Cosa contiene',

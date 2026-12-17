@@ -146,7 +146,6 @@ export default function ArganLandingPage() {
             <ul className="text-content-muted mx-auto mt-6 max-w-sm space-y-2 text-left text-sm md:mx-0">
               {[
                 t('landing.argan.trustShipping', { amount }),
-                t('landing.argan.trustCrueltyFree'),
                 t('landing.argan.trustReturns'),
               ].map((line) => (
                 <li key={line} className="flex items-start gap-2">

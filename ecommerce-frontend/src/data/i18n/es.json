@@ -12,7 +12,7 @@
       "heading": "Sobre SK Envision",
       "paragraphs": [
         "En SK Envision nos apasiona crear productos premium y naturales para el cabello y el cuerpo que inspiran confianza y favorecen una belleza saludable. Seleccionamos con cuidado ingredientes de origen natural de alta calidad para desarrollar fórmulas que nutren, protegen y revitalizan la piel y el cabello sin químicos agresivos innecesarios.",
-        "Nuestro compromiso va más allá de la belleza. Creemos en un cuidado limpio, sostenible y ético: prácticas libres de crueldad animal y envases respetuosos con el medio ambiente siempre que es posible. Cada producto está pensado para dar resultados eficaces y ser lo bastante suave para el uso diario."
+        "Nuestro compromiso va más allá de la belleza. Creemos en un cuidado limpio, sostenible y ético, con envases respetuosos con el medio ambiente siempre que es posible. Cada producto está pensado para dar resultados eficaces y ser lo bastante suave para el uso diario."
       ]
     },
     "ingredients": {
@@ -48,10 +48,6 @@
         "a": "Cada fórmula se basa en ingredientes de origen natural: extractos botánicos, vitaminas y nutrientes esenciales. Dejamos fuera los químicos agresivos que resecan el cabello e irritan la piel."
       },
       {
-        "q": "¿Hacéis pruebas en animales?",
-        "a": "No. Toda la gama es libre de crueldad animal y usamos envases respetuosos con el medio ambiente siempre que podemos."
-      },
-      {
         "q": "¿Cuándo se ven los resultados?",
         "a": "Depende del producto y de ti. Las mascarillas y acondicionadores suelen notarse tras dos o tres lavados; los sérums y cremas están pensados para usarse a diario durante varias semanas."
       },
@@ -70,8 +66,8 @@
         "body": "Extractos botánicos, vitaminas y nutrientes esenciales, sin químicos agresivos."
       },
       {
-        "title": "Libre de crueldad animal",
-        "body": "Nunca probado en animales, con envases responsables siempre que es posible."
+        "title": "Pago seguro",
+        "body": "Paga con PayPal o con tarjeta, a través de PayPal."
       },
       {
         "title": "Envío gratis desde 89 $",

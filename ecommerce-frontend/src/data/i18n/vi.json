@@ -1,6 +1,8 @@
 {
   "content": {
-    "brand": { "tagline": "Chăm sóc tóc và cơ thể tự nhiên" },
+    "brand": {
+      "tagline": "Chăm sóc tóc và cơ thể tự nhiên"
+    },
     "hero": {
       "eyebrow": "Chỉ thành phần tự nhiên",
       "heading": "Làm đẹp sạch, hiệu quả thật sự",
@@ -10,7 +12,7 @@
       "heading": "Về SK Envision",
       "paragraphs": [
         "Tại SK Envision, chúng tôi đam mê tạo ra những sản phẩm chăm sóc tóc và cơ thể tự nhiên cao cấp, mang lại sự tự tin và vẻ đẹp khỏe mạnh. Chúng tôi chọn lọc kỹ các thành phần chất lượng cao có nguồn gốc tự nhiên để tạo ra công thức nuôi dưỡng, bảo vệ và phục hồi da và tóc mà không dùng hóa chất mạnh không cần thiết.",
-        "Cam kết của chúng tôi không chỉ dừng ở vẻ đẹp. Chúng tôi tin vào chăm sóc da sạch, bền vững và có đạo đức, không thử nghiệm trên động vật và dùng bao bì thân thiện với môi trường khi có thể. Mỗi sản phẩm được thiết kế để hiệu quả mà vẫn đủ dịu nhẹ để dùng hằng ngày."
+        "Cam kết của chúng tôi không chỉ dừng ở vẻ đẹp. Chúng tôi tin vào chăm sóc da sạch, bền vững và có đạo đức, dùng bao bì thân thiện với môi trường khi có thể. Mỗi sản phẩm được thiết kế để hiệu quả mà vẫn đủ dịu nhẹ để dùng hằng ngày."
       ]
     },
     "ingredients": {
@@ -46,10 +48,6 @@
         "a": "Mọi công thức đều dựa trên thành phần có nguồn gốc tự nhiên — chiết xuất thực vật, vitamin và dưỡng chất thiết yếu. Chúng tôi loại bỏ các hóa chất mạnh gây khô tóc và kích ứng da."
       },
       {
-        "q": "Các bạn có thử nghiệm trên động vật không?",
-        "a": "Không. Toàn bộ sản phẩm không thử nghiệm trên động vật và chúng tôi dùng bao bì thân thiện với môi trường khi có thể."
-      },
-      {
         "q": "Bao lâu thì thấy kết quả?",
         "a": "Tùy sản phẩm và tùy bạn. Mặt nạ và dầu xả thường thấy khác biệt sau hai, ba lần gội; serum và kem được dùng hằng ngày trong vài tuần."
       },
@@ -68,8 +66,8 @@
         "body": "Chiết xuất thực vật, vitamin và dưỡng chất thiết yếu — không hóa chất mạnh."
       },
       {
-        "title": "Không thử nghiệm trên động vật",
-        "body": "Không bao giờ thử nghiệm trên động vật, bao bì có trách nhiệm khi có thể."
+        "title": "Thanh toán an toàn",
+        "body": "Thanh toán bằng PayPal hoặc thẻ, qua PayPal."
       },
       {
         "title": "Miễn phí vận chuyển từ 89 $",
@@ -120,9 +118,18 @@
     }
   },
   "products": {
-    "5091": { "title": "Bộ làm đẹp trị đốm nâu", "subtitle": "Bộ ba chăm sóc da, đóng hộp quà" },
-    "2628": { "title": "Bộ dầu gội & dầu xả Argan Oil", "subtitle": "Cho mái tóc suôn mượt" },
-    "2621": { "title": "Dầu gội Argan Oil", "subtitle": "Mọi loại tóc" },
+    "5091": {
+      "title": "Bộ làm đẹp trị đốm nâu",
+      "subtitle": "Bộ ba chăm sóc da, đóng hộp quà"
+    },
+    "2628": {
+      "title": "Bộ dầu gội & dầu xả Argan Oil",
+      "subtitle": "Cho mái tóc suôn mượt"
+    },
+    "2621": {
+      "title": "Dầu gội Argan Oil",
+      "subtitle": "Mọi loại tóc"
+    },
     "2547": {
       "title": "Serum dưỡng mi và lông mày collagen",
       "subtitle": "Mi và lông mày trông dày hơn"
@@ -131,14 +138,41 @@
       "title": "Kem tái tạo vùng mắt SK Envision",
       "subtitle": "Kem dưỡng mắt nhẹ hằng ngày"
     },
-    "1958": { "title": "Kem collagen trị đốm nâu", "subtitle": "Cho làn da trông đều màu hơn" },
-    "1773": { "title": "Dầu gội nhuộm màu Magic", "subtitle": "Làm mới màu tóc tại nhà" },
-    "1550": { "title": "Kem collagen chống nhăn", "subtitle": "Săn chắc & mịn da" },
-    "29": { "title": "Serum hữu cơ dưỡng da đầu và tóc", "subtitle": "Serum dưỡng da đầu" },
-    "28": { "title": "Mặt nạ phục hồi tóc protein", "subtitle": "Tóc khô & hư tổn" },
-    "27": { "title": "Mặt nạ lột da chân", "subtitle": "Kèm gel dưỡng ẩm" },
-    "26": { "title": "Dầu xả Argan Oil", "subtitle": "Gỡ rối & cấp ẩm" },
-    "9001": { "title": "Bộ Phục Hồi Argan", "subtitle": "Dầu gội, dầu xả và mặt nạ tóc" },
-    "9002": { "title": "Bộ Màu Argan", "subtitle": "Dầu gội, dầu xả và dầu gội nhuộm" }
+    "1958": {
+      "title": "Kem collagen trị đốm nâu",
+      "subtitle": "Cho làn da trông đều màu hơn"
+    },
+    "1773": {
+      "title": "Dầu gội nhuộm màu Magic",
+      "subtitle": "Làm mới màu tóc tại nhà"
+    },
+    "1550": {
+      "title": "Kem collagen chống nhăn",
+      "subtitle": "Săn chắc & mịn da"
+    },
+    "29": {
+      "title": "Serum hữu cơ dưỡng da đầu và tóc",
+      "subtitle": "Serum dưỡng da đầu"
+    },
+    "28": {
+      "title": "Mặt nạ phục hồi tóc protein",
+      "subtitle": "Tóc khô & hư tổn"
+    },
+    "27": {
+      "title": "Mặt nạ lột da chân",
+      "subtitle": "Kèm gel dưỡng ẩm"
+    },
+    "26": {
+      "title": "Dầu xả Argan Oil",
+      "subtitle": "Gỡ rối & cấp ẩm"
+    },
+    "9001": {
+      "title": "Bộ Phục Hồi Argan",
+      "subtitle": "Dầu gội, dầu xả và mặt nạ tóc"
+    },
+    "9002": {
+      "title": "Bộ Màu Argan",
+      "subtitle": "Dầu gội, dầu xả và dầu gội nhuộm"
+    }
   }
 }

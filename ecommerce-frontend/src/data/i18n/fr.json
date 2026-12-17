@@ -12,7 +12,7 @@
       "heading": "À propos de SK Envision",
       "paragraphs": [
         "Chez SK Envision, nous sommes passionnés par la création de soins naturels haut de gamme pour les cheveux et le corps, qui donnent confiance en soi et favorisent une beauté saine. Nous sélectionnons avec soin des ingrédients d’origine naturelle de grande qualité pour élaborer des formules qui nourrissent, protègent et revitalisent la peau et les cheveux, sans produits chimiques agressifs inutiles.",
-        "Notre engagement va au-delà de la beauté. Nous croyons en des soins clean, durables et éthiques : aucun test sur les animaux et, dès que possible, des emballages respectueux de l’environnement. Chaque produit est conçu pour être efficace tout en restant assez doux pour un usage quotidien."
+        "Notre engagement va au-delà de la beauté. Nous croyons en des soins clean, durables et éthiques, avec des emballages respectueux de l’environnement dès que possible. Chaque produit est conçu pour être efficace tout en restant assez doux pour un usage quotidien."
       ]
     },
     "ingredients": {
@@ -48,10 +48,6 @@
         "a": "Chaque formule repose sur des ingrédients d’origine naturelle : extraits botaniques, vitamines et nutriments essentiels. Nous écartons les produits chimiques agressifs qui assèchent les cheveux et irritent la peau."
       },
       {
-        "q": "Testez-vous sur les animaux ?",
-        "a": "Non. Toute notre gamme est non testée sur les animaux, et nous utilisons des emballages respectueux de l’environnement dès que possible."
-      },
-      {
         "q": "Au bout de combien de temps voit-on des résultats ?",
         "a": "Cela dépend du produit et de vous. Les masques et après-shampooings font généralement une différence perceptible après deux ou trois lavages ; les sérums et crèmes s’utilisent chaque jour pendant plusieurs semaines."
       },
@@ -70,8 +66,8 @@
         "body": "Extraits botaniques, vitamines et nutriments essentiels, sans produits chimiques agressifs."
       },
       {
-        "title": "Non testé sur les animaux",
-        "body": "Jamais testé sur les animaux, avec des emballages responsables dès que possible."
+        "title": "Paiement sécurisé",
+        "body": "Payez avec PayPal ou par carte, via PayPal."
       },
       {
         "title": "Livraison offerte dès 89 $",

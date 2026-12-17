@@ -1,5 +1,6 @@
 import { HttpError, readJson, route, send } from '../_lib/http.js';
 import { subscribeProfile } from '../_lib/klaviyoProfile.js';
+import { limitByNetwork } from '../_lib/rateLimit.js';
 import {
   findSpin,
   hasPlacedOrder,
@@ -25,6 +26,9 @@ import {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/** j***@gmail.com: enough to recognize your own email, not enough to read someone else's. */
+const maskEmail = (email) => email.replace(/^(.)[^@]*/, '$1***');
+
 export default route(['POST'], async (req, res) => {
   const body = await readJson(req).catch(() => {
     throw new HttpError(400, 'Invalid JSON');
@@ -36,6 +40,15 @@ export default route(['POST'], async (req, res) => {
   if (!spin || !isSpinFresh(spin)) {
     throw new HttpError(410, 'This spin has expired. Close this window and spin again.');
   }
+
+  // One email per spin: once a spin is claimed, only that email gets its code.
+  if (spin.claimed_email && spin.claimed_email !== email) {
+    throw new HttpError(
+      409,
+      `This spin was already claimed with ${maskEmail(spin.claimed_email)}. Use that email at checkout.`,
+    );
+  }
+  if (!spin.claimed_email) await limitByNetwork(req, 'spin-claim', { max: 5, minutes: 60 });
 
   if (await hasPlacedOrder(email)) {
     throw new HttpError(

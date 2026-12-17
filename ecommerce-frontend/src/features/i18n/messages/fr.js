@@ -7,7 +7,7 @@ export const fr = {
     label: 'Annonces',
     freeShipping: 'Livraison offerte dès {amount} d’achat',
     promo: '-10 % avec le code {code}',
-    natural: 'D’origine naturelle · Non testé sur les animaux',
+    natural: 'D’origine naturelle',
   },
   header: {
     skip: 'Aller au contenu',
@@ -66,7 +66,6 @@ export const fr = {
       soldOut: 'Épuisé',
       priceNote: 'Les taxes et la livraison sont ajoutées au paiement.',
       trustShipping: 'Livraison offerte dès {amount} d’achat',
-      trustCrueltyFree: 'Cruelty-free, jamais testé sur les animaux',
       trustReturns: 'Retours sous 30 jours pour les produits non ouverts',
       benefitsTitle: 'Pourquoi ça marche',
       benefit1Title: 'Huile d’argan',
@@ -246,7 +245,6 @@ export const fr = {
       imageAlt: 'Les ingrédients botaniques utilisés dans la gamme',
       claimBotanical: 'Extraits botaniques',
       claimFree: 'Sans parabènes ni sulfates',
-      claimCrueltyFree: 'Non testé sur les animaux',
       cta: 'Notre histoire',
     },
     looks: {
@@ -516,7 +514,7 @@ export const fr = {
     shopTitle: 'Tous les produits',
     shop: 'Tous les produits SK Envision : shampooing et après-shampooing à l’huile d’argan, masques, sérum pour le cuir chevelu, crèmes anti-taches et au collagène, sérum pour cils et coffrets.',
     about:
-      'SK Envision crée des soins naturels haut de gamme pour les cheveux et la peau, d’origine naturelle, non testés sur les animaux et sans produits chimiques agressifs.',
+      'SK Envision crée des soins naturels haut de gamme pour les cheveux et la peau, d’origine naturelle et sans produits chimiques agressifs.',
     stores:
       'Trouvez les soins SK Envision dans les salons, boutiques et spas d’Orange County, San Diego et Los Angeles.',
   },
@@ -543,7 +541,6 @@ export const fr = {
     stats: {
       rating: 'Note moyenne',
       reviews: 'Avis clients',
-      crueltyFree: 'Sans cruauté',
       returns: 'Jours pour retourner',
     },
     ingredientsEyebrow: 'Ce qu’il y a dedans',

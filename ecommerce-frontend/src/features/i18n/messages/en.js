@@ -10,7 +10,7 @@ export const en = {
     label: 'Announcements',
     freeShipping: 'Free shipping on orders over {amount}',
     promo: '10% off with code {code}',
-    natural: 'Naturally derived · Cruelty-free',
+    natural: 'Naturally derived',
   },
   header: {
     skip: 'Skip to content',
@@ -69,7 +69,6 @@ export const en = {
       soldOut: 'Sold out',
       priceNote: 'Tax and shipping are added at checkout.',
       trustShipping: 'Free shipping on orders over {amount}',
-      trustCrueltyFree: 'Cruelty-free, never tested on animals',
       trustReturns: '30-day returns on unopened products',
       benefitsTitle: 'Why it works',
       benefit1Title: 'Argan oil',
@@ -243,7 +242,6 @@ export const en = {
       imageAlt: 'Botanical ingredients used across the range',
       claimBotanical: 'Botanical extracts',
       claimFree: 'No parabens or sulphates',
-      claimCrueltyFree: 'Cruelty-free',
       cta: 'Our story',
     },
     looks: {
@@ -511,7 +509,7 @@ export const en = {
     shopTitle: 'Shop all products',
     shop: 'Shop every SK Envision product: argan oil shampoo and conditioner, hair masks, scalp serum, dark spot and collagen creams, lash and brow serum and gift sets.',
     about:
-      'SK Envision makes premium natural hair and skin care with naturally derived ingredients, cruelty-free and without harsh chemicals.',
+      'SK Envision makes premium natural hair and skin care with naturally derived ingredients and without harsh chemicals.',
     stores:
       'Find SK Envision hair and skin care at salons, boutiques and spas across Orange County, San Diego and Los Angeles.',
   },
@@ -538,7 +536,6 @@ export const en = {
     stats: {
       rating: 'Average rating',
       reviews: 'Customer reviews',
-      crueltyFree: 'Cruelty-free',
       returns: 'Day returns',
     },
     ingredientsEyebrow: 'What goes in',

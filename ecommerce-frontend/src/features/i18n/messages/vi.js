@@ -7,7 +7,7 @@ export const vi = {
     label: 'Thông báo',
     freeShipping: 'Miễn phí vận chuyển cho đơn hàng trên {amount}',
     promo: 'Giảm 10% với mã {code}',
-    natural: 'Nguồn gốc tự nhiên · Không thử nghiệm trên động vật',
+    natural: 'Nguồn gốc tự nhiên',
   },
   header: {
     skip: 'Chuyển đến nội dung',
@@ -66,7 +66,6 @@ export const vi = {
       soldOut: 'Hết hàng',
       priceNote: 'Thuế và phí vận chuyển được tính khi thanh toán.',
       trustShipping: 'Miễn phí vận chuyển cho đơn trên {amount}',
-      trustCrueltyFree: 'Không thử nghiệm trên động vật',
       trustReturns: 'Đổi trả trong 30 ngày với sản phẩm chưa mở',
       benefitsTitle: 'Vì sao hiệu quả',
       benefit1Title: 'Dầu argan',
@@ -240,7 +239,6 @@ export const vi = {
       imageAlt: 'Các thành phần thực vật dùng trong sản phẩm',
       claimBotanical: 'Chiết xuất thực vật',
       claimFree: 'Không paraben, không sulfate',
-      claimCrueltyFree: 'Không thử nghiệm trên động vật',
       cta: 'Câu chuyện của chúng tôi',
     },
     looks: {
@@ -507,7 +505,7 @@ export const vi = {
     shopTitle: 'Tất cả sản phẩm',
     shop: 'Tất cả sản phẩm SK Envision: dầu gội và dầu xả dầu argan, mặt nạ tóc, serum dưỡng da đầu, kem trị đốm nâu và collagen, serum dưỡng mi và bộ quà.',
     about:
-      'SK Envision tạo ra sản phẩm chăm sóc tóc và da tự nhiên cao cấp, thành phần nguồn gốc tự nhiên, không thử nghiệm trên động vật và không hóa chất mạnh.',
+      'SK Envision tạo ra sản phẩm chăm sóc tóc và da tự nhiên cao cấp, thành phần nguồn gốc tự nhiên và không hóa chất mạnh.',
     stores:
       'Tìm SK Envision tại các salon, cửa hàng và spa ở Orange County, San Diego và Los Angeles.',
   },
@@ -534,7 +532,6 @@ export const vi = {
     stats: {
       rating: 'Đánh giá trung bình',
       reviews: 'Lượt đánh giá',
-      crueltyFree: 'Không thử trên động vật',
       returns: 'Ngày đổi trả',
     },
     ingredientsEyebrow: 'Thành phần',

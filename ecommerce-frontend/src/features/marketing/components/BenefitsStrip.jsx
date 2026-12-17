@@ -1,7 +1,7 @@
-import { FiAward, FiHeart, FiRefreshCw, FiTruck } from 'react-icons/fi';
+import { FiAward, FiLock, FiRefreshCw, FiTruck } from 'react-icons/fi';
 import { Container } from '@/components/layout/Container';
 
-const ICONS = [FiAward, FiHeart, FiTruck, FiRefreshCw];
+const ICONS = [FiAward, FiLock, FiTruck, FiRefreshCw];
 
 /**
  * Quiet row of brand promises: an outline icon, an uppercase title and one

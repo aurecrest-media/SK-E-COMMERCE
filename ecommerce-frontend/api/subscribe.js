@@ -1,4 +1,5 @@
 import { subscribeProfile } from './_lib/klaviyoProfile.js';
+import { limitByNetwork } from './_lib/rateLimit.js';
 
 /**
  * POST /api/subscribe — adds one email to SK Envision's Klaviyo email list.
@@ -55,6 +56,13 @@ export default async function handler(req, res) {
   }
   const firstName = clean(body.firstName);
   const source = clean(body.source) || 'Website';
+
+  // A few signups per connection an hour is plenty for a household.
+  try {
+    await limitByNetwork(req, 'subscribe', { max: 5, minutes: 60 });
+  } catch (error) {
+    return send(res, error.status ?? 429, { error: error.message });
+  }
 
   try {
     const result = await subscribeProfile({ email, firstName, source });
