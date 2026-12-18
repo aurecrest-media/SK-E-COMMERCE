@@ -335,6 +335,46 @@
       "permanent": true
     },
     {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/journal",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "destination": "/journal",
+      "permanent": true
+    },
+    {
+      "source": "/product-tag/(.*)",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/shop/page/(.*)",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
       "source": "/product/(.*)",
       "destination": "/shop",
       "permanent": true

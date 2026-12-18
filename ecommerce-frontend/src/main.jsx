@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from '@/app/App';
 import { loadKlaviyo } from '@/lib/klaviyo';
 import { loadAdTags } from '@/lib/adTags';
+import { loadVisitAnalytics } from '@/lib/visitAnalytics';
 import { beginHydration } from '@/lib/ssr';
 import '@/styles/index.css';
 
@@ -40,6 +41,8 @@ if (!window.location.pathname.startsWith('/admin')) {
   // Meta, TikTok and Google tags; each loads only when its ID is set, and none
   // for shoppers who opted out or whose browser sends Global Privacy Control.
   loadAdTags();
+  // Visitor counts and traffic sources (Vercel Web Analytics, no cookies).
+  loadVisitAnalytics();
 }
 
 const container = document.getElementById('root');
