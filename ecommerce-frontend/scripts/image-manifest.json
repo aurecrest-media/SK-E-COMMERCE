@@ -778,5 +778,60 @@
     "name": "lash-howto",
     "file": "scripts/source-images/products/lash-howto.jpg",
     "kind": "product"
+  },
+  {
+    "name": "scalp-serum-1",
+    "file": "scripts/source-images/products/scalp-serum-1.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "scalp-serum-2",
+    "file": "scripts/source-images/products/scalp-serum-2.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "scalp-serum-3",
+    "file": "scripts/source-images/products/scalp-serum-3.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "scalp-serum-4",
+    "file": "scripts/source-images/products/scalp-serum-4.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "scalp-serum-5",
+    "file": "scripts/source-images/products/scalp-serum-5.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "scalp-serum-6",
+    "file": "scripts/source-images/products/scalp-serum-6.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "scalp-serum-ritual",
+    "file": "scripts/source-images/products/scalp-serum-ritual.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "lash-box",
+    "file": "scripts/source-images/products/lash-box.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "lash-everyday",
+    "file": "scripts/source-images/products/lash-everyday.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "lash-naturally",
+    "file": "scripts/source-images/products/lash-naturally.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "lash-care",
+    "file": "scripts/source-images/products/lash-care.jpg",
+    "kind": "product"
   }
 ]

@@ -1549,5 +1549,115 @@
       800,
       1200
     ]
+  },
+  "scalp-serum-1": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "scalp-serum-2": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "scalp-serum-3": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "scalp-serum-4": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "scalp-serum-5": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "scalp-serum-6": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "scalp-serum-ritual": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "lash-box": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "lash-everyday": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "lash-naturally": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "lash-care": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
   }
 }

@@ -372,12 +372,20 @@ const GALLERIES = {
     'dark-spot-5',
   ],
   'lash-brow-serum': [
-    'lash-growth-serum-0',
+    'lash-box',
+    'lash-everyday',
+    'lash-naturally',
+    'lash-care',
     'lash-howto',
-    'lash-growth-serum-1',
-    'lash-growth-serum-2',
-    'lash-growth-serum-3',
-    'lash-growth-serum-4',
+  ],
+  'scalp-hair-serum': [
+    'scalp-serum-1',
+    'scalp-serum-2',
+    'scalp-serum-3',
+    'scalp-serum-4',
+    'scalp-serum-5',
+    'scalp-serum-6',
+    'scalp-serum-ritual',
   ],
   'argan-shampoo-conditioner': [
     'shampoo-conditioner-duo',
@@ -549,7 +557,7 @@ const CATEGORY_NAMES = {
 };
 const CATEGORY_COPY = {
   'hair-serum': 'Lightweight scalp serums for hair that looks fuller.',
-  'hair-mask': 'Deep protein treatments for dry, overprocessed hair.',
+  'hair-mask': 'Deep hydration treatments for dry, damaged hair.',
   'shampoo-conditioner': 'Argan-oil cleansing and conditioning for every hair type.',
   'color-shampoo-hair': 'Refresh your hair colour in the shower.',
   'foot-peel-mask': 'Exfoliating peels for cracked heels and callused skin.',

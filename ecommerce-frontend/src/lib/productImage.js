@@ -60,8 +60,8 @@ const PACKSHOTS = {
   'foot-peel-mask': 'foot-peel-6',
   'argan-shampoo': 'shampoo-1',
   'argan-conditioner': 'conditioner-1',
-  'scalp-hair-serum': 'hair-regrowth-serum-3',
-  'lash-brow-serum': 'lash-growth-serum-4',
+  'scalp-hair-serum': 'scalp-serum-1',
+  'lash-brow-serum': 'lash-box',
 };
 
 /**
