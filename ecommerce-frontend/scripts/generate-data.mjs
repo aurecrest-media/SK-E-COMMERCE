@@ -179,7 +179,7 @@ const OVERRIDES = {
 /** Shade names as shoppers should read them (the source has typos). */
 const COLOR_NAMES = {
   'Chest Nut Brown': 'Chestnut Brown',
-  Blond: 'Blonde',
+  Blond: 'Blonde Brown', // Leslie, Dec 17
   'Dark Brown Coffee 25': 'Dark Brown Coffee',
 };
 
