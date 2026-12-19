@@ -175,6 +175,7 @@ export const vi = {
     colour: 'Màu',
     details: 'Chi tiết',
     howToUse: 'Cách dùng',
+    ingredients: 'Thành phần',
     keyBenefits: 'Công dụng chính',
     step: 'Bước {index}:',
     imageAlt: '{title}, ảnh {index} trên {total}',

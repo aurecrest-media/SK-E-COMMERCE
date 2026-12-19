@@ -157,9 +157,16 @@ export async function getProductBySlug(slug, language) {
   const products = await request(localizeProducts(await catalog(), language));
   const product = products.find((p) => p.slug === slug);
   if (!product) throw new ServiceError(`No product found for "${slug}".`, 404);
-  // The product page also shows key benefits and how-to-use steps.
+  // The product page also shows key benefits, how-to-use steps and ingredients.
   const details = detailsData[language]?.[product.id] ?? detailsData.en[product.id];
-  return { ...product, benefits: details?.benefits ?? [], howToUse: details?.howToUse ?? [] };
+  // Ingredient texts are written in English only; every language shows them.
+  const ingredients = details?.ingredients ?? detailsData.en[product.id]?.ingredients ?? null;
+  return {
+    ...product,
+    benefits: details?.benefits ?? [],
+    howToUse: details?.howToUse ?? [],
+    ingredients,
+  };
 }
 
 /**

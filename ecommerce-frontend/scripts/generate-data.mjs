@@ -74,7 +74,7 @@ const OVERRIDES = {
     // The source copy offered a 15% subscription discount that does not
     // exist, and "limited-time" urgency. Rewritten Nov 2026.
     description:
-      'Our complete hair care routine in one order: argan oil shampoo, argan oil conditioner and the protein repair hair mask. Together they cleanse, condition and treat dry or damaged hair, leaving it soft, smooth and easier to manage.\n\nHow to use: wash with the shampoo, then work the conditioner through the lengths and ends, then rinse. Once a week, use the hair mask in place of the conditioner.',
+      'Our complete hair care routine in one order: argan oil shampoo, argan oil conditioner and the deep hydration hair mask. Together they cleanse, condition and treat dry or damaged hair, leaving it soft, smooth and easier to manage.\n\nHow to use: wash with the shampoo, then work the conditioner through the lengths and ends, then rinse. Once a week, use the hair mask in place of the conditioner.',
     excerpt: 'Shampoo, conditioner and hair mask for a complete routine at home.',
   },
   2628: {
@@ -98,8 +98,8 @@ const OVERRIDES = {
     slug: 'lash-brow-serum',
     // Image files keep their original names.
     asset: 'lash-growth-serum',
-    title: 'Collagen Lash & Brow Serum',
-    subtitle: 'For fuller looking lashes & brows',
+    title: 'Eyelash Serum',
+    subtitle: 'For fuller looking lashes',
     // Cosmetic wording only: no new-growth or "in 4 weeks" promises.
     description:
       'A nourishing serum for lashes and brows. Used every night, it conditions them so they look longer, fuller and stronger, and helps reduce the look of thin, brittle lashes.\n\nHow to use: each night, sweep one stroke along the upper lash line of clean, dry eyes, like a liquid liner, and apply to brows the same way. Avoid contact with the eyes, and stop using it if irritation occurs.',
@@ -150,11 +150,11 @@ const OVERRIDES = {
   },
   28: {
     slug: 'repair-hair-mask',
-    title: 'Protein Repair Hair Mask',
+    title: 'Argan Oil Deep Hydration Hair Mask',
     subtitle: 'Dry & damaged hair',
     // Repair and conditioning only: no follicle or new-growth claims.
     description:
-      'A rich protein treatment for dry, damaged hair. It deeply moisturizes, smooths the look of split ends, helps reduce breakage and leaves hair soft, shiny and easier to manage.\n\nMade with nourishing proteins and conditioning ingredients, it turns your weekly wash into a simple treatment at home.\n\nHow to use: after shampooing, apply generously to damp hair, from the middle of the lengths to the ends. Leave on for 5 to 10 minutes, then rinse. Use once or twice a week.',
+      'A luxurious deep-conditioning treatment for dry, damaged hair. It deeply moisturizes, smooths the look of split ends and leaves hair soft, shiny and easier to manage.\n\nMade with argan kernel oil, shea butter and conditioning ingredients, it turns your weekly wash into a simple treatment at home.\n\nHow to use: after shampooing, apply generously to damp hair, from the middle of the lengths to the ends. Leave on for 5 to 10 minutes, then rinse. Use once or twice a week.',
   },
   27: {
     slug: 'foot-peel-mask',
@@ -189,7 +189,7 @@ const COLOR_NAMES = {
  * were removed (John, Dec 15). Scalp serum sizes are unconfirmed.
  */
 const SIZES = {
-  'scalp-hair-serum': ['2 oz', '4 oz'],
+  'scalp-hair-serum': ['1 oz'], // one size, $38.95 (John, Dec 18)
 };
 
 /** Deterministic pseudo-random in [0,1) from an integer seed, so builds are stable. */
@@ -441,8 +441,8 @@ const NEW_PACKAGES = [
     title: 'Argan Repair Package',
     subtitle: 'Shampoo, conditioner & hair mask',
     description:
-      'Argan oil shampoo, argan oil conditioner and the protein repair hair mask in one order. Together they cleanse, condition and treat dry or damaged hair, leaving it soft, smooth and easier to manage.\n\nHow to use: wash with the shampoo, then work the conditioner through the lengths and ends, then rinse. Once or twice a week, use the hair mask in place of the conditioner and leave it on for 5 to 10 minutes.',
-    excerpt: 'Argan oil shampoo and conditioner with the protein repair hair mask.',
+      'Argan oil shampoo, argan oil conditioner and the Argan Oil Deep Hydration Hair Mask in one order. Together they cleanse, condition and treat dry or damaged hair, leaving it soft, smooth and easier to manage.\n\nHow to use: wash with the shampoo, then work the conditioner through the lengths and ends, then rinse. Once or twice a week, use the hair mask in place of the conditioner and leave it on for 5 to 10 minutes.',
+    excerpt: 'Argan oil shampoo and conditioner with the deep hydration hair mask.',
     category: 'packages',
     categories: ['packages', 'hair-mask'],
     images: [

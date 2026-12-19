@@ -190,6 +190,11 @@ export function ProductPurchasePanel({ product }) {
             </ol>
           </Fold>
         )}
+        {product.ingredients?.items?.length > 0 && (
+          <Fold title={t('product.ingredients')}>
+            <Ingredients ingredients={product.ingredients} />
+          </Fold>
+        )}
         {description.length > 0 && (
           <Fold title={t('product.details')}>
             <div className="space-y-3">
@@ -200,6 +205,37 @@ export function ProductPurchasePanel({ product }) {
           </Fold>
         )}
       </div>
+    </div>
+  );
+}
+
+/**
+ * A product's ingredients, as the owner wrote them: an optional heading and
+ * intro, a list of key ingredients and an optional note such as a warning.
+ *
+ * @param {{ingredients: {heading?: string, intro?: string, listHeading?: string,
+ *   items: {name: string, text: string}[], noteLabel?: string, note?: string}}} props
+ */
+function Ingredients({ ingredients }) {
+  const { heading, intro, listHeading, items, noteLabel, note } = ingredients;
+  return (
+    <div className="space-y-3">
+      {heading && <h3 className="text-content font-semibold">{heading}</h3>}
+      {intro && <p>{intro}</p>}
+      {listHeading && <h3 className="text-content pt-1 font-semibold">{listHeading}</h3>}
+      <ul className="space-y-2">
+        {items.map((item) => (
+          <li key={item.name}>
+            <span className="text-content font-semibold">{item.name}:</span> {item.text}
+          </li>
+        ))}
+      </ul>
+      {note && (
+        <p className="text-content">
+          {noteLabel && <span className="font-semibold">{noteLabel}: </span>}
+          {note}
+        </p>
+      )}
     </div>
   );
 }

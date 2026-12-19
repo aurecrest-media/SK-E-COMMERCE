@@ -60,7 +60,7 @@ export const it = {
       eyebrow: 'Il kit Argan Repair',
       title: 'Capelli morbidi e lisci in tre semplici passaggi',
       subtitle:
-        'Shampoo all’olio di argan, balsamo all’olio di argan e la maschera riparatrice alle proteine, insieme in un unico ordine.',
+        'Shampoo all’olio di argan, balsamo all’olio di argan e la maschera idratazione profonda, insieme in un unico ordine.',
       buyNow: 'Acquista ora',
       addToBag: 'Aggiungi al carrello',
       soldOut: 'Esaurito',
@@ -179,6 +179,7 @@ export const it = {
     colour: 'Colore',
     details: 'Dettagli',
     howToUse: 'Modo d’uso',
+    ingredients: 'Ingredienti',
     keyBenefits: 'Benefici principali',
     step: 'Passaggio {index}:',
     imageAlt: '{title}, vista {index} di {total}',

@@ -28,11 +28,11 @@ export const POSTS = [
           },
           {
             heading: 'For the one who loves a lash',
-            body: 'The Collagen Lash & Brow Serum is a small gift that is easy to use: one stroke along the lash line each night for lashes and brows that look fuller and longer.',
+            body: 'The Eyelash Serum is a small gift that is easy to use: one stroke along the lash line each night for lashes and brows that look fuller and longer.',
           },
           {
             heading: 'For great hair days, every day',
-            body: 'The Argan Repair Package is a full argan oil routine in three steps: shampoo, conditioner and the Protein Repair Hair Mask once a week.',
+            body: 'The Argan Repair Package is a full argan oil routine in three steps: shampoo, conditioner and the Argan Oil Deep Hydration Hair Mask once a week.',
           },
           {
             heading: 'Wrap it in gold',
@@ -51,11 +51,11 @@ export const POSTS = [
           },
           {
             heading: 'Pour les amoureuses des cils',
-            body: 'Le Sérum cils et sourcils au collagène est un petit cadeau aux résultats visibles : un trait chaque soir, et des cils et sourcils visiblement plus fournis et plus longs.',
+            body: 'Le Sérum pour cils est un petit cadeau aux résultats visibles : un trait chaque soir, et des cils et sourcils visiblement plus fournis et plus longs.',
           },
           {
             heading: 'Pour de beaux cheveux, chaque jour',
-            body: 'Le Pack Réparation Argan est une routine complète en trois étapes à l’huile d’argan : shampooing, après-shampooing et le Masque réparateur aux protéines.',
+            body: 'Le Pack Réparation Argan est une routine complète en trois étapes à l’huile d’argan : shampooing, après-shampooing et le Masque capillaire hydratation intense à l’huile d’argan.',
           },
           {
             heading: 'Emballé d’or',
@@ -74,7 +74,7 @@ export const POSTS = [
           },
           {
             heading: 'Para quien ama sus pestañas',
-            body: 'El Sérum de pestañas y cejas con colágeno es un regalo pequeño con resultados visibles: un trazo cada noche y pestañas y cejas de aspecto más poblado y largo.',
+            body: 'El Sérum de pestañas es un regalo pequeño con resultados visibles: un trazo cada noche y pestañas y cejas de aspecto más poblado y largo.',
           },
           {
             heading: 'Para un pelo increíble cada día',
@@ -97,11 +97,11 @@ export const POSTS = [
           },
           {
             heading: 'Per chi ama le ciglia',
-            body: 'Il Siero ciglia e sopracciglia al collagene è un piccolo regalo dai risultati visibili: una passata ogni sera e ciglia e sopracciglia dall’aspetto più folto e lungo.',
+            body: 'Il Siero per ciglia è un piccolo regalo dai risultati visibili: una passata ogni sera e ciglia e sopracciglia dall’aspetto più folto e lungo.',
           },
           {
             heading: 'Per capelli splendidi ogni giorno',
-            body: 'Il Kit Riparazione Argan è una routine completa in tre passaggi all’olio di argan: shampoo, balsamo e la Maschera riparatrice alle proteine.',
+            body: 'Il Kit Riparazione Argan è una routine completa in tre passaggi all’olio di argan: shampoo, balsamo e la Maschera capelli idratazione profonda all’olio di argan.',
           },
           {
             heading: 'Avvolto nell’oro',
@@ -120,11 +120,11 @@ export const POSTS = [
           },
           {
             heading: 'Cho người yêu hàng mi',
-            body: 'Serum dưỡng mi và lông mày collagen là món quà nhỏ với hiệu quả thấy rõ: mỗi tối một đường dọc chân mi, mi và lông mày trông dày và dài hơn.',
+            body: 'Serum dưỡng mi là món quà nhỏ với hiệu quả thấy rõ: mỗi tối một đường dọc chân mi, mi và lông mày trông dày và dài hơn.',
           },
           {
             heading: 'Cho mái tóc đẹp mỗi ngày',
-            body: 'Bộ Phục Hồi Argan là quy trình ba bước với dầu argan: dầu gội, dầu xả và Mặt nạ phục hồi tóc protein để phục hồi mỗi tuần.',
+            body: 'Bộ Phục Hồi Argan là quy trình ba bước với dầu argan: dầu gội, dầu xả và Mặt nạ tóc dưỡng ẩm sâu dầu argan để phục hồi mỗi tuần.',
           },
           {
             heading: 'Gói trong sắc vàng',
@@ -156,7 +156,7 @@ export const POSTS = [
           },
           {
             heading: 'Step 3: Repair, once a week',
-            body: 'Swap the conditioner for the Protein Repair Hair Mask once a week. Leave it on for five to ten minutes. It is made for dry, coloured or heat styled hair.',
+            body: 'Swap the conditioner for the Argan Oil Deep Hydration Hair Mask once a week. Leave it on for five to ten minutes. It is made for dry, coloured or heat styled hair.',
           },
           {
             heading: 'Bonus: care for the roots',
@@ -179,7 +179,7 @@ export const POSTS = [
           },
           {
             heading: 'Étape 3 : réparer, une fois par semaine',
-            body: 'Remplacez l’après-shampooing par le Masque réparateur aux protéines une fois par semaine, cinq à dix minutes de pose.',
+            body: 'Remplacez l’après-shampooing par le Masque capillaire hydratation intense à l’huile d’argan une fois par semaine, cinq à dix minutes de pose.',
           },
           {
             heading: 'Bonus : soigner les racines',
@@ -225,7 +225,7 @@ export const POSTS = [
           },
           {
             heading: 'Passaggio 3: riparare, una volta a settimana',
-            body: 'Sostituisci il balsamo con la Maschera riparatrice alle proteine una volta a settimana, in posa da cinque a dieci minuti.',
+            body: 'Sostituisci il balsamo con la Maschera capelli idratazione profonda all’olio di argan una volta a settimana, in posa da cinque a dieci minuti.',
           },
           {
             heading: 'Extra: cura delle radici',
@@ -248,7 +248,7 @@ export const POSTS = [
           },
           {
             heading: 'Bước 3: Phục hồi, mỗi tuần một lần',
-            body: 'Mỗi tuần một lần, thay dầu xả bằng Mặt nạ phục hồi tóc protein và ủ năm đến mười phút. Tóc khô, nhuộm hoặc hay dùng nhiệt sẽ thấy khác biệt.',
+            body: 'Mỗi tuần một lần, thay dầu xả bằng Mặt nạ tóc dưỡng ẩm sâu dầu argan và ủ năm đến mười phút. Tóc khô, nhuộm hoặc hay dùng nhiệt sẽ thấy khác biệt.',
           },
           {
             heading: 'Thêm: chăm sóc chân tóc',

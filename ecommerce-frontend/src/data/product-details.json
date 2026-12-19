@@ -31,7 +31,36 @@
       "howToUse": [
         "Massage into wet hair and scalp until it lathers.",
         "Rinse well and follow with the Argan Oil Conditioner."
-      ]
+      ],
+      "ingredients": {
+        "listHeading": "Key ingredients",
+        "items": [
+          {
+            "name": "Argan Kernel Oil",
+            "text": "Helps nourish and soften hair for a silky finish."
+          },
+          {
+            "name": "Hydrolyzed Keratin",
+            "text": "Helps condition hair and improve its appearance."
+          },
+          {
+            "name": "Hydrogenated Jojoba Oil",
+            "text": "Helps soften and smooth hair."
+          },
+          {
+            "name": "Aloe Vera",
+            "text": "Provides conditioning and moisture."
+          },
+          {
+            "name": "Panthenol (Pro-Vitamin B5)",
+            "text": "Helps enhance softness and manageability."
+          },
+          {
+            "name": "Glycerin",
+            "text": "Helps retain moisture."
+          }
+        ]
+      }
     },
     "2547": {
       "benefits": [
@@ -53,7 +82,44 @@
       "howToUse": [
         "In the evening, tap a small amount around the orbital bone with your ring finger.",
         "Start every other night, then build up to nightly. Wear sunscreen by day."
-      ]
+      ],
+      "ingredients": {
+        "listHeading": "Key ingredients and benefits",
+        "items": [
+          {
+            "name": "Squalane",
+            "text": "Helps soften skin and replenish moisture."
+          },
+          {
+            "name": "Niacinamide (Vitamin B3)",
+            "text": "Helps improve the appearance of uneven skin tone."
+          },
+          {
+            "name": "Sodium Hyaluronate",
+            "text": "Helps attract and retain moisture for plumper-looking skin."
+          },
+          {
+            "name": "Aloe Vera",
+            "text": "Provides soothing hydration."
+          },
+          {
+            "name": "Jojoba Seed Extract",
+            "text": "Provides botanical conditioning care."
+          },
+          {
+            "name": "White Tea Extract",
+            "text": "Provides antioxidant benefits."
+          },
+          {
+            "name": "Tocopherol (Vitamin E)",
+            "text": "Helps condition and protect skin from oxidative stress."
+          },
+          {
+            "name": "Allantoin",
+            "text": "Helps soothe and soften skin."
+          }
+        ]
+      }
     },
     "1958": {
       "benefits": [
@@ -64,7 +130,40 @@
       "howToUse": [
         "Apply to clean, dry skin morning and night.",
         "Focus on areas of discoloration and follow with sunscreen in the morning."
-      ]
+      ],
+      "ingredients": {
+        "listHeading": "Key ingredients and benefits",
+        "items": [
+          {
+            "name": "Niacinamide (Vitamin B3)",
+            "text": "Helps improve the appearance of uneven skin tone and dark spots."
+          },
+          {
+            "name": "Retinol (Vitamin A)",
+            "text": "Helps improve the appearance of fine lines and uneven skin texture."
+          },
+          {
+            "name": "Licorice Extract",
+            "text": "Helps promote a brighter-looking, more even complexion."
+          },
+          {
+            "name": "Mulberry Root Extract",
+            "text": "Provides botanical support for radiant-looking skin."
+          },
+          {
+            "name": "Hyaluronic Acid",
+            "text": "Helps retain moisture for hydrated, supple-looking skin."
+          },
+          {
+            "name": "Vitamin E",
+            "text": "Provides antioxidant and conditioning benefits."
+          },
+          {
+            "name": "Hydrolyzed Oat Protein",
+            "text": "Helps condition and soften skin."
+          }
+        ]
+      }
     },
     "1773": {
       "benefits": [
@@ -76,7 +175,34 @@
         "Before every use, do the allergy (patch) test in the product instructions.",
         "Wearing gloves, work through damp hair from roots to ends.",
         "Leave on for 10 to 15 minutes, then rinse until the water runs clear."
-      ]
+      ],
+      "ingredients": {
+        "intro": "Our 3-in-1 color shampoo combines argan oil extract with conditioning ingredients and a color developing formula for a convenient at home hair coloring experience.",
+        "items": [
+          {
+            "name": "Argan Oil Extract",
+            "text": "A botanical ingredient featured in our color shampoo formula."
+          },
+          {
+            "name": "Cetearyl Alcohol",
+            "text": "Supports a rich, creamy consistency."
+          },
+          {
+            "name": "Polydimethylsiloxane",
+            "text": "A conditioning silicone used to promote a smoother hair feel and enhanced shine."
+          },
+          {
+            "name": "Propylene Glycol",
+            "text": "A moisture binding ingredient used in cosmetic formulations."
+          },
+          {
+            "name": "Color Developing System",
+            "text": "Contains hair color ingredients, including PPD (p-phenylenediamine) and hydrogen peroxide."
+          }
+        ],
+        "noteLabel": "Important",
+        "note": "Hair dye may cause allergic reactions. Perform an allergy test according to the package instructions before every use. Wear protective gloves and never use this product on eyebrows or eyelashes. Refer to the packaging for the complete ingredient list and directions."
+      }
     },
     "1550": {
       "benefits": [
@@ -87,7 +213,48 @@
       "howToUse": [
         "Smooth over clean face and neck morning and night.",
         "Massage in with upward strokes until absorbed."
-      ]
+      ],
+      "ingredients": {
+        "listHeading": "Key ingredients and benefits",
+        "items": [
+          {
+            "name": "Retinol (Vitamin A)",
+            "text": "Helps soften the appearance of fine lines and improve skin texture."
+          },
+          {
+            "name": "Aloe Vera",
+            "text": "Provides soothing hydration."
+          },
+          {
+            "name": "Jojoba Oil",
+            "text": "Helps soften and condition skin."
+          },
+          {
+            "name": "Sunflower Oil",
+            "text": "Helps replenish moisture."
+          },
+          {
+            "name": "Green Tea Extract",
+            "text": "Provides antioxidant benefits."
+          },
+          {
+            "name": "Panthenol (Vitamin B5)",
+            "text": "Helps support skin hydration."
+          },
+          {
+            "name": "Vitamin E (Tocopherol)",
+            "text": "Provides antioxidant and moisturizing benefits."
+          },
+          {
+            "name": "Cassia Angustifolia Seed Polysaccharide",
+            "text": "A botanical ingredient that helps retain moisture."
+          },
+          {
+            "name": "Vegetable Glycerin",
+            "text": "Helps attract and retain moisture."
+          }
+        ]
+      }
     },
     "29": {
       "benefits": [
@@ -98,18 +265,74 @@
       "howToUse": [
         "Apply a few drops to a clean, dry scalp, focusing on thinning areas.",
         "Massage in with your fingertips. Do not rinse. Use daily."
-      ]
+      ],
+      "ingredients": {
+        "listHeading": "Key ingredients and benefits",
+        "items": [
+          {
+            "name": "Grape Seed Oil",
+            "text": "Helps moisturize and condition hair."
+          },
+          {
+            "name": "Ginger Root Oil",
+            "text": "Provides botanical scalp care."
+          },
+          {
+            "name": "Vitamin E (Tocopherol)",
+            "text": "Provides antioxidant and conditioning benefits."
+          },
+          {
+            "name": "Nicotinamide (Vitamin B3)",
+            "text": "Supports scalp conditioning."
+          },
+          {
+            "name": "Polygonum Multiflorum Extract",
+            "text": "A botanical ingredient used in hair care formulations."
+          },
+          {
+            "name": "Angelica and Salvia Extracts",
+            "text": "Provide botanical conditioning care."
+          },
+          {
+            "name": "Mineral Oil",
+            "text": "Helps retain moisture and soften hair."
+          }
+        ]
+      }
     },
     "28": {
       "benefits": [
         "Deeply hydrates dry, damaged hair",
-        "Proteins help reduce breakage and split ends",
+        "Helps smooth dry, damaged hair and improve manageability",
         "Leaves hair soft and manageable"
       ],
       "howToUse": [
         "After shampooing, apply generously to the lengths and ends.",
         "Leave on for 5 to 10 minutes, then rinse. Use once or twice a week."
-      ]
+      ],
+      "ingredients": {
+        "heading": "Inside the Formula",
+        "intro": "Discover a rich blend of conditioning ingredients designed to leave dry, damaged hair feeling softer, smoother and more manageable. Infused with argan kernel oil and shea butter, our luxurious hair mask helps replenish moisture and enhance the appearance of shine.",
+        "listHeading": "Key ingredients",
+        "items": [
+          {
+            "name": "Argan Kernel Oil",
+            "text": "A botanical conditioning oil that helps soften hair and enhance shine."
+          },
+          {
+            "name": "Shea Butter",
+            "text": "A rich emollient that helps nourish and smooth dry hair."
+          },
+          {
+            "name": "Dimethicone",
+            "text": "A conditioning ingredient that helps reduce friction and improve manageability."
+          },
+          {
+            "name": "Propanediol",
+            "text": "A moisture-binding ingredient that supports hydration."
+          }
+        ]
+      }
     },
     "27": {
       "benefits": [
@@ -131,13 +354,46 @@
       "howToUse": [
         "After shampooing, work through the lengths and ends.",
         "Leave on for 1 to 2 minutes, then rinse."
-      ]
+      ],
+      "ingredients": {
+        "listHeading": "Key ingredients and benefits",
+        "items": [
+          {
+            "name": "Argan Kernel Oil",
+            "text": "Helps nourish and soften hair."
+          },
+          {
+            "name": "Hydrolyzed Keratin",
+            "text": "Helps improve hair texture and smoothness."
+          },
+          {
+            "name": "Hydrogenated Jojoba Oil",
+            "text": "Provides conditioning and softness."
+          },
+          {
+            "name": "Aloe Vera",
+            "text": "Helps moisturize and condition hair."
+          },
+          {
+            "name": "Panthenol (Pro-Vitamin B5)",
+            "text": "Helps enhance shine and manageability."
+          },
+          {
+            "name": "Glycerin",
+            "text": "Helps retain moisture."
+          },
+          {
+            "name": "Chamomile Extract",
+            "text": "Provides botanical conditioning care."
+          }
+        ]
+      }
     },
     "9001": {
       "benefits": [
         "Cleanse, condition and repair in one order",
         "Argan oil for softness and shine",
-        "Protein mask for dry or damaged hair"
+        "Deep hydration hair mask for dry or damaged hair"
       ],
       "howToUse": [
         "Wash with the shampoo, then work the conditioner through the lengths and ends and rinse.",
@@ -260,7 +516,7 @@
     "28": {
       "benefits": [
         "Hydrate en profondeur les cheveux secs et abîmés",
-        "Les protéines limitent la casse et les fourches",
+        "Aide à lisser les cheveux secs et abîmés et à les rendre plus faciles à coiffer",
         "Cheveux doux et faciles à coiffer"
       ],
       "howToUse": [
@@ -294,7 +550,7 @@
       "benefits": [
         "Nettoyer, démêler et réparer en une seule commande",
         "L’huile d’argan pour la douceur et la brillance",
-        "Masque protéiné pour cheveux secs ou abîmés"
+        "Masque hydratation intense pour cheveux secs ou abîmés"
       ],
       "howToUse": [
         "Lavez avec le shampooing, puis appliquez l’après-shampooing des longueurs aux pointes et rincez.",
@@ -417,7 +673,7 @@
     "28": {
       "benefits": [
         "Hidrata en profundidad el pelo seco y dañado",
-        "Las proteínas ayudan a reducir la rotura y las puntas abiertas",
+        "Ayuda a alisar el pelo seco y dañado y mejora su manejabilidad",
         "Deja el pelo suave y manejable"
       ],
       "howToUse": [
@@ -451,7 +707,7 @@
       "benefits": [
         "Limpia, acondiciona y repara en un solo pedido",
         "Aceite de argán para suavidad y brillo",
-        "Mascarilla de proteínas para cabello seco o dañado"
+        "Mascarilla de hidratación profunda para cabello seco o dañado"
       ],
       "howToUse": [
         "Lava con el champú, luego aplica el acondicionador de medios a puntas y enjuaga.",
@@ -574,7 +830,7 @@
     "28": {
       "benefits": [
         "Idrata in profondità i capelli secchi e danneggiati",
-        "Le proteine aiutano a ridurre rotture e doppie punte",
+        "Aiuta a lisciare i capelli secchi e danneggiati e a renderli più gestibili",
         "Capelli morbidi e facili da gestire"
       ],
       "howToUse": [
@@ -608,7 +864,7 @@
       "benefits": [
         "Detergere, condizionare e riparare in un solo ordine",
         "Olio di argan per morbidezza e lucentezza",
-        "Maschera proteica per capelli secchi o danneggiati"
+        "Maschera idratazione profonda per capelli secchi o danneggiati"
       ],
       "howToUse": [
         "Lava con lo shampoo, poi applica il balsamo su lunghezze e punte e risciacqua.",
@@ -707,7 +963,11 @@
       ]
     },
     "1550": {
-      "benefits": ["Giảm nếp nhăn và nếp nhăn nhỏ", "Cấp ẩm sâu", "Da mịn và săn chắc hơn"],
+      "benefits": [
+        "Giảm nếp nhăn và nếp nhăn nhỏ",
+        "Cấp ẩm sâu",
+        "Da mịn và săn chắc hơn"
+      ],
       "howToUse": [
         "Thoa lên mặt và cổ sạch vào sáng và tối.",
         "Massage theo hướng lên đến khi thấm."
@@ -727,7 +987,7 @@
     "28": {
       "benefits": [
         "Cấp ẩm sâu cho tóc khô, hư tổn",
-        "Protein giúp giảm gãy rụng và chẻ ngọn",
+        "Giúp làm mượt tóc khô, hư tổn và dễ chải hơn",
         "Tóc mềm, dễ chải"
       ],
       "howToUse": [
@@ -747,14 +1007,21 @@
       ]
     },
     "26": {
-      "benefits": ["Gỡ rối và giảm xơ", "Dầu argan cấp ẩm và tạo độ bóng", "Phù hợp mọi loại tóc"],
-      "howToUse": ["Sau khi gội, thoa từ thân đến ngọn tóc.", "Để 1–2 phút rồi xả."]
+      "benefits": [
+        "Gỡ rối và giảm xơ",
+        "Dầu argan cấp ẩm và tạo độ bóng",
+        "Phù hợp mọi loại tóc"
+      ],
+      "howToUse": [
+        "Sau khi gội, thoa từ thân đến ngọn tóc.",
+        "Để 1–2 phút rồi xả."
+      ]
     },
     "9001": {
       "benefits": [
         "Làm sạch, dưỡng và phục hồi trong một đơn hàng",
         "Dầu argan cho tóc mềm mượt và bóng",
-        "Mặt nạ protein cho tóc khô hoặc hư tổn"
+        "Mặt nạ dưỡng ẩm sâu cho tóc khô hoặc hư tổn"
       ],
       "howToUse": [
         "Gội bằng dầu gội, sau đó thoa dầu xả từ thân đến ngọn tóc rồi xả sạch.",

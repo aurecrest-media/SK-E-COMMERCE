@@ -60,7 +60,7 @@ export const es = {
       eyebrow: 'El pack Argan Repair',
       title: 'Cabello suave y liso en tres pasos sencillos',
       subtitle:
-        'Champú de aceite de argán, acondicionador de aceite de argán y la mascarilla reparadora con proteínas, juntos en un solo pedido.',
+        'Champú de aceite de argán, acondicionador de aceite de argán y la mascarilla de hidratación profunda, juntos en un solo pedido.',
       buyNow: 'Comprar ahora',
       addToBag: 'Añadir a la cesta',
       soldOut: 'Agotado',
@@ -180,6 +180,7 @@ export const es = {
     colour: 'Color',
     details: 'Detalles',
     howToUse: 'Modo de uso',
+    ingredients: 'Ingredientes',
     keyBenefits: 'Beneficios clave',
     step: 'Paso {index}:',
     imageAlt: '{title}, vista {index} de {total}',

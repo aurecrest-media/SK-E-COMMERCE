@@ -98,8 +98,8 @@
   {
     "id": "2547",
     "slug": "lash-brow-serum",
-    "title": "Collagen Lash & Brow Serum",
-    "subtitle": "For fuller looking lashes & brows",
+    "title": "Eyelash Serum",
+    "subtitle": "For fuller looking lashes",
     "description": "A nourishing serum for lashes and brows. Used every night, it conditions them so they look longer, fuller and stronger, and helps reduce the look of thin, brittle lashes.\n\nHow to use: each night, sweep one stroke along the upper lash line of clean, dry eyes, like a liquid liner, and apply to brows the same way. Avoid contact with the eyes, and stop using it if irritation occurs.",
     "excerpt": "A nourishing serum for lashes and brows. Used every night, it conditions them so they look longer, fuller and stronger, and helps reduce the look of thin, britt",
     "price": 3895,
@@ -297,8 +297,7 @@
     "stock": 20,
     "variants": {
       "sizes": [
-        "2 oz",
-        "4 oz"
+        "1 oz"
       ],
       "colors": []
     },
@@ -308,10 +307,10 @@
   {
     "id": "28",
     "slug": "repair-hair-mask",
-    "title": "Protein Repair Hair Mask",
+    "title": "Argan Oil Deep Hydration Hair Mask",
     "subtitle": "Dry & damaged hair",
-    "description": "A rich protein treatment for dry, damaged hair. It deeply moisturizes, smooths the look of split ends, helps reduce breakage and leaves hair soft, shiny and easier to manage.\n\nMade with nourishing proteins and conditioning ingredients, it turns your weekly wash into a simple treatment at home.\n\nHow to use: after shampooing, apply generously to damp hair, from the middle of the lengths to the ends. Leave on for 5 to 10 minutes, then rinse. Use once or twice a week.",
-    "excerpt": "A rich protein treatment for dry, damaged hair. It deeply moisturizes, smooths the look of split ends, helps reduce breakage and leaves hair soft, shiny and eas",
+    "description": "A luxurious deep-conditioning treatment for dry, damaged hair. It deeply moisturizes, smooths the look of split ends and leaves hair soft, shiny and easier to manage.\n\nMade with argan kernel oil, shea butter and conditioning ingredients, it turns your weekly wash into a simple treatment at home.\n\nHow to use: after shampooing, apply generously to damp hair, from the middle of the lengths to the ends. Leave on for 5 to 10 minutes, then rinse. Use once or twice a week.",
+    "excerpt": "A luxurious deep-conditioning treatment for dry, damaged hair. It deeply moisturizes, smooths the look of split ends and leaves hair soft, shiny and eas",
     "price": 3695,
     "compareAtPrice": 6995,
     "category": "color-shampoo-hair",
@@ -409,8 +408,8 @@
     "price": 6495,
     "title": "Argan Repair Package",
     "subtitle": "Shampoo, conditioner & hair mask",
-    "description": "Argan oil shampoo, argan oil conditioner and the protein repair hair mask in one order. Together they cleanse, condition and treat dry or damaged hair, leaving it soft, smooth and easier to manage.\n\nHow to use: wash with the shampoo, then work the conditioner through the lengths and ends, then rinse. Once or twice a week, use the hair mask in place of the conditioner and leave it on for 5 to 10 minutes.",
-    "excerpt": "Argan oil shampoo and conditioner with the protein repair hair mask.",
+    "description": "Argan oil shampoo, argan oil conditioner and the Argan Oil Deep Hydration Hair Mask in one order. Together they cleanse, condition and treat dry or damaged hair, leaving it soft, smooth and easier to manage.\n\nHow to use: wash with the shampoo, then work the conditioner through the lengths and ends, then rinse. Once or twice a week, use the hair mask in place of the conditioner and leave it on for 5 to 10 minutes.",
+    "excerpt": "Argan oil shampoo and conditioner with the deep hydration hair mask.",
     "category": "packages",
     "categories": [
       "packages",

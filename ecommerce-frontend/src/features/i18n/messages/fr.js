@@ -60,7 +60,7 @@ export const fr = {
       eyebrow: 'Le coffret Argan Repair',
       title: 'Des cheveux doux et lisses en trois étapes',
       subtitle:
-        'Shampooing à l’huile d’argan, après-shampooing à l’huile d’argan et masque réparateur aux protéines, réunis en une seule commande.',
+        'Shampooing à l’huile d’argan, après-shampooing à l’huile d’argan et masque hydratation intense, réunis en une seule commande.',
       buyNow: 'Acheter maintenant',
       addToBag: 'Ajouter au panier',
       soldOut: 'Épuisé',
@@ -180,6 +180,7 @@ export const fr = {
     colour: 'Couleur',
     details: 'Détails',
     howToUse: 'Mode d’emploi',
+    ingredients: 'Ingrédients',
     keyBenefits: 'Bienfaits clés',
     step: 'Étape {index} :',
     imageAlt: '{title}, vue {index} sur {total}',

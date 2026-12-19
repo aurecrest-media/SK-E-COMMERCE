@@ -63,7 +63,7 @@ export const en = {
       eyebrow: 'The Argan Repair Package',
       title: 'Soft, smooth hair in three easy steps',
       subtitle:
-        'Argan oil shampoo, argan oil conditioner and the protein repair hair mask, together in one order.',
+        'Argan oil shampoo, argan oil conditioner and the deep hydration hair mask, together in one order.',
       buyNow: 'Buy now',
       addToBag: 'Add to bag',
       soldOut: 'Sold out',
@@ -178,6 +178,7 @@ export const en = {
     colour: 'Colour',
     details: 'Details',
     howToUse: 'How to use',
+    ingredients: 'Ingredients',
     keyBenefits: 'Key benefits',
     step: 'Step {index}:',
     imageAlt: '{title}, view {index} of {total}',
@@ -507,7 +508,7 @@ export const en = {
     collection:
       'Shop {name} from SK Envision: natural hair and skin care made with argan oil, collagen and botanical extracts. Free US shipping over $89.',
     shopTitle: 'Shop all products',
-    shop: 'Shop every SK Envision product: argan oil shampoo and conditioner, hair masks, scalp serum, dark spot and collagen creams, lash and brow serum and gift sets.',
+    shop: 'Shop every SK Envision product: argan oil shampoo and conditioner, hair masks, scalp serum, dark spot and collagen creams, eyelash serum and gift sets.',
     about:
       'SK Envision makes premium natural hair and skin care with naturally derived ingredients and without harsh chemicals.',
     stores:
