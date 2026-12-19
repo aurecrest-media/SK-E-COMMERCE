@@ -1659,5 +1659,105 @@
       800,
       1200
     ]
+  },
+  "color-shampoo-1": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "color-shampoo-model": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "color-shampoo-box": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "color-shampoo-shades": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "color-shampoo-formula": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "shade-black": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "shade-chestnut-brown": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "shade-blonde-brown": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "shade-red-wine": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "shade-dark-brown-coffee": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
   }
 }

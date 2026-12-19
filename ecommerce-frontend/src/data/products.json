@@ -201,15 +201,11 @@
       "hair-serum"
     ],
     "images": [
-      "color-dye-shampoo-0",
-      "color-dye-shampoo-1",
-      "color-dye-shampoo-2",
-      "color-dye-shampoo-3",
-      "color-dye-shampoo-4",
-      "color-dye-shampoo-5",
-      "color-dye-shampoo-0",
-      "color-dye-shampoo-6",
-      "color-dye-shampoo-7"
+      "color-shampoo-1",
+      "color-shampoo-model",
+      "color-shampoo-box",
+      "color-shampoo-shades",
+      "color-shampoo-formula"
     ],
     "rating": 5,
     "reviewCount": 25,
@@ -225,7 +221,14 @@
       ]
     },
     "tags": [],
-    "isBestSeller": true
+    "isBestSeller": true,
+    "colorImages": {
+      "Chestnut Brown": "shade-chestnut-brown",
+      "Black": "shade-black",
+      "Blonde Brown": "shade-blonde-brown",
+      "Red Wine": "shade-red-wine",
+      "Dark Brown Coffee": "shade-dark-brown-coffee"
+    }
   },
   {
     "id": "1550",
@@ -456,6 +459,13 @@
       ]
     },
     "tags": [],
-    "isBestSeller": false
+    "isBestSeller": false,
+    "colorImages": {
+      "Chestnut Brown": "shade-chestnut-brown",
+      "Black": "shade-black",
+      "Blonde Brown": "shade-blonde-brown",
+      "Red Wine": "shade-red-wine",
+      "Dark Brown Coffee": "shade-dark-brown-coffee"
+    }
   }
 ]

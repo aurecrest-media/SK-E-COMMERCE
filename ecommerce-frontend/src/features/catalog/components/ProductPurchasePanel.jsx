@@ -20,9 +20,9 @@ const firstSentence = (text) => text.split(/(?<=[.!?])\s/)[0] ?? '';
  * price, a one-line description, quantity and Add to cart, then the key
  * benefits and folding sections for how to use and the full details.
  *
- * @param {{ product: object }} props
+ * @param {{ product: object, onColorChange?: (color: string) => void }} props
  */
-export function ProductPurchasePanel({ product }) {
+export function ProductPurchasePanel({ product, onColorChange }) {
   const { t } = useT();
   const { addItem } = useCart();
   const { sizes, colors } = product.variants;
@@ -111,6 +111,7 @@ export function ProductPurchasePanel({ product }) {
             onChange={(next) => {
               setColor(next);
               setErrors((prev) => ({ ...prev, color: null }));
+              onColorChange?.(next);
             }}
             error={errors.color}
           />

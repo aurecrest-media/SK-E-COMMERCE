@@ -62,6 +62,7 @@ const PACKSHOTS = {
   'argan-conditioner': 'conditioner-1',
   'scalp-hair-serum': 'scalp-serum-1',
   'lash-brow-serum': 'lash-box',
+  'color-dye-shampoo': 'color-shampoo-1',
 };
 
 /**

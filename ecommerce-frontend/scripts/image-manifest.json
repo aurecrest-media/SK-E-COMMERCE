@@ -833,5 +833,55 @@
     "name": "lash-care",
     "file": "scripts/source-images/products/lash-care.jpg",
     "kind": "product"
+  },
+  {
+    "name": "color-shampoo-1",
+    "file": "scripts/source-images/products/color-shampoo-1.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "color-shampoo-model",
+    "file": "scripts/source-images/products/color-shampoo-model.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "color-shampoo-box",
+    "file": "scripts/source-images/products/color-shampoo-box.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "color-shampoo-shades",
+    "file": "scripts/source-images/products/color-shampoo-shades.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "color-shampoo-formula",
+    "file": "scripts/source-images/products/color-shampoo-formula.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "shade-black",
+    "file": "scripts/source-images/products/shade-black.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "shade-chestnut-brown",
+    "file": "scripts/source-images/products/shade-chestnut-brown.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "shade-blonde-brown",
+    "file": "scripts/source-images/products/shade-blonde-brown.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "shade-red-wine",
+    "file": "scripts/source-images/products/shade-red-wine.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "shade-dark-brown-coffee",
+    "file": "scripts/source-images/products/shade-dark-brown-coffee.jpg",
+    "kind": "product"
   }
 ]

@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { FiPackage } from 'react-icons/fi';
 import { useParams } from 'react-router-dom';
 import { Button } from '@/components/ui/Button';
@@ -50,6 +50,9 @@ export default function ProductDetailPage() {
   const fetchCatalog = useCallback(() => getProducts(language), [language]);
   const { data: product, loading, error, refetch } = useAsync(fetchProduct);
   const catalog = useAsync(fetchCatalog);
+  // The shade a shopper last picked, so the gallery can jump to its swatch.
+  // A new object per pick, so picking the same shade again jumps back to it.
+  const [shadeFocus, setShadeFocus] = useState(null);
 
   // Once per product shown, for browse-abandonment emails.
   const viewedId = product?.id;
@@ -113,7 +116,16 @@ export default function ProductDetailPage() {
   }
 
   // Product photos only: the texture swatches stay on the shop-card hover (John, Dec 11).
-  const { images } = product;
+  // Shade swatches (color shampoo) follow the product photos, one per shade.
+  const shadeImages = Object.values(product.colorImages ?? {});
+  const images = [
+    ...product.images,
+    ...shadeImages.filter((name) => !product.images.includes(name)),
+  ];
+  const showShade = (color) => {
+    const name = product.colorImages?.[color];
+    if (name) setShadeFocus({ name });
+  };
 
   const saving = discountPercent(product.price, product.compareAtPrice);
   const ticker = [
@@ -132,9 +144,14 @@ export default function ProductDetailPage() {
           {/* Keyed by slug so navigating between products resets the selected
               image and the chosen variant, instead of carrying them over. */}
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <Gallery key={product.slug} images={images} title={product.title} />
+            <Gallery
+              key={product.slug}
+              images={images}
+              title={product.title}
+              focus={shadeFocus}
+            />
           </div>
-          <ProductPurchasePanel key={product.slug} product={product} />
+          <ProductPurchasePanel key={product.slug} product={product} onColorChange={showShade} />
         </div>
       </Container>
 

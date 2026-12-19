@@ -18,10 +18,18 @@ const RAIL_STEP = 1;
  * @param {object} props
  * @param {string[]} props.images manifest names
  * @param {string} props.title used to build per-thumbnail accessible names
+ * @param {{ name: string } | null} [props.focus] when this changes, show that
+ *   image (a shade's swatch when the shade is picked); a new object each time
  */
-export function Gallery({ images, title }) {
+export function Gallery({ images, title, focus = null }) {
   const { t } = useT();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [seenFocus, setSeenFocus] = useState(focus);
+  if (focus !== seenFocus) {
+    setSeenFocus(focus);
+    const index = focus ? images.indexOf(focus.name) : -1;
+    if (index >= 0) setActiveIndex(index);
+  }
 
   if (images.length === 0) {
     return <Image name={undefined} alt={title} ratio="aspect-square" className="rounded-panel" />;

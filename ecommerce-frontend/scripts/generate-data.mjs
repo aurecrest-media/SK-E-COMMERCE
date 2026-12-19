@@ -390,6 +390,13 @@ const GALLERIES = {
   'argan-shampoo-conditioner': [
     'shampoo-conditioner-duo',
   ],
+  'color-dye-shampoo': [
+    'color-shampoo-1',
+    'color-shampoo-model',
+    'color-shampoo-box',
+    'color-shampoo-shades',
+    'color-shampoo-formula',
+  ],
   'hair-care-package': [
     'hair-care-package-trio',
     'hair-care-package-0',
@@ -403,6 +410,15 @@ const GALLERIES = {
     'dark-spot-beauty-package-2',
     'dark-spot-beauty-package-3',
   ],
+};
+
+/** One swatch photo per shade, shown when a shopper picks that shade (Leslie, Dec 18). */
+const SHADE_IMAGES = {
+  'Chestnut Brown': 'shade-chestnut-brown',
+  Black: 'shade-black',
+  'Blonde Brown': 'shade-blonde-brown',
+  'Red Wine': 'shade-red-wine',
+  'Dark Brown Coffee': 'shade-dark-brown-coffee',
 };
 
 /** Old-site photos kept off every gallery: "Stimulate hair growth" is a drug-style claim (John, Dec 15). */
@@ -471,6 +487,7 @@ const products = rawProducts
           ? colorAttr.terms.map((t) => COLOR_NAMES[clean(t.name)] ?? clean(t.name))
           : [],
       },
+      ...(o.slug === 'color-dye-shampoo' && { colorImages: SHADE_IMAGES }),
       tags: (p.tags || []).map((t) => t.slug),
       // The four bestsellers the owner named (Dec 14): shampoo, conditioner,
       // hair mask and color shampoo.
@@ -526,6 +543,7 @@ const NEW_PACKAGES = [
       'color-dye-shampoo-0',
     ],
     colors: products.find((p) => p.slug === 'color-dye-shampoo')?.variants.colors ?? [],
+    colorImages: SHADE_IMAGES,
   },
 ];
 for (const { colors, ...p } of NEW_PACKAGES) {
