@@ -28,7 +28,7 @@ export const POSTS = [
           },
           {
             heading: 'For the one who loves a lash',
-            body: 'The Eyelash Serum is a small gift that is easy to use: one stroke along the lash line each night for lashes and brows that look fuller and longer.',
+            body: 'The Eyelash Serum is a small gift that is easy to use: one stroke along the lash line each night for lashes that look fuller and longer.',
           },
           {
             heading: 'For great hair days, every day',
@@ -51,7 +51,7 @@ export const POSTS = [
           },
           {
             heading: 'Pour les amoureuses des cils',
-            body: 'Le Sérum pour cils est un petit cadeau aux résultats visibles : un trait chaque soir, et des cils et sourcils visiblement plus fournis et plus longs.',
+            body: 'Le Sérum pour cils est un petit cadeau aux résultats visibles : un trait chaque soir, et des cils visiblement plus fournis et plus longs.',
           },
           {
             heading: 'Pour de beaux cheveux, chaque jour',
@@ -74,7 +74,7 @@ export const POSTS = [
           },
           {
             heading: 'Para quien ama sus pestañas',
-            body: 'El Sérum de pestañas es un regalo pequeño con resultados visibles: un trazo cada noche y pestañas y cejas de aspecto más poblado y largo.',
+            body: 'El Sérum de pestañas es un regalo pequeño con resultados visibles: un trazo cada noche y pestañas de aspecto más poblado y largo.',
           },
           {
             heading: 'Para un pelo increíble cada día',
@@ -97,7 +97,7 @@ export const POSTS = [
           },
           {
             heading: 'Per chi ama le ciglia',
-            body: 'Il Siero per ciglia è un piccolo regalo dai risultati visibili: una passata ogni sera e ciglia e sopracciglia dall’aspetto più folto e lungo.',
+            body: 'Il Siero per ciglia è un piccolo regalo dai risultati visibili: una passata ogni sera e ciglia dall’aspetto più folto e lungo.',
           },
           {
             heading: 'Per capelli splendidi ogni giorno',
@@ -120,7 +120,7 @@ export const POSTS = [
           },
           {
             heading: 'Cho người yêu hàng mi',
-            body: 'Serum dưỡng mi là món quà nhỏ với hiệu quả thấy rõ: mỗi tối một đường dọc chân mi, mi và lông mày trông dày và dài hơn.',
+            body: 'Serum dưỡng mi là món quà nhỏ với hiệu quả thấy rõ: mỗi tối một đường dọc chân mi, hàng mi trông dày và dài hơn.',
           },
           {
             heading: 'Cho mái tóc đẹp mỗi ngày',

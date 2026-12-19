@@ -593,5 +593,190 @@
     "name": "holiday-lineup-gold",
     "file": "scripts/source-images/holiday-lineup-gold.jpg",
     "kind": "product"
+  },
+  {
+    "name": "hair-mask-1",
+    "file": "scripts/source-images/products/hair-mask-1.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "hair-mask-2",
+    "file": "scripts/source-images/products/hair-mask-2.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "hair-mask-3",
+    "file": "scripts/source-images/products/hair-mask-3.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "hair-mask-4",
+    "file": "scripts/source-images/products/hair-mask-4.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "hair-mask-5",
+    "file": "scripts/source-images/products/hair-mask-5.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "hair-mask-6",
+    "file": "scripts/source-images/products/hair-mask-6.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "foot-peel-1",
+    "file": "scripts/source-images/products/foot-peel-1.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "foot-peel-2",
+    "file": "scripts/source-images/products/foot-peel-2.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "foot-peel-3",
+    "file": "scripts/source-images/products/foot-peel-3.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "foot-peel-4",
+    "file": "scripts/source-images/products/foot-peel-4.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "foot-peel-5",
+    "file": "scripts/source-images/products/foot-peel-5.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "foot-peel-6",
+    "file": "scripts/source-images/products/foot-peel-6.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "shampoo-1",
+    "file": "scripts/source-images/products/shampoo-1.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "shampoo-2",
+    "file": "scripts/source-images/products/shampoo-2.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "shampoo-conditioner-duo",
+    "file": "scripts/source-images/products/shampoo-conditioner-duo.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "shampoo-label",
+    "file": "scripts/source-images/products/shampoo-label.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "conditioner-1",
+    "file": "scripts/source-images/products/conditioner-1.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "conditioner-howto",
+    "file": "scripts/source-images/products/conditioner-howto.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "conditioner-label",
+    "file": "scripts/source-images/products/conditioner-label.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "eye-cream-box",
+    "file": "scripts/source-images/products/eye-cream-box.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "eye-cream-refreshed",
+    "file": "scripts/source-images/products/eye-cream-refreshed.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "eye-cream-renewal",
+    "file": "scripts/source-images/products/eye-cream-renewal.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "eye-cream-gentle",
+    "file": "scripts/source-images/products/eye-cream-gentle.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "eye-cream-ritual",
+    "file": "scripts/source-images/products/eye-cream-ritual.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "eye-cream-formula",
+    "file": "scripts/source-images/products/eye-cream-formula.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "face-lifting-1",
+    "file": "scripts/source-images/products/face-lifting-1.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "face-lifting-2",
+    "file": "scripts/source-images/products/face-lifting-2.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "face-lifting-3",
+    "file": "scripts/source-images/products/face-lifting-3.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "face-lifting-4",
+    "file": "scripts/source-images/products/face-lifting-4.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "face-lifting-5",
+    "file": "scripts/source-images/products/face-lifting-5.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "face-lifting-6",
+    "file": "scripts/source-images/products/face-lifting-6.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "dark-spot-1",
+    "file": "scripts/source-images/products/dark-spot-1.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "dark-spot-2",
+    "file": "scripts/source-images/products/dark-spot-2.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "dark-spot-3",
+    "file": "scripts/source-images/products/dark-spot-3.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "dark-spot-4",
+    "file": "scripts/source-images/products/dark-spot-4.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "dark-spot-5",
+    "file": "scripts/source-images/products/dark-spot-5.jpg",
+    "kind": "product"
+  },
+  {
+    "name": "lash-howto",
+    "file": "scripts/source-images/products/lash-howto.jpg",
+    "kind": "product"
   }
 ]

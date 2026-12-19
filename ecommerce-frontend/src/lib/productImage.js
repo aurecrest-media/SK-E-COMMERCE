@@ -51,10 +51,15 @@ const PACKSHOTS = {
   // Dec 11 packages, until the owner sends their own photos.
   'argan-repair-package': 'hair-care-package-trio',
   'argan-color-package': 'argan-color-duo-packshot',
-  'argan-shampoo-conditioner': 'argan-duo-packshot',
-  'retinal-eye-lift': 'eye-cream-packshot',
-  'dark-spot-collagen-cream': 'dark-spot-collagen-cream-6',
-  'collagen-anti-aging-cream': 'collagen-anti-aging-cream-1',
+  // Dec 18: the owner's new photo sets (Leslie); old files stay in public/img unused.
+  'argan-shampoo-conditioner': 'shampoo-conditioner-duo',
+  'retinal-eye-lift': 'eye-cream-box',
+  'dark-spot-collagen-cream': 'dark-spot-4',
+  'collagen-anti-aging-cream': 'face-lifting-1',
+  'repair-hair-mask': 'hair-mask-2',
+  'foot-peel-mask': 'foot-peel-6',
+  'argan-shampoo': 'shampoo-1',
+  'argan-conditioner': 'conditioner-1',
   'scalp-hair-serum': 'hair-regrowth-serum-3',
   'lash-brow-serum': 'lash-growth-serum-4',
 };

@@ -1179,5 +1179,375 @@
       800,
       1200
     ]
+  },
+  "hair-mask-1": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "hair-mask-2": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "hair-mask-3": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "hair-mask-4": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "hair-mask-5": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "hair-mask-6": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "foot-peel-1": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "foot-peel-2": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "foot-peel-3": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "foot-peel-4": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "foot-peel-5": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "foot-peel-6": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "shampoo-1": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "shampoo-2": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "shampoo-conditioner-duo": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "shampoo-label": {
+    "width": 1200,
+    "height": 1043,
+    "aspect": 1.1505,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "conditioner-1": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "conditioner-howto": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "conditioner-label": {
+    "width": 1200,
+    "height": 1043,
+    "aspect": 1.1505,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "eye-cream-box": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "eye-cream-refreshed": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "eye-cream-renewal": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "eye-cream-gentle": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "eye-cream-ritual": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "eye-cream-formula": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "face-lifting-1": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "face-lifting-2": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "face-lifting-3": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "face-lifting-4": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "face-lifting-5": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "face-lifting-6": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "dark-spot-1": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "dark-spot-2": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "dark-spot-3": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "dark-spot-4": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "dark-spot-5": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
+  },
+  "lash-howto": {
+    "width": 1200,
+    "height": 1200,
+    "aspect": 1.0,
+    "widths": [
+      400,
+      800,
+      1200
+    ]
   }
 }

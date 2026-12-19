@@ -47,11 +47,7 @@
       "hair-serum"
     ],
     "images": [
-      "argan-duo-packshot",
-      "argan-shampoo-conditioner-1",
-      "category-hair",
-      "argan-shampoo-conditioner-3",
-      "argan-shampoo-conditioner-4"
+      "shampoo-conditioner-duo"
     ],
     "rating": 5,
     "reviewCount": 8,
@@ -79,11 +75,10 @@
       "hair-serum"
     ],
     "images": [
-      "argan-shampoo-0",
-      "argan-shampoo-conditioner-3",
-      "argan-shampoo-conditioner-1",
-      "argan-shampoo-conditioner-4",
-      "argan-shampoo-1"
+      "shampoo-1",
+      "shampoo-2",
+      "shampoo-conditioner-duo",
+      "shampoo-label"
     ],
     "rating": 0,
     "reviewCount": 0,
@@ -100,8 +95,8 @@
     "slug": "lash-brow-serum",
     "title": "Eyelash Serum",
     "subtitle": "For fuller looking lashes",
-    "description": "A nourishing serum for lashes and brows. Used every night, it conditions them so they look longer, fuller and stronger, and helps reduce the look of thin, brittle lashes.\n\nHow to use: each night, sweep one stroke along the upper lash line of clean, dry eyes, like a liquid liner, and apply to brows the same way. Avoid contact with the eyes, and stop using it if irritation occurs.",
-    "excerpt": "A nourishing serum for lashes and brows. Used every night, it conditions them so they look longer, fuller and stronger, and helps reduce the look of thin, britt",
+    "description": "A nourishing serum for lashes. Used every night, it conditions them so they look longer, fuller and stronger, and helps reduce the look of thin, brittle lashes.\n\nHow to use: each night, sweep one stroke along the upper lash line of clean, dry eyes, like a liquid liner. Avoid contact with the eyes, and stop using it if irritation occurs.",
+    "excerpt": "A nourishing serum for lashes. Used every night, it conditions them so they look longer, fuller and stronger, and helps reduce the look of thin, britt",
     "price": 3895,
     "compareAtPrice": 8995,
     "category": "lash-brow-serum",
@@ -110,6 +105,7 @@
     ],
     "images": [
       "lash-growth-serum-0",
+      "lash-howto",
       "lash-growth-serum-1",
       "lash-growth-serum-2",
       "lash-growth-serum-3",
@@ -141,13 +137,12 @@
       "face-lifting-collagen-cream"
     ],
     "images": [
-      "eye-cream-packshot",
-      "retinal-eye-lift-0",
-      "retinal-eye-lift-1",
-      "retinal-eye-lift-2",
-      "retinal-eye-lift-3",
-      "retinal-eye-lift-4",
-      "retinal-eye-lift-6"
+      "eye-cream-box",
+      "eye-cream-refreshed",
+      "eye-cream-renewal",
+      "eye-cream-gentle",
+      "eye-cream-ritual",
+      "eye-cream-formula"
     ],
     "rating": 5,
     "reviewCount": 11,
@@ -175,13 +170,11 @@
       "face-lifting-collagen-cream"
     ],
     "images": [
-      "dark-spot-collagen-cream-0",
-      "dark-spot-collagen-cream-1",
-      "dark-spot-collagen-cream-2",
-      "dark-spot-collagen-cream-3",
-      "dark-spot-collagen-cream-4",
-      "dark-spot-collagen-cream-5",
-      "dark-spot-collagen-cream-6"
+      "dark-spot-4",
+      "dark-spot-1",
+      "dark-spot-2",
+      "dark-spot-3",
+      "dark-spot-5"
     ],
     "rating": 5,
     "reviewCount": 14,
@@ -251,13 +244,12 @@
       "face-lifting-collagen-cream"
     ],
     "images": [
-      "collagen-anti-aging-cream-0",
-      "collagen-anti-aging-cream-1",
-      "collagen-anti-aging-cream-2",
-      "collagen-anti-aging-cream-3",
-      "collagen-anti-aging-cream-4",
-      "collagen-anti-aging-cream-5",
-      "collagen-anti-aging-cream-6"
+      "face-lifting-1",
+      "face-lifting-2",
+      "face-lifting-3",
+      "face-lifting-4",
+      "face-lifting-5",
+      "face-lifting-6"
     ],
     "rating": 5,
     "reviewCount": 33,
@@ -320,13 +312,12 @@
       "hair-serum"
     ],
     "images": [
-      "repair-hair-mask-0",
-      "repair-hair-mask-1",
-      "repair-hair-mask-2",
-      "repair-hair-mask-3",
-      "repair-hair-mask-4",
-      "repair-hair-mask-5",
-      "repair-hair-mask-6"
+      "hair-mask-2",
+      "hair-mask-1",
+      "hair-mask-3",
+      "hair-mask-4",
+      "hair-mask-5",
+      "hair-mask-6"
     ],
     "rating": 5,
     "reviewCount": 17,
@@ -352,13 +343,12 @@
       "foot-peel-mask"
     ],
     "images": [
-      "foot-peel-mask-0",
-      "foot-peel-mask-0",
-      "foot-peel-mask-1",
-      "foot-peel-mask-2",
-      "foot-peel-mask-3",
-      "foot-peel-mask-4",
-      "foot-peel-mask-5"
+      "foot-peel-6",
+      "foot-peel-1",
+      "foot-peel-2",
+      "foot-peel-3",
+      "foot-peel-4",
+      "foot-peel-5"
     ],
     "rating": 5,
     "reviewCount": 12,
@@ -386,11 +376,10 @@
       "hair-serum"
     ],
     "images": [
-      "argan-conditioner-0",
-      "argan-shampoo-conditioner-3",
-      "argan-shampoo-conditioner-1",
-      "argan-shampoo-conditioner-4",
-      "argan-conditioner-1"
+      "conditioner-1",
+      "conditioner-howto",
+      "shampoo-conditioner-duo",
+      "conditioner-label"
     ],
     "rating": 5,
     "reviewCount": 12,

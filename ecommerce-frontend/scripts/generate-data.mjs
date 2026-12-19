@@ -102,7 +102,7 @@ const OVERRIDES = {
     subtitle: 'For fuller looking lashes',
     // Cosmetic wording only: no new-growth or "in 4 weeks" promises.
     description:
-      'A nourishing serum for lashes and brows. Used every night, it conditions them so they look longer, fuller and stronger, and helps reduce the look of thin, brittle lashes.\n\nHow to use: each night, sweep one stroke along the upper lash line of clean, dry eyes, like a liquid liner, and apply to brows the same way. Avoid contact with the eyes, and stop using it if irritation occurs.',
+      'A nourishing serum for lashes. Used every night, it conditions them so they look longer, fuller and stronger, and helps reduce the look of thin, brittle lashes.\n\nHow to use: each night, sweep one stroke along the upper lash line of clean, dry eyes, like a liquid liner. Avoid contact with the eyes, and stop using it if irritation occurs.',
   },
   2394: {
     slug: 'retinal-eye-lift',
@@ -319,6 +319,69 @@ for (const e of LOCAL_ART) manifest.push(e);
  * from the store's own larger product photos and drops the tiny ones.
  */
 const GALLERIES = {
+  // Dec 18: the owner's new photo sets (Leslie). Old photos stay in public/img, unused.
+  'repair-hair-mask': [
+    'hair-mask-2',
+    'hair-mask-1',
+    'hair-mask-3',
+    'hair-mask-4',
+    'hair-mask-5',
+    'hair-mask-6',
+  ],
+  'foot-peel-mask': [
+    'foot-peel-6',
+    'foot-peel-1',
+    'foot-peel-2',
+    'foot-peel-3',
+    'foot-peel-4',
+    'foot-peel-5',
+  ],
+  'argan-shampoo': [
+    'shampoo-1',
+    'shampoo-2',
+    'shampoo-conditioner-duo',
+    'shampoo-label',
+  ],
+  'argan-conditioner': [
+    'conditioner-1',
+    'conditioner-howto',
+    'shampoo-conditioner-duo',
+    'conditioner-label',
+  ],
+  'retinal-eye-lift': [
+    'eye-cream-box',
+    'eye-cream-refreshed',
+    'eye-cream-renewal',
+    'eye-cream-gentle',
+    'eye-cream-ritual',
+    'eye-cream-formula',
+  ],
+  'collagen-anti-aging-cream': [
+    'face-lifting-1',
+    'face-lifting-2',
+    'face-lifting-3',
+    'face-lifting-4',
+    'face-lifting-5',
+    'face-lifting-6',
+  ],
+  'dark-spot-collagen-cream': [
+    'dark-spot-4',
+    'dark-spot-1',
+    'dark-spot-2',
+    'dark-spot-3',
+    'dark-spot-5',
+  ],
+  'lash-brow-serum': [
+    'lash-growth-serum-0',
+    'lash-howto',
+    'lash-growth-serum-1',
+    'lash-growth-serum-2',
+    'lash-growth-serum-3',
+    'lash-growth-serum-4',
+  ],
+  'argan-shampoo-conditioner': [
+    'shampoo-conditioner-duo',
+  ],
   'hair-care-package': [
     'hair-care-package-trio',
     'hair-care-package-0',
@@ -326,28 +389,11 @@ const GALLERIES = {
     'argan-conditioner-0',
     'repair-hair-mask-0',
   ],
-  'retinal-eye-lift': [
-    'eye-cream-packshot',
-    'retinal-eye-lift-0',
-    'retinal-eye-lift-1',
-    'retinal-eye-lift-2',
-    'retinal-eye-lift-3',
-    'retinal-eye-lift-4',
-    'retinal-eye-lift-6',
-  ],
   'dark-spot-beauty-package': [
     'dark-spot-beauty-package-0',
     'dark-spot-beauty-package-1',
     'dark-spot-beauty-package-2',
     'dark-spot-beauty-package-3',
-  ],
-  'argan-shampoo-conditioner': [
-    'argan-duo-packshot',
-    'argan-shampoo-conditioner-1',
-    // Was argan-shampoo-conditioner-2, which said "Stimulate hair growth" (John, Dec 15).
-    'category-hair',
-    'argan-shampoo-conditioner-3',
-    'argan-shampoo-conditioner-4',
   ],
 };
 
