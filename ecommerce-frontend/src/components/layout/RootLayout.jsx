@@ -11,6 +11,7 @@ import { Footer } from './Footer';
 import { Header } from './Header';
 import { RouteFallback } from './RouteFallback';
 import { captureAttribution } from '@/lib/attribution';
+import { statsPageView } from '@/lib/siteStats';
 
 /**
  * Chrome that persists across every route.
@@ -28,6 +29,12 @@ export function RootLayout() {
     adPageView();
     captureAttribution(search, pathname);
   }, [pathname, search]);
+
+  // The store's own visitor count (Analytics tab in /admin): one per page,
+  // not per filter change in the address.
+  useEffect(() => {
+    statsPageView(window.location.search);
+  }, [pathname]);
 
   return (
     <div className="flex min-h-dvh flex-col">

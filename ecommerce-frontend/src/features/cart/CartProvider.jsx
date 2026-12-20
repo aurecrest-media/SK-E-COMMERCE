@@ -5,6 +5,7 @@ import { resolvePromo } from '@/lib/calculateTotals';
 import { lookupWelcomeCode } from '@/services/promoService';
 import { cartFromUrl, trackAddedToCart } from '@/lib/klaviyo';
 import { adAddToCart } from '@/lib/adTags';
+import { statsAddToCart } from '@/lib/siteStats';
 import { CartContext } from './CartContext';
 import { cartReducer, initialCartState } from './cartReducer';
 
@@ -56,6 +57,7 @@ export function CartProvider({ children }) {
     setIsDrawerOpen(true);
     trackAddedToCart(action.payload, cartReducer(stateRef.current, action).items);
     adAddToCart(action.payload);
+    statsAddToCart(product.id);
   }, []);
 
   const setQty = useCallback((lineId, qty) => {

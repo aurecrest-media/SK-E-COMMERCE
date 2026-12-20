@@ -20,6 +20,7 @@ export const ROUTES = {
   ADMIN_CUSTOMERS: '/admin/customers',
   ADMIN_MESSAGES: '/admin/messages',
   ADMIN_PRODUCTS: '/admin/products',
+  ADMIN_ANALYTICS: '/admin/analytics',
   SIGN_IN: '/sign-in',
   SIGN_UP: '/sign-up',
   ABOUT: '/about',

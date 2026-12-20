@@ -5,12 +5,14 @@ import { Spinner } from '@/components/ui/Spinner';
 import { useAuth } from '@/features/auth';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/cn';
+import { markAdminBrowser } from '@/lib/siteStats';
 
 const TABS = [
   { to: ROUTES.ADMIN_ORDERS, label: 'Orders', end: false },
   { to: ROUTES.ADMIN_MESSAGES, label: 'Messages', end: true },
   { to: ROUTES.ADMIN_CUSTOMERS, label: 'Customers', end: true },
   { to: ROUTES.ADMIN_PRODUCTS, label: 'Products', end: true },
+  { to: ROUTES.ADMIN_ANALYTICS, label: 'Analytics', end: true },
 ];
 
 /**
@@ -19,6 +21,9 @@ const TABS = [
  */
 export function AdminLayout() {
   const { user, signOut } = useAuth();
+
+  // Leave this browser's own shopping out of the Analytics tab.
+  useEffect(() => markAdminBrowser(), []);
 
   useEffect(() => {
     const meta = document.createElement('meta');
@@ -36,7 +41,7 @@ export function AdminLayout() {
           <span className="text-content-muted text-xs font-semibold tracking-[0.14em] uppercase">
             Store admin
           </span>
-          <nav aria-label="Admin" className="flex gap-1">
+          <nav aria-label="Admin" className="-mx-1 flex max-w-full gap-1 overflow-x-auto px-1">
             {TABS.map((tab) => (
               <NavLink
                 key={tab.to}

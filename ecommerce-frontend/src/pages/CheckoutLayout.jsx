@@ -7,6 +7,7 @@ import { orderPath, ROUTES } from '@/lib/constants';
 import { isPayPalEnabled } from '@/lib/backend';
 import { identify, trackStartedCheckout } from '@/lib/klaviyo';
 import { adBeginCheckout, adPurchase } from '@/lib/adTags';
+import { statsCheckoutStart } from '@/lib/siteStats';
 import {
   completePayPalCheckout,
   createOrder,
@@ -67,6 +68,7 @@ export default function CheckoutLayout() {
     if (hasSentBeginCheckout.current || checkoutTotal == null || !items.length) return;
     hasSentBeginCheckout.current = true;
     adBeginCheckout({ items, total: checkoutTotal });
+    statsCheckoutStart();
   }, [checkoutTotal, items]);
 
   const isKnownStep = CHECKOUT_STEPS.includes(step);

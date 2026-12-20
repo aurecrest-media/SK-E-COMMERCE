@@ -14,6 +14,7 @@ import { discountPercent, formatCurrency } from '@/lib/formatCurrency';
 import { primaryImage } from '@/lib/productImage';
 import { breadcrumbLd, productLd } from '@/lib/seo';
 import { trackViewedProduct } from '@/lib/klaviyo';
+import { statsProductView } from '@/lib/siteStats';
 import { adViewItem } from '@/lib/adTags';
 import { getProductBySlug, getProducts } from '@/services/productService';
 import { Gallery, ProductPurchasePanel, ProductReviews, RelatedProducts } from '@/features/catalog';
@@ -60,6 +61,7 @@ export default function ProductDetailPage() {
     if (!viewedId) return;
     trackViewedProduct({ id: viewedId });
     adViewItem({ id: viewedId });
+    statsProductView(viewedId);
   }, [viewedId]);
 
   const origin = typeof window === 'undefined' ? '' : window.location.origin;

@@ -437,6 +437,10 @@
     {
       "path": "/api/cron/paypal-tracking",
       "schedule": "*/15 * * * *"
+    },
+    {
+      "path": "/api/cron/analytics-cleanup",
+      "schedule": "17 11 * * *"
     }
   ]
 }

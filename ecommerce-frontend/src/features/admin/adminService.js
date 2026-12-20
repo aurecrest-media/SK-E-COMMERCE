@@ -24,6 +24,11 @@ export async function shipAdminOrder(body) {
   return order;
 }
 
+/** @param {7|30|90} days */
+export function getAdminAnalytics(days) {
+  return apiFetch(`/api/admin/analytics?days=${days}`);
+}
+
 export async function listAdminMessages() {
   const { messages } = await apiFetch('/api/admin/messages');
   return messages;

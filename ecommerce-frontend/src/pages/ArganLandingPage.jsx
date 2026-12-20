@@ -10,6 +10,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { FREE_SHIPPING_THRESHOLD, ROUTES, SHIPPING_FLAT_RATE } from '@/lib/constants';
 import { formatCurrency } from '@/lib/formatCurrency';
 import { trackViewedProduct } from '@/lib/klaviyo';
+import { statsProductView } from '@/lib/siteStats';
 import { adViewItem } from '@/lib/adTags';
 import { getProducts } from '@/services/productService';
 import { useCart } from '@/features/cart';
@@ -60,6 +61,7 @@ export default function ArganLandingPage() {
     if (!productId) return;
     trackViewedProduct({ id: productId });
     adViewItem({ id: productId });
+    statsProductView(productId);
   }, [productId]);
 
   const buyNow = () => {
