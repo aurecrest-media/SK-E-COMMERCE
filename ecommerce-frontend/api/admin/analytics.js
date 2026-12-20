@@ -30,7 +30,8 @@ async function rpc(name, args) {
  *   ?report=overview&from=&to=[&compareFrom=&compareTo=]
  *      revenue by day, products, coupons, new vs returning customers,
  *      visitors, sources and buying steps; the compare range for the
- *      "vs previous" numbers
+ *      "vs previous" numbers. Sales before Dec 14, 2026 come from the old
+ *      WooCommerce store (copied from Klaviyo on first use).
  *   ?report=orders&from=&to=     orders paid in the range
  *   ?report=customers&from=&to=[&all=1]  customers, old store included
  * Dates are Pacific. Preview deployments count their own test visits; orders
@@ -44,6 +45,7 @@ export default route(['GET'], async (req, res) => {
   const current = range(params, 'from', 'to');
 
   if (report === 'overview') {
+    await ensureLegacyOrders();
     const compare = range(params, 'compareFrom', 'compareTo', { optional: true });
     const [now, before, first] = await Promise.all([
       rpc('admin_sales_report', { p_env: env, p_from: current.from, p_to: current.to }),

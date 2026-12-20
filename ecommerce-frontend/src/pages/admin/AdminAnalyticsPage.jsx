@@ -397,6 +397,13 @@ export default function AdminAnalyticsPage() {
             />
           </section>
 
+          {(now.oldStoreOrders > 0 || before?.oldStoreOrders > 0) && (
+            <p className="text-content-muted text-xs">
+              Sales before Dec 14, 2026 are from the old WooCommerce store, as it reported them to
+              Klaviyo. Its refunds were not recorded there, so they don&apos;t show as returns.
+            </p>
+          )}
+
           {data.visitsCountedFrom && data.visitsCountedFrom > state.from && (
             <p className="text-content-muted text-xs">
               Visitor counting started {longDay(data.visitsCountedFrom)}, so days before it show no

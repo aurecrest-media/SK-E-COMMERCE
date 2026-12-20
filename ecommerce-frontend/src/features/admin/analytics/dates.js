@@ -93,9 +93,31 @@ export function presetRange(id, today = todayPacific()) {
   }
 }
 
-/** The range to compare against: the same number of days just before, or a year back. */
-export function compareRange({ from, to }, compare) {
-  if (compare === 'year') return { from: addYears(from, -1), to: addYears(to, -1) };
+function addMonths(iso, months) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const first = new Date(Date.UTC(y, m - 1 + months, 1));
+  const lastDay = new Date(
+    Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0),
+  ).getUTCDate();
+  first.setUTCDate(Math.min(d, lastDay));
+  return toIso(first);
+}
+
+/**
+ * The range to compare against, as WooCommerce does it: "Previous year" is
+ * the same dates a year back; "Previous period" is the month before for the
+ * month presets (Dec 1 – 20 against Nov 1 – 20), the year before for Year to
+ * date, and otherwise the same number of days just before.
+ */
+export function compareRange({ from, to, preset }, compare) {
+  if (compare === 'year' || preset === 'year') {
+    return { from: addYears(from, -1), to: addYears(to, -1) };
+  }
+  if (preset === 'month') return { from: addMonths(from, -1), to: addMonths(to, -1) };
+  if (preset === 'last_month') {
+    const start = addMonths(from, -1);
+    return { from: start, to: addDays(from, -1) };
+  }
   const length = daysBetween(from, to) + 1;
   return { from: addDays(from, -length), to: addDays(from, -1) };
 }
