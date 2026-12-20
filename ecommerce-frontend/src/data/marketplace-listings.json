@@ -1,0 +1,124 @@
+{
+  "_about": "Clean copy for other selling channels (Google free listings now, Amazon later). Kept apart from the site copy so the feed carries no organic, growth or before/after claims. status: ready = in the Google feed; hold = left out until the reason is fixed. image = a plain packshot from src/data/images.json (no text overlays). gtin = the barcode number printed on the bottle or box, left empty until the owner gives it.",
+  "brand": "SK Envision",
+  "products": {
+    "2621": {
+      "status": "ready",
+      "image": "argan-shampoo-0",
+      "productType": "Hair Care > Shampoo",
+      "title": "SK Envision Argan Oil Shampoo for All Hair Types",
+      "description": "A gentle everyday shampoo with argan oil. It washes away dirt, oil and product buildup from hair and scalp and leaves hair soft, smooth and shiny. Made for straight, wavy, curly and coily hair. Massage into wet hair and scalp, then rinse. Pairs with SK Envision Argan Oil Conditioner.",
+      "gtin": ""
+    },
+    "26": {
+      "status": "ready",
+      "image": "argan-conditioner-0",
+      "productType": "Hair Care > Conditioner",
+      "title": "SK Envision Argan Oil Conditioner for All Hair Types",
+      "description": "A conditioner with argan oil that adds moisture, helps detangle and smooths frizz, so hair feels soft and looks shiny. Use after shampooing: work through the lengths and ends, leave for a minute or two, then rinse.",
+      "gtin": ""
+    },
+    "2628": {
+      "status": "ready",
+      "bundle": true,
+      "image": "argan-duo-packshot",
+      "productType": "Hair Care > Shampoo & Conditioner Sets",
+      "title": "SK Envision Argan Oil Shampoo and Conditioner Set",
+      "description": "SK Envision Argan Oil Shampoo and Argan Oil Conditioner together. The shampoo gently cleans hair and scalp, and the conditioner adds moisture and helps detangle. Leaves hair soft, smooth and shiny. For all hair types.",
+      "gtin": ""
+    },
+    "28": {
+      "status": "ready",
+      "image": "repair-hair-mask-0",
+      "productType": "Hair Care > Hair Masks",
+      "title": "SK Envision Argan Oil Deep Hydration Hair Mask for Dry, Damaged Hair",
+      "description": "A rich hair mask with argan oil and conditioning proteins for dry, damaged hair. It deeply moisturizes, smooths the look of split ends and leaves hair soft, shiny and easier to manage. After shampooing, apply to damp hair from mid-lengths to ends, leave on 5 to 10 minutes, then rinse. Use once or twice a week.",
+      "gtin": ""
+    },
+    "9001": {
+      "status": "ready",
+      "bundle": true,
+      "image": "hair-care-package-trio",
+      "productType": "Hair Care > Hair Care Sets",
+      "title": "SK Envision Argan Oil Hair Care Set: Shampoo, Conditioner and Hair Mask",
+      "description": "SK Envision Argan Oil Shampoo, Argan Oil Conditioner and Argan Oil Deep Hydration Hair Mask in one set. Wash with the shampoo, condition the lengths and ends, and use the hair mask once or twice a week in place of the conditioner. Leaves dry hair soft, smooth and easier to manage.",
+      "gtin": ""
+    },
+    "1773": {
+      "status": "ready",
+      "image": "color-dye-shampoo-0",
+      "productType": "Hair Care > Hair Color",
+      "title": "SK Envision Argan Oil Color Shampoo, 3-in-1 Hair Color Shampoo",
+      "description": "A hair color shampoo with argan oil that colors while you wash and conditions hair. Choose your shade and follow the instructions in the box. Results depend on your starting color and any previous coloring. Do the allergy (patch) test in the instructions before every use, wear gloves, keep away from eyes, eyebrows and eyelashes, and do not use on an irritated or broken scalp.",
+      "gtin": ""
+    },
+    "9002": {
+      "status": "ready",
+      "bundle": true,
+      "image": "argan-color-duo-packshot",
+      "productType": "Hair Care > Hair Care Sets",
+      "title": "SK Envision Argan Oil Shampoo, Conditioner and Color Shampoo Set",
+      "description": "SK Envision Argan Oil Shampoo and Argan Oil Conditioner, plus Argan Oil Color Shampoo in the shade you choose. Use the shampoo and conditioner for everyday washing and the color shampoo to refresh your color at home. Do the allergy (patch) test in the color shampoo instructions before every use.",
+      "gtin": ""
+    },
+    "1550": {
+      "status": "ready",
+      "image": "collagen-anti-aging-cream-1",
+      "productType": "Skin Care > Face Moisturizers",
+      "title": "SK Envision Collagen Face and Neck Cream, Daily Moisturizer",
+      "description": "A rich daily face and neck cream with collagen. It moisturizes and helps reduce the look of fine lines, so skin looks smoother and firmer. Smooth over a clean face and neck morning and night. Use sunscreen in the morning and patch test first if you have sensitive skin.",
+      "gtin": ""
+    },
+    "2394": {
+      "status": "ready",
+      "image": "eye-cream-packshot",
+      "productType": "Skin Care > Eye Creams",
+      "title": "SK Envision Eye Renewal Cream, Lightweight Daily Eye Cream",
+      "description": "A lightweight cream for the skin around the eyes. It absorbs quickly, layers under makeup and helps the eye area look smoother and more rested. Pat a small amount around the eye area morning and night. Avoid direct contact with the eyes and patch test first.",
+      "gtin": ""
+    },
+    "1958": {
+      "status": "ready",
+      "image": "dark-spot-collagen-cream-6",
+      "productType": "Skin Care > Face Moisturizers",
+      "title": "SK Envision Dark Spot Cream with Collagen for Even-Looking Skin Tone",
+      "description": "A daily face cream with collagen for uneven-looking skin tone. It moisturizes and helps skin look more even, smooth and radiant. Apply to clean, dry skin morning and night. Use sunscreen in the morning and patch test first if you have sensitive skin.",
+      "gtin": ""
+    },
+    "5091": {
+      "status": "ready",
+      "bundle": true,
+      "image": "dark-spot-beauty-package-0",
+      "productType": "Skin Care > Skin Care Sets",
+      "title": "SK Envision Skin Care Gift Set: Dark Spot Cream, Collagen Face Cream and Eye Cream",
+      "description": "Three SK Envision creams in one gift box: the Dark Spot Cream with collagen, the Collagen Face and Neck Cream and the Eye Renewal Cream. They moisturize and help skin look smoother and more even. Use sunscreen in the morning and patch test first if you have sensitive skin.",
+      "gtin": ""
+    },
+    "27": {
+      "status": "ready",
+      "image": "foot-peel-mask-0",
+      "productType": "Foot Care > Foot Masks",
+      "title": "SK Envision Foot Peel Mask with Moisturizing Gel, 2 Pairs",
+      "description": "A peel mask for dry, rough feet, with a moisturizing gel. Wear the booties on clean, dry feet for 60 minutes, then rinse. Over the next 3 to 7 days the dry skin peels away, leaving feet feeling softer and smoother. Do not pull the skin, and use the gel each day.",
+      "gtin": ""
+    },
+    "29": {
+      "status": "hold",
+      "reason": "Every photo shows the bottle label Hair Growth Serum and most show before and after hair loss photos. The bottle says 30 ml but the site sells 2 oz and 4 oz.",
+      "image": "",
+      "productType": "Hair Care > Scalp Treatments",
+      "title": "SK Envision Scalp and Hair Serum with Argan Oil",
+      "description": "A lightweight scalp serum that moisturizes and conditions the scalp, so hair looks fuller and healthier. Apply a few drops to a clean, dry scalp and massage in. Do not rinse.",
+      "gtin": ""
+    },
+    "2547": {
+      "status": "hold",
+      "reason": "The box says Eyelash Growth Serum. Needs the ingredient list first: an ingredient ending in -prost makes it a prescription drug ingredient.",
+      "image": "lash-growth-serum-4",
+      "productType": "Makeup > Lash and Brow Serums",
+      "title": "SK Envision Lash and Brow Serum",
+      "description": "A conditioning serum for lashes and brows that helps them look longer and fuller. Each night, sweep one stroke along the upper lash line of clean, dry eyes and along the brows. Avoid contact with the eyes and stop if irritation occurs.",
+      "gtin": ""
+    }
+  }
+}
