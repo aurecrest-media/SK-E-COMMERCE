@@ -388,6 +388,36 @@
       "source": "/my-account/(.*)",
       "destination": "/orders",
       "permanent": true
+    },
+    {
+      "source": "/cart/",
+      "destination": "/cart",
+      "permanent": true
+    },
+    {
+      "source": "/checkout/",
+      "destination": "/checkout",
+      "permanent": true
+    },
+    {
+      "source": "/checkout/order-received/(.*)",
+      "destination": "/orders",
+      "permanent": true
+    },
+    {
+      "source": "/checkout/order-pay/(.*)",
+      "destination": "/cart",
+      "permanent": true
+    },
+    {
+      "source": "/shop/",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/wishlist/",
+      "destination": "/wishlist",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -396,7 +426,11 @@
       "destination": "/api/feeds/google"
     },
     {
-      "source": "/((?!api/|assets/|img/|og/).*)",
+      "source": "/:page(cart|wishlist|sign-in|sign-up|argan|checkout|orders|admin)",
+      "destination": "/spa.html"
+    },
+    {
+      "source": "/:section(checkout|orders|admin)/:rest*",
       "destination": "/spa.html"
     }
   ],

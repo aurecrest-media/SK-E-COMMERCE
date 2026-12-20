@@ -12,8 +12,9 @@
  *     so the browser hydrates it instead of drawing it again
  * plus sitemap.xml, robots.txt, llms.txt and 1200x630 JPEG share images.
  *
- * Routes that are not prerendered (cart, checkout, account) are served
- * dist/spa.html, the empty app shell, by the rewrite in vercel.json.
+ * Routes that are not prerendered (cart, checkout, account, admin) are served
+ * dist/spa.html, the empty app shell, by the rewrites in vercel.json. Any
+ * other address gets dist/404.html with a real 404 status.
  *
  * Vercel serves real files before the SPA rewrite, so /shop/argan-shampoo
  * gets dist/shop/argan-shampoo/index.html.
@@ -371,6 +372,17 @@ function render(page, app) {
 fs.writeFileSync(
   path.join(DIST, 'spa.html'),
   template.replace(/<!-- lcp:start[\s\S]*?<!-- lcp:end -->/, ''),
+);
+
+// Vercel serves dist/404.html, with a real 404 status, for any address that is
+// neither a file nor one of the app routes rewritten in vercel.json. It is the
+// same shell, so the app still draws the branded "page not found" screen, but
+// search engines get a true 404 instead of a 200 they report as a soft 404.
+fs.writeFileSync(
+  path.join(DIST, '404.html'),
+  template
+    .replace(/<!-- lcp:start[\s\S]*?<!-- lcp:end -->/, '')
+    .replace('<head>', '<head>\n    <meta name="robots" content="noindex" />'),
 );
 
 let fallbacks = 0;
