@@ -20,3 +20,17 @@ export {
 } from './format';
 export { AdminError } from './components/AdminError';
 export { AdminLayout } from './components/AdminLayout';
+export { DateRangeControl } from './analytics/DateRangeControl';
+export { ReportTable } from './analytics/ReportTable';
+export { SummaryTiles } from './analytics/SummaryTiles';
+export { TrendChart } from './analytics/TrendChart';
+export {
+  COMPARE,
+  PRESETS,
+  compareRange,
+  longDay,
+  presetRange,
+  rangeLabel,
+  shortDay,
+} from './analytics/dates';
+export { METRICS, series } from './analytics/metrics';

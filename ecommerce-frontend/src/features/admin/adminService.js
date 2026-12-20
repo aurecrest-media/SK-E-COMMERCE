@@ -24,9 +24,17 @@ export async function shipAdminOrder(body) {
   return order;
 }
 
-/** @param {7|30|90} days */
-export function getAdminAnalytics(days) {
-  return apiFetch(`/api/admin/analytics?days=${days}`);
+/**
+ * WooCommerce-style reports for the Analytics tab.
+ * @param {{report: 'overview'|'orders'|'customers', from: string, to: string,
+ *   compareFrom?: string, compareTo?: string, all?: string}} params
+ */
+export function getAdminAnalytics(params) {
+  const query = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    if (value != null && value !== '') query.set(key, value);
+  });
+  return apiFetch(`/api/admin/analytics?${query}`);
 }
 
 export async function listAdminMessages() {

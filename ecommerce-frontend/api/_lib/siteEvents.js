@@ -35,7 +35,10 @@ export function visitorHash(req, day) {
     'unknown';
   const ua = String(req.headers?.['user-agent'] ?? '');
   const salt = process.env.SUPABASE_SERVICE_ROLE_KEY ?? 'sk-envision';
-  return createHash('sha256').update(`${salt}:visits:${day}:${ip}:${ua}`).digest('hex').slice(0, 32);
+  return createHash('sha256')
+    .update(`${salt}:visits:${day}:${ip}:${ua}`)
+    .digest('hex')
+    .slice(0, 32);
 }
 
 /** phone, tablet or computer, from the browser's own description. */
@@ -64,7 +67,10 @@ export function cleanPath(rawPath) {
 export function referrerHost(referrer, ownHost) {
   try {
     const host = new URL(String(referrer)).hostname.toLowerCase().replace(/^www\./, '');
-    const own = String(ownHost ?? '').toLowerCase().replace(/^www\./, '').split(':')[0];
+    const own = String(ownHost ?? '')
+      .toLowerCase()
+      .replace(/^www\./, '')
+      .split(':')[0];
     if (!host || host === own || host === 'skenvisiontime.com' || host.endsWith('.vercel.app')) {
       return null;
     }
@@ -87,7 +93,10 @@ const NAMED = [
   [/(^|\.)(t\.co|twitter\.com|x\.com)$|^(twitter|x)$/, 'X (Twitter)'],
   [/(^|\.)reddit\.com$|^reddit$/, 'Reddit'],
   [/^(email|newsletter|klaviyo)$|(^|\.)klaviyo/, 'Email'],
-  [/(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google\.com|claude\.ai)$/, 'AI assistants'],
+  [
+    /(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google\.com|claude\.ai)$/,
+    'AI assistants',
+  ],
   [/vietbase/, 'Vietbase'],
   [/(^|\.)paypal\.com$/, null],
 ];
