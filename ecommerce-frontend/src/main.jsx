@@ -35,7 +35,7 @@ window.addEventListener('load', () => {
 });
 
 // The private admin area is not shopping, so no tracking loads there.
-if (!window.location.pathname.startsWith('/admin')) {
+if (!window.location.pathname.toLowerCase().startsWith('/admin')) {
   // Klaviyo onsite tracking; does nothing unless VITE_KLAVIYO_PUBLIC_KEY is set.
   loadKlaviyo();
   // Meta, TikTok and Google tags; each loads only when its ID is set, and none

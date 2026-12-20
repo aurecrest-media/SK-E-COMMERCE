@@ -31,7 +31,9 @@ export const loadVisitAnalytics = () => {
   inject({
     framework: 'react',
     beforeSend: (event) => {
-      if (new URL(event.url, window.location.origin).pathname.startsWith('/admin')) return null;
+      if (new URL(event.url, window.location.origin).pathname.toLowerCase().startsWith('/admin')) {
+        return null;
+      }
       return { ...event, url: keepOnlyUtm(event.url) };
     },
   });

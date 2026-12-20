@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 
 /**
- * Helpers for the store's own visitor statistics (/api/track and the
+ * Helpers for the store's own visitor statistics (/api/v and the
  * Analytics tab in /admin). Nothing here stores an IP address: a visitor is a
  * one-way hash of a daily salt, the IP and the browser, so the same person
  * counts once a day and cannot be followed from one day to the next.
@@ -117,7 +117,7 @@ export function sourceName({ utmSource, referrer }) {
   return raw.slice(0, 60);
 }
 
-/** Builds the row /api/track saves, or null when the event should be dropped. */
+/** Builds the row /api/v saves, or null when the event should be dropped. */
 export function toEventRow(req, body) {
   const userAgent = String(req.headers?.['user-agent'] ?? '');
   if (isBot(userAgent)) return null;

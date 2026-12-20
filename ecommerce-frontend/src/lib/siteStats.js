@@ -1,7 +1,7 @@
 /**
  * The store's own visitor statistics, shown in the Analytics tab in /admin.
  *
- * Sends a tiny note to /api/track for each page view and buying step
+ * Sends a tiny note to /api/v for each page view and buying step
  * (product viewed, added to bag, checkout opened). No cookies, nothing stored
  * on the shopper's device, and no email, name or IP address is saved: the
  * server counts a visitor once per day with a one-way hash.
@@ -15,7 +15,7 @@ let sentFirstPageView = false;
 
 const isOff = () => {
   if (typeof window === 'undefined') return true;
-  if (window.location.pathname.startsWith('/admin')) return true;
+  if (window.location.pathname.toLowerCase().startsWith('/admin')) return true;
   if (navigator.webdriver) return true;
   try {
     return window.localStorage.getItem(ADMIN_FLAG) === '1';
@@ -24,15 +24,20 @@ const isOff = () => {
   }
 };
 
+const ENDPOINT = '/api/v';
+
 function send(payload) {
   if (isOff()) return;
   const body = JSON.stringify({ ...payload, path: window.location.pathname });
+  // A plain fetch that survives leaving the page. sendBeacon only as a
+  // fallback: some blocklists drop every beacon request.
   try {
-    if (navigator.sendBeacon?.('/api/track', new Blob([body], { type: 'text/plain' }))) return;
+    fetch(ENDPOINT, { method: 'POST', body, keepalive: true, credentials: 'omit' }).catch(() => {
+      navigator.sendBeacon?.(ENDPOINT, new Blob([body], { type: 'text/plain' }));
+    });
   } catch {
-    /* fall through to fetch */
+    navigator.sendBeacon?.(ENDPOINT, new Blob([body], { type: 'text/plain' }));
   }
-  fetch('/api/track', { method: 'POST', body, keepalive: true }).catch(() => {});
 }
 
 /** One page view. The referring site and utm_* tags go with the first only. */

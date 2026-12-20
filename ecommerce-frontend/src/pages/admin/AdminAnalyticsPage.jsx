@@ -597,6 +597,7 @@ export default function AdminAnalyticsPage() {
           {state.report === 'orders' && list.data?.orders && (
             <ReportTable
               title="Orders"
+              footer="Orders marked Old store came from the old WooCommerce store, as it reported them to Klaviyo."
               filename={`orders-${state.from}-to-${state.to}.csv`}
               empty="No orders in this range."
               rows={list.data.orders.map((o) => ({ ...o, key: o.number }))}
@@ -610,24 +611,26 @@ export default function AdminAnalyticsPage() {
                 {
                   key: 'number',
                   label: 'Order #',
-                  render: (r) => (
-                    <Link
-                      to={`/admin/orders/${encodeURIComponent(r.number)}`}
-                      className="text-brand-600 font-semibold hover:underline"
-                    >
-                      {r.number}
-                    </Link>
-                  ),
+                  render: (r) =>
+                    r.status === 'old' ? (
+                      r.number
+                    ) : (
+                      <Link
+                        to={`/admin/orders/${encodeURIComponent(r.number)}`}
+                        className="text-brand-600 font-semibold hover:underline"
+                      >
+                        {r.number}
+                      </Link>
+                    ),
                 },
                 {
                   key: 'status',
                   label: 'Status',
-                  render: (r) => (
-                    <Badge variant={STATUS[r.status]?.variant}>
-                      {STATUS[r.status]?.label ?? r.status}
-                    </Badge>
-                  ),
-                  csv: (r) => STATUS[r.status]?.label ?? r.status,
+                  render: (r) => {
+                    const status = STATUS[r.status] ?? { label: 'Old store', variant: 'neutral' };
+                    return <Badge variant={status.variant}>{status.label}</Badge>;
+                  },
+                  csv: (r) => STATUS[r.status]?.label ?? 'Old store',
                 },
                 { key: 'name', label: 'Customer', render: (r) => r.name || r.email },
                 {
