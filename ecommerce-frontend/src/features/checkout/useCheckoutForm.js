@@ -72,7 +72,16 @@ const INITIAL_PAYMENT = { cardholder: '', cardNumber: '', cardExpiry: '', cardCv
  * which is not a habit worth building even in a demo.
  */
 export function useCheckoutForm() {
-  const [shipping, setShipping] = useLocalStorage(STORAGE_KEYS.CHECKOUT, INITIAL_SHIPPING);
+  const [storedShipping, setShipping] = useLocalStorage(STORAGE_KEYS.CHECKOUT, INITIAL_SHIPPING);
+  // A checkout saved before a delivery speed was retired falls back to the
+  // first one still offered, so the order can still go through.
+  const shipping = useMemo(
+    () =>
+      SHIPPING_METHODS.some((method) => method.id === storedShipping.shippingMethodId)
+        ? storedShipping
+        : { ...storedShipping, shippingMethodId: SHIPPING_METHODS[0].id },
+    [storedShipping],
+  );
   const [payment, setPayment] = useState(INITIAL_PAYMENT);
   const [touched, setTouched] = useState({});
   const [attemptedSteps, setAttemptedSteps] = useState({});
