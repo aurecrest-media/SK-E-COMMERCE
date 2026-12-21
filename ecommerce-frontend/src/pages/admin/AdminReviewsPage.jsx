@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { FiMessageSquare } from 'react-icons/fi';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -12,7 +13,7 @@ import { AdminError, formatDateTime, formatDay } from '@/features/admin';
 import { useAsync } from '@/hooks/useAsync';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { cn } from '@/lib/cn';
-import { REVIEW_LIMITS } from '@/lib/constants';
+import { productPath, REVIEW_LIMITS } from '@/lib/constants';
 import PRODUCTS from '@/data/products.json';
 import { addStoreReview, listAdminReviews, moderateReview } from '@/services/reviewService';
 
@@ -33,7 +34,7 @@ const REASONS = [
 
 const FIELD = 'rounded-field border-border bg-surface-raised h-11 w-full border px-3 text-base';
 
-const TITLES = new Map(PRODUCTS.map((product) => [product.id, product.title]));
+const BY_ID = new Map(PRODUCTS.map((product) => [product.id, product]));
 const today = () => new Intl.DateTimeFormat('en-CA').format(new Date());
 /** "2026-12-21" is a calendar day: noon keeps it the same day in any US zone. */
 const dayLabel = (iso) => formatDay(`${iso}T12:00:00`);
@@ -43,6 +44,7 @@ function ReviewRow({ review, onChange }) {
   const [reason, setReason] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState('');
+  const product = BY_ID.get(review.productId);
   const removed = REASONS.find((item) => item.value === review.removedReason);
 
   const save = async (change) => {
@@ -60,7 +62,16 @@ function ReviewRow({ review, onChange }) {
     <li className="rounded-card border-border bg-surface-raised border p-4">
       <div className="flex flex-wrap items-center gap-2">
         <Rating value={review.rating} size="md" />
-        <span className="font-semibold">{TITLES.get(review.productId) ?? review.productId}</span>
+        {product ? (
+          <Link
+            to={productPath(product.slug)}
+            className="font-semibold underline-offset-4 hover:underline"
+          >
+            {product.title}
+          </Link>
+        ) : (
+          <span className="font-semibold">{review.productId}</span>
+        )}
         {review.verified && <Badge variant="success">Verified buyer</Badge>}
         {review.source === 'store' && <Badge variant="gold">Collected in store</Badge>}
         <span className="text-content-muted text-xs sm:ml-auto">
@@ -119,6 +130,11 @@ function ReviewRow({ review, onChange }) {
         </form>
       ) : (
         <div className="mt-4 flex flex-wrap gap-3">
+          {review.status === 'published' && product && (
+            <Button size="sm" to={productPath(product.slug)}>
+              See it on the page
+            </Button>
+          )}
           {review.status !== 'published' && (
             <Button size="sm" disabled={isSaving} onClick={() => save({ status: 'published' })}>
               {review.status === 'removed' ? 'Put it back' : 'Approve'}
