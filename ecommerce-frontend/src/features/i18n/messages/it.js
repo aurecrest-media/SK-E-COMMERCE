@@ -157,6 +157,10 @@ export const it = {
     payments: 'Metodi di pagamento accettati',
   },
   product: {
+    video: {
+      label: 'Video su {product}',
+      modelsNote: 'Parole di una vera cliente. In video appaiono modelle.',
+    },
     bestseller: 'Bestseller',
     save: 'Risparmia il {percent}%',
     soldOut: 'Esaurito',
@@ -246,6 +250,12 @@ export const it = {
       claimBotanical: 'Estratti botanici',
       claimFree: 'Senza parabeni né solfati',
       cta: 'La nostra storia',
+    },
+    video: {
+      eyebrow: 'Guardalo in azione',
+      title: "La routine all'argan",
+      link: 'Acquista il duo',
+      label: "Video della routine shampoo, balsamo e maschera all'argan SK Envision",
     },
     looks: {
       eyebrow: 'Guardalo in azione',

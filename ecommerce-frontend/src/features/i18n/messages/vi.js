@@ -153,6 +153,10 @@ export const vi = {
     payments: 'Phương thức thanh toán được chấp nhận',
   },
   product: {
+    video: {
+      label: 'Video về {product}',
+      modelsNote: 'Lời chia sẻ của khách hàng thật. Hình ảnh do người mẫu thể hiện.',
+    },
     bestseller: 'Bán chạy',
     save: 'Tiết kiệm {percent}%',
     soldOut: 'Hết hàng',
@@ -241,6 +245,12 @@ export const vi = {
       claimBotanical: 'Chiết xuất thực vật',
       claimFree: 'Không paraben, không sulfate',
       cta: 'Câu chuyện của chúng tôi',
+    },
+    video: {
+      eyebrow: 'Xem thực tế',
+      title: 'Quy trình dầu argan',
+      link: 'Mua bộ đôi',
+      label: 'Video quy trình dầu gội, dầu xả và mặt nạ tóc argan SK Envision',
     },
     looks: {
       eyebrow: 'Xem thực tế',
