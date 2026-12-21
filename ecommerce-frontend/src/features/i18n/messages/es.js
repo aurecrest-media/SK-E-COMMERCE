@@ -158,6 +158,10 @@ export const es = {
     payments: 'Métodos de pago aceptados',
   },
   product: {
+    video: {
+      label: 'Video sobre {product}',
+      modelsNote: 'Palabras de una clienta real. Aparecen modelos.',
+    },
     bestseller: 'Más vendido',
     save: 'Ahorra un {percent} %',
     soldOut: 'Agotado',
@@ -274,6 +278,12 @@ export const es = {
       claimBotanical: 'Extractos botánicos',
       claimFree: 'Sin parabenos ni sulfatos',
       cta: 'Nuestra historia',
+    },
+    video: {
+      eyebrow: 'Míralo en acción',
+      title: 'La rutina de argán',
+      link: 'Comprar el dúo',
+      label: 'Video de la rutina de champú, acondicionador y mascarilla de argán SK Envision',
     },
     looks: {
       eyebrow: 'En acción',

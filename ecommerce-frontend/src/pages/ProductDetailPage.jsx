@@ -21,7 +21,28 @@ import { adViewItem } from '@/lib/adTags';
 import { getProductBySlug, getProducts } from '@/services/productService';
 import { Gallery, ProductPurchasePanel, ProductReviews, RelatedProducts } from '@/features/catalog';
 import { useT } from '@/features/i18n';
-import { OfferMarquee, ShopTheLook } from '@/features/marketing';
+import { OfferMarquee, ShopTheLook, WideVideo } from '@/features/marketing';
+
+/**
+ * Wide product videos from Leslie (Dec 2026), by product slug. `note` is an
+ * i18n key for a line under the video. The dark spot clip is a real
+ * customer's words over models, so it says so (FTC).
+ */
+const PRODUCT_VIDEOS = {
+  'dark-spot-collagen-cream': {
+    src: '/videos/dark-spot-story.mp4',
+    poster: '/videos/dark-spot-story-poster.jpg',
+    note: 'product.video.modelsNote',
+  },
+  'repair-hair-mask': {
+    src: '/videos/hair-mask.mp4',
+    poster: '/videos/hair-mask-poster.jpg',
+  },
+  'color-dye-shampoo': {
+    src: '/videos/color-shampoo.mp4',
+    poster: '/videos/color-shampoo-poster.jpg',
+  },
+};
 
 /** Two-column placeholder matching the loaded layout. */
 function DetailSkeleton() {
@@ -132,6 +153,7 @@ export default function ProductDetailPage() {
     if (name) setShadeFocus({ name });
   };
 
+  const video = PRODUCT_VIDEOS[product.slug];
   const saving = discountPercent(product.price, product.compareAtPrice);
   const ticker = [
     saving > 0 && t('product.savings', { percent: saving }),
@@ -154,6 +176,17 @@ export default function ProductDetailPage() {
           <ProductPurchasePanel key={product.slug} product={product} onColorChange={showShade} />
         </div>
       </Container>
+
+      {video && (
+        <Container width="wide" className="pb-16 lg:pb-20">
+          <WideVideo
+            src={video.src}
+            poster={video.poster}
+            label={t('product.video.label', { product: product.title })}
+            note={video.note ? t(video.note) : undefined}
+          />
+        </Container>
+      )}
 
       <OfferMarquee messages={ticker} />
       <ShopTheLook products={catalog.data ?? []} />

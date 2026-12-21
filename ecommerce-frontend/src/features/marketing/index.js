@@ -10,3 +10,4 @@ export { HolidayPair } from './components/HolidayPair';
 export { ShopByCategory } from './components/ShopByCategory';
 export { GiftGuideRow } from './components/GiftGuideRow';
 export { BrandStory } from './components/BrandStory';
+export { WideVideo } from './components/WideVideo';

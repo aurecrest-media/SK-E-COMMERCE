@@ -10,13 +10,21 @@ import {
   Hero,
   HolidayPair,
   OfferMarquee,
+  SectionHeader,
   ShopByCategory,
   ShopTheLook,
+  WideVideo,
 } from '@/features/marketing';
 import { RouteFallback } from '@/components/layout/RouteFallback';
 import { ErrorPanel } from '@/components/ui/ErrorPanel';
 import { Container } from '@/components/layout/Container';
-import { CONTACT, FREE_SHIPPING_THRESHOLD, SHOW_STORE_FINDER, SOCIAL_LINKS } from '@/lib/constants';
+import {
+  CONTACT,
+  FREE_SHIPPING_THRESHOLD,
+  SHOW_STORE_FINDER,
+  SOCIAL_LINKS,
+  productPath,
+} from '@/lib/constants';
 import { discountPercent, formatCurrency } from '@/lib/formatCurrency';
 import { useT } from '@/features/i18n';
 import { StoresBand } from '@/features/stores';
@@ -100,6 +108,21 @@ export default function HomePage() {
         error={products.error}
         onRetry={products.refetch}
       />
+
+      {/* Leslie's argan routine video (Dec 2026), right after the bestsellers. */}
+      <Container as="section" width="wide" aria-labelledby="routine-video-heading" className="pb-16 lg:pb-20">
+        <SectionHeader
+          id="routine-video-heading"
+          eyebrow={t('home.video.eyebrow')}
+          title={t('home.video.title')}
+          link={{ to: productPath('argan-shampoo-conditioner'), label: t('home.video.link') }}
+        />
+        <WideVideo
+          src="/videos/shampoo-routine.mp4"
+          poster="/videos/shampoo-routine-poster.jpg"
+          label={t('home.video.label')}
+        />
+      </Container>
 
       <HolidayPair maxSavings={maxSetSavings} />
       <ShopTheLook products={products.data ?? []} />

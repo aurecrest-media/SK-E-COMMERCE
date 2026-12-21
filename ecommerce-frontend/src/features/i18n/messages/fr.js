@@ -158,6 +158,10 @@ export const fr = {
     payments: 'Moyens de paiement acceptés',
   },
   product: {
+    video: {
+      label: 'Vidéo sur {product}',
+      modelsNote: "Témoignage d'une vraie cliente. Mannequins à l'image.",
+    },
     bestseller: 'Best-seller',
     save: '-{percent} %',
     soldOut: 'Épuisé',
@@ -273,6 +277,12 @@ export const fr = {
       claimBotanical: 'Extraits botaniques',
       claimFree: 'Sans parabènes ni sulfates',
       cta: 'Notre histoire',
+    },
+    video: {
+      eyebrow: 'En action',
+      title: "Le rituel à l'argan",
+      link: 'Acheter le duo',
+      label: "Vidéo du rituel shampooing, après-shampooing et masque à l'argan SK Envision",
     },
     looks: {
       eyebrow: 'En action',
