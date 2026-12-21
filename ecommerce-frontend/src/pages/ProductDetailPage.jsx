@@ -19,12 +19,13 @@ import { adViewItem } from '@/lib/adTags';
 import { getProductBySlug, getProducts } from '@/services/productService';
 import { Gallery, ProductPurchasePanel, ProductReviews, RelatedProducts } from '@/features/catalog';
 import { useT } from '@/features/i18n';
-import { OfferMarquee, ShopTheLook, WideVideo } from '@/features/marketing';
+import { OfferMarquee, ShopTheLook } from '@/features/marketing';
 
 /**
- * Wide product videos from Leslie (Dec 2026), by product slug. `note` is an
- * i18n key for a line under the video. The dark spot clip is a real
- * customer's words over models, so it says so (FTC).
+ * Leslie's product videos (Dec 2026), by product slug. They sit in the photo
+ * gallery after the photos (John, Dec 21). `note` is an i18n key for a line
+ * under the video: the dark spot clip is a real customer's words over models,
+ * so it says so (FTC). `vi` swaps in a Vietnamese version for that language.
  */
 const PRODUCT_VIDEOS = {
   'dark-spot-collagen-cream': {
@@ -39,6 +40,15 @@ const PRODUCT_VIDEOS = {
   'color-dye-shampoo': {
     src: '/videos/color-shampoo.mp4',
     poster: '/videos/color-shampoo-poster.jpg',
+  },
+  'collagen-anti-aging-cream': {
+    src: '/videos/collagen-cream.mp4',
+    poster: '/videos/collagen-cream-poster.jpg',
+  },
+  'lash-brow-serum': {
+    src: '/videos/eyelash-en.mp4',
+    poster: '/videos/eyelash-en-poster.jpg',
+    vi: { src: '/videos/eyelash-vi.mp4', poster: '/videos/eyelash-vi-poster.jpg' },
   },
 };
 
@@ -150,7 +160,17 @@ export default function ProductDetailPage() {
     if (name) setShadeFocus({ name });
   };
 
-  const video = PRODUCT_VIDEOS[product.slug];
+  const videoEntry = PRODUCT_VIDEOS[product.slug];
+  const videos = videoEntry
+    ? [
+        {
+          ...videoEntry,
+          ...(language === 'vi' && videoEntry.vi ? videoEntry.vi : {}),
+          label: t('product.video.label', { product: product.title }),
+          note: videoEntry.note ? t(videoEntry.note) : undefined,
+        },
+      ]
+    : [];
   const saving = discountPercent(product.price, product.compareAtPrice);
   const ticker = [
     saving > 0 && t('product.savings', { percent: saving }),
@@ -173,22 +193,12 @@ export default function ProductDetailPage() {
               images={images}
               title={product.title}
               focus={shadeFocus}
+              videos={videos}
             />
           </div>
           <ProductPurchasePanel key={product.slug} product={product} onColorChange={showShade} />
         </div>
       </Container>
-
-      {video && (
-        <Container width="wide" className="pb-16 lg:pb-20">
-          <WideVideo
-            src={video.src}
-            poster={video.poster}
-            label={t('product.video.label', { product: product.title })}
-            note={video.note ? t(video.note) : undefined}
-          />
-        </Container>
-      )}
 
       <OfferMarquee messages={ticker} />
       <ShopTheLook products={catalog.data ?? []} />
