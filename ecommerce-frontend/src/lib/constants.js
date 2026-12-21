@@ -21,6 +21,9 @@ export const ROUTES = {
   ADMIN_MESSAGES: '/admin/messages',
   ADMIN_PRODUCTS: '/admin/products',
   ADMIN_ANALYTICS: '/admin/analytics',
+  ADMIN_REVIEWS: '/admin/reviews',
+  /** Test links only: the approval page without signing in (reviewTestMode.js). */
+  ADMIN_REVIEWS_TEST: '/admin/test-reviews',
   SIGN_IN: '/sign-in',
   SIGN_UP: '/sign-up',
   ABOUT: '/about',
@@ -251,9 +254,13 @@ export const PAGE_SIZE = 16;
 export const PRICE_BOUNDS = { min: 0, max: 15000 };
 export const RELATED_PRODUCT_COUNT = 4;
 
+/** Longest a review may be; the server (api/_lib/reviews.js) checks the same. */
+export const REVIEW_LIMITS = { NAME: 60, EMAIL: 200, TEXT_MIN: 3, TEXT: 2000 };
+
 /**
  * Star ratings, the rating filter and "Top rated" sorting. Counts and stars
- * come only from the reviews in src/data/reviews.json.
+ * come only from the reviews in src/data/reviews.json and the ones approved
+ * in /admin > Reviews.
  */
 export const SHOW_RATINGS = true;
 
@@ -277,6 +284,8 @@ export const QUERY_KEYS = {
   RATING: 'rating',
   SORT: 'sort',
   PAGE: 'page',
+  /** ?review=1 on a product page opens the review form (used in emails). */
+  REVIEW: 'review',
 };
 
 /* ------------------------------ stores ------------------------------ */

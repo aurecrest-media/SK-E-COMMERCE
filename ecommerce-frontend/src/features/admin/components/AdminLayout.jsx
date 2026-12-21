@@ -12,6 +12,7 @@ const TABS = [
   { to: ROUTES.ADMIN_MESSAGES, label: 'Messages', end: true },
   { to: ROUTES.ADMIN_CUSTOMERS, label: 'Customers', end: true },
   { to: ROUTES.ADMIN_PRODUCTS, label: 'Products', end: true },
+  { to: ROUTES.ADMIN_REVIEWS, label: 'Reviews', end: true },
   { to: ROUTES.ADMIN_ANALYTICS, label: 'Analytics', end: true },
 ];
 

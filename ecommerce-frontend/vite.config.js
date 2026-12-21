@@ -10,6 +10,12 @@ export default defineConfig(({ isSsrBuild }) => ({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  define: {
+    // Preview builds keep test reviews in the browser (src/lib/reviewTestMode.js).
+    'import.meta.env.VITE_REVIEW_TEST_MODE': JSON.stringify(
+      process.env.VERCEL_ENV === 'preview' ? '1' : '',
+    ),
+  },
   build: {
     // Fail loudly if a route chunk ever grows past the budget.
     chunkSizeWarningLimit: 500,

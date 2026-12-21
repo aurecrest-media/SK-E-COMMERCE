@@ -8,9 +8,11 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { Container } from '@/components/layout/Container';
 import { PageShell } from '@/components/layout/PageShell';
 import { useAsync } from '@/hooks/useAsync';
+import { useLiveReviews } from '@/hooks/useLiveReviews';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { FREE_SHIPPING_THRESHOLD, ROUTES } from '@/lib/constants';
 import { discountPercent, formatCurrency } from '@/lib/formatCurrency';
+import { withLiveRating } from '@/lib/liveRating';
 import { primaryImage } from '@/lib/productImage';
 import { breadcrumbLd, productLd } from '@/lib/seo';
 import { trackViewedProduct } from '@/lib/klaviyo';
@@ -80,7 +82,8 @@ export default function ProductDetailPage() {
   const { t, language } = useT();
   const fetchProduct = useCallback(() => getProductBySlug(slug, language), [slug, language]);
   const fetchCatalog = useCallback(() => getProducts(language), [language]);
-  const { data: product, loading, error, refetch } = useAsync(fetchProduct);
+  const { data, loading, error, refetch } = useAsync(fetchProduct);
+  const product = withLiveRating(data, useLiveReviews());
   const catalog = useAsync(fetchCatalog);
   // The shade a shopper last picked, so the gallery can jump to its swatch.
   // A new object per pick, so picking the same shade again jumps back to it.
@@ -204,7 +207,12 @@ export default function ProductDetailPage() {
       <ShopTheLook products={catalog.data ?? []} />
 
       <Container width="wide" className="pb-20">
-        <ProductReviews productId={product.id} products={catalog.data ?? []} />
+        <ProductReviews
+          key={product.id}
+          productId={product.id}
+          products={catalog.data ?? []}
+          canWrite
+        />
         <RelatedProducts slug={product.slug} />
       </Container>
     </>

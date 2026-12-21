@@ -6,7 +6,9 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { Container } from '@/components/layout/Container';
 import { PageShell } from '@/components/layout/PageShell';
 import { useAsync } from '@/hooks/useAsync';
+import { useLiveReviews } from '@/hooks/useLiveReviews';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { withLiveRating } from '@/lib/liveRating';
 import { RETURN_WINDOW_DAYS } from '@/data/policies';
 import { quizPath, ROUTES } from '@/lib/constants';
 import { getProducts, getSiteContent } from '@/services/productService';
@@ -74,13 +76,14 @@ export default function AboutPage() {
   const products = useAsync(fetchProducts);
 
   /** Review count and review-weighted average rating across the range. */
+  const live = useLiveReviews();
   const ratings = useMemo(() => {
-    const list = products.data ?? [];
+    const list = (products.data ?? []).map((product) => withLiveRating(product, live));
     const reviews = list.reduce((sum, product) => sum + product.reviewCount, 0);
     if (reviews === 0) return null;
     const weighted = list.reduce((sum, product) => sum + product.rating * product.reviewCount, 0);
     return { reviews, average: weighted / reviews };
-  }, [products.data]);
+  }, [products.data, live]);
 
   if (content.loading) {
     return (
