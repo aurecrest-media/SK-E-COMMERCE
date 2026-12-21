@@ -130,7 +130,6 @@ export function ReviewForm({ productId, onDone }) {
         <FormField
           id="reviewName"
           label={t('product.reviewForm.name')}
-          hint={t('product.reviewForm.nameHint')}
           error={errors.reviewName}
         >
           <Input
@@ -145,7 +144,6 @@ export function ReviewForm({ productId, onDone }) {
         <FormField
           id="reviewEmail"
           label={t('product.reviewForm.email')}
-          hint={t('product.reviewForm.emailHint')}
           error={errors.reviewEmail}
         >
           <Input
@@ -172,7 +170,6 @@ export function ReviewForm({ productId, onDone }) {
       </div>
 
       <p className="text-content-subtle text-xs leading-relaxed">
-        {t('product.reviewForm.note')}{' '}
         <Link to={ROUTES.TERMS} className="underline underline-offset-2">
           {t('product.reviewForm.terms')}
         </Link>
