@@ -8,7 +8,7 @@ import { Overlay } from '@/components/ui/Overlay';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 import { cn } from '@/lib/cn';
 import { EASE_IN_SOFT, EASE_OUT_SOFT } from '@/lib/motion';
-import { ROUTES, SPIN_WHEEL, STORAGE_KEYS } from '@/lib/constants';
+import { QUERY_KEYS, ROUTES, SPIN_WHEEL, STORAGE_KEYS } from '@/lib/constants';
 import { email as validateEmail } from '@/lib/validators';
 import { useCart } from '@/features/cart';
 import { useT } from '@/features/i18n';
@@ -73,7 +73,11 @@ export function SpinWheelPopup() {
 
   // Never over checkout, and not on the creator landing page, where the
   // package (a holiday set, which codes don't apply to) is the one offer.
-  const isCheckout = pathname.startsWith(ROUTES.CHECKOUT) || pathname === '/argan';
+  // Nor while someone is writing a review.
+  const isCheckout =
+    pathname.startsWith(ROUTES.CHECKOUT) ||
+    pathname === '/argan' ||
+    new URLSearchParams(search).has(QUERY_KEYS.REVIEW);
   const isWheelStep = step === 'spin' || step === 'spinning' || step === 'landed';
   const wonPrize = promo?.prize ?? prize;
   const prizeName = wonPrize ? t(`welcome.prizes.${wonPrize}`) : '';

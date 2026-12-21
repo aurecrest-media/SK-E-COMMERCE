@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
 import { Image } from '@/components/ui/Image';
 import { Rating } from '@/components/ui/Rating';
+import { useLiveReviews } from '@/hooks/useLiveReviews';
 import { cn } from '@/lib/cn';
 import { productPath } from '@/lib/constants';
 import { discountPercent, formatCurrency, hasPrice } from '@/lib/formatCurrency';
+import { withLiveRating } from '@/lib/liveRating';
 import { cardImage as getCardImage } from '@/lib/productImage';
 import { useCart } from '@/features/cart';
 import { useT } from '@/features/i18n';
@@ -40,6 +42,7 @@ const TAG = 'rounded-full px-2.5 py-1 text-[0.6875rem] font-semibold';
 export function ProductCard({ product, isPriority = false, isFlush = false }) {
   const { addItem } = useCart();
   const { t } = useT();
+  const { rating, reviewCount } = withLiveRating(product, useLiveReviews());
 
   const saving = discountPercent(product.price, product.compareAtPrice);
   // A single size is no choice: the tile adds it straight to the bag.
@@ -82,12 +85,7 @@ export function ProductCard({ product, isPriority = false, isFlush = false }) {
         </span>
       </div>
 
-      <Link
-        to={href}
-        tabIndex={-1}
-        aria-hidden="true"
-        className="relative mt-2 block"
-      >
+      <Link to={href} tabIndex={-1} aria-hidden="true" className="relative mt-2 block">
         <Image
           name={cardImage}
           alt=""
@@ -112,9 +110,7 @@ export function ProductCard({ product, isPriority = false, isFlush = false }) {
           </Link>
         </h3>
 
-        {product.reviewCount > 0 && (
-          <Rating value={product.rating} reviewCount={product.reviewCount} size="sm" />
-        )}
+        {reviewCount > 0 && <Rating value={rating} reviewCount={reviewCount} size="sm" />}
 
         <div className="mt-auto flex items-end justify-between gap-2 pt-3 sm:gap-3">
           <p className="flex min-w-0 flex-col sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2">

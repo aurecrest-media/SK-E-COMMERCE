@@ -4,6 +4,7 @@ import { RootLayout } from '@/components/layout/RootLayout';
 import { AdminLayout } from '@/features/admin';
 import { ProtectedRoute } from '@/features/auth';
 import { ROUTES, SHOW_STORE_FINDER } from '@/lib/constants';
+import { REVIEW_TEST_MODE } from '@/lib/reviewTestMode';
 import { RouteError } from './RouteError';
 
 /**
@@ -37,6 +38,8 @@ const AdminOrderPage = lazy(() => import('@/pages/admin/AdminOrderPage'));
 const AdminCustomersPage = lazy(() => import('@/pages/admin/AdminCustomersPage'));
 const AdminMessagesPage = lazy(() => import('@/pages/admin/AdminMessagesPage'));
 const AdminProductsPage = lazy(() => import('@/pages/admin/AdminProductsPage'));
+const AdminReviewsPage = lazy(() => import('@/pages/admin/AdminReviewsPage'));
+const ReviewTestPage = lazy(() => import('@/pages/admin/ReviewTestPage'));
 const AdminAnalyticsPage = lazy(() => import('@/pages/admin/AdminAnalyticsPage'));
 
 /**
@@ -98,6 +101,17 @@ export const routes = [
     ],
   },
 
+  // Test links only: approve test reviews without an admin account.
+  ...(REVIEW_TEST_MODE
+    ? [
+        {
+          path: ROUTES.ADMIN_REVIEWS_TEST,
+          element: <ReviewTestPage />,
+          errorElement: <RouteError />,
+        },
+      ]
+    : []),
+
   // Private admin area for packing and shipping orders. Signing in is checked
   // here; who is an admin is checked by every /api/admin call (ADMIN_EMAILS).
   {
@@ -114,6 +128,7 @@ export const routes = [
           { path: 'messages', element: <AdminMessagesPage /> },
           { path: 'customers', element: <AdminCustomersPage /> },
           { path: 'products', element: <AdminProductsPage /> },
+          { path: 'reviews', element: <AdminReviewsPage /> },
           { path: 'analytics', element: <AdminAnalyticsPage /> },
         ],
       },
