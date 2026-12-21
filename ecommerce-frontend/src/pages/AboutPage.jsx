@@ -11,6 +11,7 @@ import { RETURN_WINDOW_DAYS } from '@/data/policies';
 import { quizPath, ROUTES } from '@/lib/constants';
 import { getProducts, getSiteContent } from '@/services/productService';
 import { useT } from '@/features/i18n';
+import { WideVideo } from '@/features/marketing';
 
 const EYEBROW = 'text-[0.6875rem] font-semibold tracking-[0.2em] uppercase';
 
@@ -173,6 +174,21 @@ export default function AboutPage() {
         body={['p1', 'p2', 'p3', 'p4'].map((key) => t(`aboutPage.founder.${key}`))}
         signature={t('aboutPage.founder.signature')}
       />
+
+      {/* Leslie's brand intro (Dec 2026), moved here from the home page at John's
+          ask: a silent loop, square on phones so the logo fills the width. */}
+      <Container width="wide" className="pb-16 lg:pb-24">
+        <WideVideo
+          src="/videos/brand-intro.mp4"
+          poster="/videos/brand-intro-poster.jpg"
+          phone={{
+            src: '/videos/brand-intro-square.mp4',
+            poster: '/videos/brand-intro-square-poster.jpg',
+            ratio: 'aspect-square',
+          }}
+          decorative
+        />
+      </Container>
 
       {/* Numbers band */}
       <section className="bg-surface-inverse text-content-inverse">

@@ -126,21 +126,6 @@ export default function HomePage() {
 
       <HolidayPair maxSavings={maxSetSavings} />
       <ShopTheLook products={products.data ?? []} />
-      {/* Leslie's brand intro (Dec 2026): a silent loop. Phones get a square crop
-          of the logo so it fills the screen width. */}
-      <Container width="wide" className="pb-4">
-        <WideVideo
-          src="/videos/brand-intro.mp4"
-          poster="/videos/brand-intro-poster.jpg"
-          phone={{
-            src: '/videos/brand-intro-square.mp4',
-            poster: '/videos/brand-intro-square-poster.jpg',
-            ratio: 'aspect-square',
-          }}
-          decorative
-        />
-      </Container>
-
       {/* John, Dec 11: the brand story sits between the gift cards and the categories. */}
       <BrandStory />
       <ShopByCategory />
