@@ -10,6 +10,8 @@ import { getBaseProduct } from '@/services/productService';
  *   VITE_TIKTOK_PIXEL_ID     TikTok Pixel ID
  *   VITE_GOOGLE_TAG_IDS      one or more of G-XXXX (GA4) and AW-XXXX (Ads), comma separated
  *   VITE_GOOGLE_ADS_PURCHASE optional Ads conversion, as AW-XXXX/label
+ *   VITE_GOOGLE_ADS_ADD_TO_CART      optional Ads add-to-cart conversion, AW-XXXX/label
+ *   VITE_GOOGLE_ADS_BEGIN_CHECKOUT   optional Ads begin-checkout conversion, AW-XXXX/label
  *
  * None of them load for a shopper who opted out on the privacy page, or whose
  * browser sends Global Privacy Control: under California law these tags
@@ -27,6 +29,14 @@ const GOOGLE_IDS = String(import.meta.env.VITE_GOOGLE_TAG_IDS ?? '')
   .map((id) => id.trim())
   .filter(Boolean);
 const GOOGLE_ADS_PURCHASE = import.meta.env.VITE_GOOGLE_ADS_PURCHASE;
+const GOOGLE_ADS_ADD_TO_CART = import.meta.env.VITE_GOOGLE_ADS_ADD_TO_CART;
+const GOOGLE_ADS_BEGIN_CHECKOUT = import.meta.env.VITE_GOOGLE_ADS_BEGIN_CHECKOUT;
+
+/** Sends a Google Ads conversion when its AW-XXXX/label is set for this build. */
+function googleAdsConversion(sendTo, params) {
+  if (sendTo)
+    window.gtag('event', 'conversion', { send_to: sendTo, currency: CURRENCY, ...params });
+}
 
 const hasAnyTag = Boolean(META_ID || TIKTOK_ID || GOOGLE_IDS.length);
 const dollars = (cents) => Math.round(Number(cents) || 0) / 100;
@@ -256,12 +266,14 @@ export function adAddToCart(added) {
       }),
     tiktok: () =>
       window.ttq.track('AddToCart', { contents: [tiktokItem(line)], value, currency: CURRENCY }),
-    google: () =>
+    google: () => {
       window.gtag('event', 'add_to_cart', {
         currency: CURRENCY,
         value,
         items: [googleItem(line)],
-      }),
+      });
+      googleAdsConversion(GOOGLE_ADS_ADD_TO_CART, { value });
+    },
   });
 }
 
@@ -286,12 +298,14 @@ export function adBeginCheckout({ items, total }) {
         value,
         currency: CURRENCY,
       }),
-    google: () =>
+    google: () => {
       window.gtag('event', 'begin_checkout', {
         currency: CURRENCY,
         value,
         items: lines.map(googleItem),
-      }),
+      });
+      googleAdsConversion(GOOGLE_ADS_BEGIN_CHECKOUT, { value });
+    },
   });
 }
 
@@ -359,14 +373,7 @@ export function adPurchase(order) {
           quantity: i.qty,
         })),
       });
-      if (GOOGLE_ADS_PURCHASE) {
-        window.gtag('event', 'conversion', {
-          send_to: GOOGLE_ADS_PURCHASE,
-          value,
-          currency: CURRENCY,
-          transaction_id: order.id,
-        });
-      }
+      googleAdsConversion(GOOGLE_ADS_PURCHASE, { value, transaction_id: order.id });
     },
   });
 }
