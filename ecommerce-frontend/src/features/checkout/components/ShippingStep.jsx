@@ -2,15 +2,32 @@ import { Button } from '@/components/ui/Button';
 import { FormField } from '@/components/ui/FormField';
 import { Input } from '@/components/ui/Input';
 import { cn } from '@/lib/cn';
+import { shippingFor } from '@/lib/calculateTotals';
 import { SHIPPING_METHODS } from '@/lib/constants';
 import { formatCurrency } from '@/lib/formatCurrency';
 
 /**
+ * What each delivery speed costs for this bag, so the row matches the order
+ * summary: Standard is free over the threshold (or with a free-shipping code)
+ * and the flat rate otherwise; Express adds its surcharge on top.
+ * @param {object} totals from calculateTotals
+ * @param {string} methodId
+ * @returns {number} cents
+ */
+function methodCost(totals, methodId) {
+  const afterDiscount = totals.subtotal - totals.discount;
+  const hasFreeShipping = Boolean(totals.promoApplies && totals.promo?.hasFreeShipping);
+  return shippingFor(afterDiscount, methodId, hasFreeShipping);
+}
+
+/**
  * @param {object} props
  * @param {object} props.form the useCheckoutForm instance
+ * @param {object} [props.totals] calculateTotals result for the bag
+ * @param {boolean} [props.isLoading] the bag is still loading
  * @param {() => void} props.onContinue
  */
-export function ShippingStep({ form, onContinue }) {
+export function ShippingStep({ form, totals = null, isLoading = false, onContinue }) {
   const errors = form.errorsForStep('shipping');
 
   /** @param {string} field @param {string} label @param {object} [extra] */
@@ -70,6 +87,7 @@ export function ShippingStep({ form, onContinue }) {
         <div className="grid gap-3 sm:grid-cols-2">
           {SHIPPING_METHODS.map((method) => {
             const isSelected = form.shippingMethodId === method.id;
+            const cost = totals && !isLoading ? methodCost(totals, method.id) : null;
             return (
               <label
                 key={method.id}
@@ -93,7 +111,7 @@ export function ShippingStep({ form, onContinue }) {
                   <span className="text-content-muted block text-xs">{method.detail}</span>
                 </span>
                 <span className="text-sm font-medium tabular-nums">
-                  {method.surcharge === 0 ? 'Included' : `+${formatCurrency(method.surcharge)}`}
+                  {cost === null ? '' : cost === 0 ? 'Free' : formatCurrency(cost)}
                 </span>
               </label>
             );

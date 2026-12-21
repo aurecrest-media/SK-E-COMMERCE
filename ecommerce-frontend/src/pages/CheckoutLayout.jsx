@@ -208,7 +208,14 @@ export default function CheckoutLayout() {
             <ErrorPanel title="Your cart could not load" error={error} />
           ) : (
             <>
-              {step === 'shipping' && <ShippingStep form={form} onContinue={handleContinue} />}
+              {step === 'shipping' && (
+                <ShippingStep
+                  form={form}
+                  totals={totals}
+                  isLoading={loading}
+                  onContinue={handleContinue}
+                />
+              )}
               {step === 'payment' && isPayPalEnabled && (
                 <ReviewStep
                   form={form}
