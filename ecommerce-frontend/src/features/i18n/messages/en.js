@@ -254,6 +254,7 @@ export const en = {
       title: 'The argan routine',
       link: 'Shop the duo',
       label: 'SK Envision argan shampoo, conditioner and hair mask routine video',
+      tapForSound: 'Tap for sound',
     },
     looks: {
       eyebrow: 'See it in action',

@@ -121,6 +121,7 @@ export default function HomePage() {
           src="/videos/shampoo-routine.mp4"
           poster="/videos/shampoo-routine-poster.jpg"
           label={t('home.video.label')}
+          soundLabel={t('home.video.tapForSound')}
         />
       </Container>
 

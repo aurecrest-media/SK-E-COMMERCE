@@ -256,6 +256,7 @@ export const it = {
       title: "La routine all'argan",
       link: 'Acquista il duo',
       label: "Video della routine shampoo, balsamo e maschera all'argan SK Envision",
+      tapForSound: 'Tocca per l’audio',
     },
     looks: {
       eyebrow: 'Guardalo in azione',

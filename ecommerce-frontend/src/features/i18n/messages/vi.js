@@ -251,6 +251,7 @@ export const vi = {
       title: 'Quy trình dầu argan',
       link: 'Mua bộ đôi',
       label: 'Video quy trình dầu gội, dầu xả và mặt nạ tóc argan SK Envision',
+      tapForSound: 'Chạm để bật tiếng',
     },
     looks: {
       eyebrow: 'Xem thực tế',

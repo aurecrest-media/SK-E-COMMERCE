@@ -18,10 +18,25 @@ const PHONE_QUERY = '(max-width: 639px)';
  * @param {string} [props.label] what the video shows, for screen readers
  * @param {string} [props.note] small line under the video (e.g. a disclosure)
  * @param {boolean} [props.decorative] silent brand loop: no controls, hidden from screen readers
+ * @param {string} [props.soundLabel] when given, try to play with sound once in view
+ *   (John, Dec 21). Browsers allow that only after the shopper has clicked or
+ *   tapped on the page; otherwise it plays muted and shows this button.
  * @param {string} [props.className]
  */
-export function WideVideo({ src, poster, phone, label, note, decorative = false, className }) {
+export function WideVideo({
+  src,
+  poster,
+  phone,
+  label,
+  note,
+  decorative = false,
+  soundLabel,
+  className,
+}) {
   const ref = useRef(null);
+  const [needsTap, setNeedsTap] = useState(false);
+  // Sound is tried once per visit; after that the shopper's own choice stands.
+  const triedSound = useRef(false);
   // Chosen after mount, so the prerendered page never fetches the wrong file.
   const [source, setSource] = useState(null);
 
@@ -43,7 +58,18 @@ export function WideVideo({ src, poster, phone, label, note, decorative = false,
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          video.play().catch(() => {});
+          if (soundLabel && !triedSound.current) {
+            triedSound.current = true;
+            video.muted = false;
+            video.play().catch(() => {
+              // Blocked until the shopper interacts: play muted, offer sound.
+              video.muted = true;
+              setNeedsTap(true);
+              video.play().catch(() => {});
+            });
+          } else {
+            video.play().catch(() => {});
+          }
         } else {
           video.pause();
         }
@@ -51,13 +77,29 @@ export function WideVideo({ src, poster, phone, label, note, decorative = false,
       { threshold: 0.35 },
     );
     observer.observe(video);
-    return () => observer.disconnect();
-  }, [source]);
+    // Sound turned on from the player's own controls hides the button.
+    const onVolume = () => {
+      if (!video.muted) setNeedsTap(false);
+    };
+    video.addEventListener('volumechange', onVolume);
+    return () => {
+      observer.disconnect();
+      video.removeEventListener('volumechange', onVolume);
+    };
+  }, [source, soundLabel]);
+
+  const turnOnSound = () => {
+    const video = ref.current;
+    if (!video) return;
+    video.muted = false;
+    video.play().catch(() => {});
+    setNeedsTap(false);
+  };
 
   return (
     <figure className={cn('mx-auto w-full max-w-4xl', className)}>
       {/* Edge to edge on phones, a rounded panel from sm up. */}
-      <div className="bg-surface-raised sm:rounded-panel sm:shadow-lifted -mx-4 overflow-hidden sm:mx-0">
+      <div className="bg-surface-raised sm:rounded-panel sm:shadow-lifted relative -mx-4 overflow-hidden sm:mx-0">
         <video
           ref={ref}
           key={source?.src ?? 'pending'}
@@ -72,6 +114,15 @@ export function WideVideo({ src, poster, phone, label, note, decorative = false,
           controls={!decorative}
           preload="none"
         />
+        {needsTap && soundLabel && (
+          <button
+            type="button"
+            onClick={turnOnSound}
+            className="bg-surface-raised/95 text-content absolute top-3 right-3 rounded-full px-4 py-2 text-xs font-semibold tracking-[0.12em] uppercase shadow"
+          >
+            {soundLabel}
+          </button>
+        )}
       </div>
       {note && (
         <figcaption className="text-content-muted mt-3 px-1 text-center text-sm">{note}</figcaption>

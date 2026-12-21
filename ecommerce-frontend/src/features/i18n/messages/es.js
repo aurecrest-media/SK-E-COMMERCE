@@ -258,6 +258,7 @@ export const es = {
       title: 'La rutina de argán',
       link: 'Comprar el dúo',
       label: 'Video de la rutina de champú, acondicionador y mascarilla de argán SK Envision',
+      tapForSound: 'Toca para activar el sonido',
     },
     looks: {
       eyebrow: 'En acción',
