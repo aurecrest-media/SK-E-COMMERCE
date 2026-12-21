@@ -8,39 +8,51 @@ import { REVIEW_TEST_MODE } from '@/lib/reviewTestMode';
 import { RouteError } from './RouteError';
 
 /**
+ * React.lazy for a page. After a new deploy, a tab opened on the old build asks
+ * for page files that no longer exist; main.jsx then reloads the page and the
+ * import resolves with nothing. Waiting here (instead of handing React an empty
+ * module) keeps the loading skeleton on screen until the reload lands, so the
+ * shopper never sees the "This route failed to load" error flash.
+ *
+ * @param {() => Promise<{default: import('react').ComponentType}>} load
+ */
+const lazyPage = (load) =>
+  lazy(() => load().then((module) => module ?? new Promise(() => {})));
+
+/**
  * Route-level code splitting. Each page is its own chunk, so the landing route
  * never ships the checkout flow. Pages use default exports purely so they can
  * be lazy-loaded like this.
  */
-const HomePage = lazy(() => import('@/pages/HomePage'));
-const ShopPage = lazy(() => import('@/pages/ShopPage'));
-const ProductDetailPage = lazy(() => import('@/pages/ProductDetailPage'));
-const CartPage = lazy(() => import('@/pages/CartPage'));
-const WishlistPage = lazy(() => import('@/pages/WishlistPage'));
-const AboutPage = lazy(() => import('@/pages/AboutPage'));
-const StoresPage = lazy(() => import('@/pages/StoresPage'));
-const ContactPage = lazy(() => import('@/pages/ContactPage'));
-const SignInPage = lazy(() => import('@/pages/SignInPage'));
-const SignUpPage = lazy(() => import('@/pages/SignUpPage'));
-const CheckoutLayout = lazy(() => import('@/pages/CheckoutLayout'));
-const OrdersPage = lazy(() => import('@/pages/OrdersPage'));
-const OrderConfirmationPage = lazy(() => import('@/pages/OrderConfirmationPage'));
-const CollectionPage = lazy(() => import('@/pages/CollectionPage'));
-const GiftGuidePage = lazy(() => import('@/pages/GiftGuidePage'));
-const ArganLandingPage = lazy(() => import('@/pages/ArganLandingPage'));
-const QuizPage = lazy(() => import('@/pages/QuizPage'));
-const JournalPage = lazy(() => import('@/pages/JournalPage'));
-const JournalPostPage = lazy(() => import('@/pages/JournalPostPage'));
-const PolicyPage = lazy(() => import('@/pages/PolicyPage'));
-const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
-const AdminOrdersPage = lazy(() => import('@/pages/admin/AdminOrdersPage'));
-const AdminOrderPage = lazy(() => import('@/pages/admin/AdminOrderPage'));
-const AdminCustomersPage = lazy(() => import('@/pages/admin/AdminCustomersPage'));
-const AdminMessagesPage = lazy(() => import('@/pages/admin/AdminMessagesPage'));
-const AdminProductsPage = lazy(() => import('@/pages/admin/AdminProductsPage'));
-const AdminReviewsPage = lazy(() => import('@/pages/admin/AdminReviewsPage'));
-const ReviewTestPage = lazy(() => import('@/pages/admin/ReviewTestPage'));
-const AdminAnalyticsPage = lazy(() => import('@/pages/admin/AdminAnalyticsPage'));
+const HomePage = lazyPage(() => import('@/pages/HomePage'));
+const ShopPage = lazyPage(() => import('@/pages/ShopPage'));
+const ProductDetailPage = lazyPage(() => import('@/pages/ProductDetailPage'));
+const CartPage = lazyPage(() => import('@/pages/CartPage'));
+const WishlistPage = lazyPage(() => import('@/pages/WishlistPage'));
+const AboutPage = lazyPage(() => import('@/pages/AboutPage'));
+const StoresPage = lazyPage(() => import('@/pages/StoresPage'));
+const ContactPage = lazyPage(() => import('@/pages/ContactPage'));
+const SignInPage = lazyPage(() => import('@/pages/SignInPage'));
+const SignUpPage = lazyPage(() => import('@/pages/SignUpPage'));
+const CheckoutLayout = lazyPage(() => import('@/pages/CheckoutLayout'));
+const OrdersPage = lazyPage(() => import('@/pages/OrdersPage'));
+const OrderConfirmationPage = lazyPage(() => import('@/pages/OrderConfirmationPage'));
+const CollectionPage = lazyPage(() => import('@/pages/CollectionPage'));
+const GiftGuidePage = lazyPage(() => import('@/pages/GiftGuidePage'));
+const ArganLandingPage = lazyPage(() => import('@/pages/ArganLandingPage'));
+const QuizPage = lazyPage(() => import('@/pages/QuizPage'));
+const JournalPage = lazyPage(() => import('@/pages/JournalPage'));
+const JournalPostPage = lazyPage(() => import('@/pages/JournalPostPage'));
+const PolicyPage = lazyPage(() => import('@/pages/PolicyPage'));
+const NotFoundPage = lazyPage(() => import('@/pages/NotFoundPage'));
+const AdminOrdersPage = lazyPage(() => import('@/pages/admin/AdminOrdersPage'));
+const AdminOrderPage = lazyPage(() => import('@/pages/admin/AdminOrderPage'));
+const AdminCustomersPage = lazyPage(() => import('@/pages/admin/AdminCustomersPage'));
+const AdminMessagesPage = lazyPage(() => import('@/pages/admin/AdminMessagesPage'));
+const AdminProductsPage = lazyPage(() => import('@/pages/admin/AdminProductsPage'));
+const AdminReviewsPage = lazyPage(() => import('@/pages/admin/AdminReviewsPage'));
+const ReviewTestPage = lazyPage(() => import('@/pages/admin/ReviewTestPage'));
+const AdminAnalyticsPage = lazyPage(() => import('@/pages/admin/AdminAnalyticsPage'));
 
 /**
  * Shared by the browser router (router.jsx) and build-time rendering

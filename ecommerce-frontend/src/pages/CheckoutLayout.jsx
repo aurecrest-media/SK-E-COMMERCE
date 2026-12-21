@@ -59,6 +59,11 @@ export default function CheckoutLayout() {
   // the pay buttons are ready the moment they reach the pay step.
   useEffect(() => {
     if (isPayPalEnabled) preloadPayPalSdk();
+    // Load the thank-you page now, while the shopper is still filling in the
+    // form. If the site is updated during their checkout, the page is already
+    // in the browser, so paying goes straight to it with no reload in between
+    // (a reload there could also cut off the ad platforms' purchase signal).
+    import('@/pages/OrderConfirmationPage').catch(() => {});
   }, []);
 
   // Ad platforms count a checkout as soon as the shopper opens it, once per
