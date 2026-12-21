@@ -31,7 +31,6 @@ export const RETURN_WINDOW_DAYS = 30;
 const REPORT_WINDOW_DAYS = 14;
 
 const standard = SHIPPING_METHODS.find((m) => m.id === 'standard');
-const express = SHIPPING_METHODS.find((m) => m.id === 'express');
 const ADDRESS = CONTACT.ADDRESS_LINES.join(', ');
 const EMAIL = CONTACT.EMAIL;
 const PHONE = CONTACT.PHONE;
@@ -99,10 +98,7 @@ const shipping = {
     {
       heading: 'When will I receive my order?',
       blocks: [
-        'Delivery time depends on the shipping method selected at checkout and is counted from the day your order ships:',
-        {
-          list: [`Standard shipping: ${standard.detail}.`, `Express shipping: ${express.detail}.`],
-        },
+        `Standard shipping takes ${standard.detail}, counted from the day your order ships.`,
         'Delivery times are estimates provided by our carriers and are not guaranteed. Weather, carrier delays and high seasonal volume may extend delivery times. Deliveries to Alaska, Hawaii and remote areas may take longer.',
       ],
     },

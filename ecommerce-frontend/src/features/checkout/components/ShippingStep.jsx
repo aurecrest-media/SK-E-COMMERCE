@@ -9,7 +9,7 @@ import { formatCurrency } from '@/lib/formatCurrency';
 /**
  * What each delivery speed costs for this bag, so the row matches the order
  * summary: Standard is free over the threshold (or with a free-shipping code)
- * and the flat rate otherwise; Express adds its surcharge on top.
+ * and the flat rate otherwise.
  * @param {object} totals from calculateTotals
  * @param {string} methodId
  * @returns {number} cents

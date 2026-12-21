@@ -322,5 +322,4 @@ export const MOCK_FAILURE_RATE = 0;
 
 export const SHIPPING_METHODS = [
   { id: 'standard', label: 'Standard', detail: '4 to 7 business days', surcharge: 0 },
-  { id: 'express', label: 'Express', detail: '2 to 3 business days', surcharge: 1200 },
 ];
