@@ -32,6 +32,10 @@ const PRODUCT_VIDEOS = {
     poster: '/videos/dark-spot-story-poster.jpg',
     note: 'product.video.modelsNote',
   },
+  'repair-hair-mask': {
+    src: '/videos/hair-mask.mp4',
+    poster: '/videos/hair-mask-poster.jpg',
+  },
   'color-dye-shampoo': {
     src: '/videos/color-shampoo.mp4',
     poster: '/videos/color-shampoo-poster.jpg',
