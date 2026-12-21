@@ -14,13 +14,21 @@ import '@/styles/index.css';
  * the chunk is genuinely broken.
  */
 const RELOAD_FLAG = 'skenvision.chunkReload';
+let isReloading = false;
 window.addEventListener('vite:preloadError', (event) => {
+  // One page often needs several missing files: once a reload is on its way,
+  // quiet the rest too, or the later ones flash the error page before it lands.
+  if (isReloading) {
+    event.preventDefault();
+    return;
+  }
   try {
     if (sessionStorage.getItem(RELOAD_FLAG)) return;
     sessionStorage.setItem(RELOAD_FLAG, '1');
   } catch {
     return;
   }
+  isReloading = true;
   event.preventDefault();
   window.location.reload();
 });
