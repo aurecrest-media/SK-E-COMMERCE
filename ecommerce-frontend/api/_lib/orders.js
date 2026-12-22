@@ -1,5 +1,5 @@
 import { randomBytes, timingSafeEqual } from 'node:crypto';
-import { sendPlacedOrder, sendStaffOrderAlert } from './klaviyo.js';
+import { sendOrderStatus, sendPlacedOrder, sendStaffOrderAlert } from './klaviyo.js';
 import { completedCapture } from './paypal.js';
 import { productById } from './pricing.js';
 import { markRedeemed } from './spinCodes.js';
@@ -122,4 +122,35 @@ export async function markPaid(order, paypalOrder, site) {
     await sendStaffOrderAlert(fresh, items, site);
   }
   return { order: fresh, items, didPay };
+}
+
+/**
+ * Marks an order refunded (or cancelled, for a denied payment) and sends the
+ * matching Klaviyo event. Used by the PayPal webhook and by the 15-minute
+ * check that catches a refund whose webhook never arrived. Does nothing when
+ * the order already has that status, so the two can never send it twice.
+ *
+ * @param {object} order the order row
+ * @param {object[]} items its order_items rows
+ * @param {string} site public site address for links in emails
+ * @param {{isRefund?: boolean, refundAmount?: number|null}} [options]
+ * @returns {Promise<boolean>} true when this call changed the order
+ */
+export async function markRefunded(order, items, site, { isRefund = true, refundAmount = null } = {}) {
+  const status = isRefund ? 'refunded' : 'cancelled';
+  if (order.status === status) return false;
+  const now = new Date().toISOString();
+  const updated = check(
+    await db()
+      .from('orders')
+      .update({ status, ...(isRefund ? { refunded_at: now } : { cancelled_at: now }) })
+      .eq('id', order.id)
+      .neq('status', status)
+      .select('id'),
+  );
+  if (updated.length === 0) return false;
+  await sendOrderStatus(isRefund ? 'Refunded Order' : 'Cancelled Order', order, items, site, {
+    ...(isRefund && refundAmount != null ? { RefundAmount: refundAmount } : {}),
+  });
+  return true;
 }

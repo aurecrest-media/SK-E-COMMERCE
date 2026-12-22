@@ -1,8 +1,7 @@
 import { readText, route, send, siteUrl } from '../_lib/http.js';
-import { sendOrderStatus } from '../_lib/klaviyo.js';
-import { loadOrder, markPaid } from '../_lib/orders.js';
+import { loadOrder, markPaid, markRefunded } from '../_lib/orders.js';
 import { capturePayPalOrder, verifyWebhook } from '../_lib/paypal.js';
-import { check, db } from '../_lib/supabase.js';
+import { db } from '../_lib/supabase.js';
 
 /**
  * POST /api/paypal/webhook — PayPal's notifications for SK Envision's app.
@@ -50,21 +49,17 @@ async function handle(event, site) {
           : resource.id;
       let { order, items } = await loadOrder('paypal_capture_id', captureId);
       if (!order) ({ order, items } = await loadOrder('paypal_order_id', orderIdOf(resource)));
-      if (!order) return;
+      if (!order) {
+        console.warn('PayPal webhook: no order for', event.event_type, captureId);
+        return;
+      }
 
       const isRefund = event.event_type !== 'PAYMENT.CAPTURE.DENIED';
-      const status = isRefund ? 'refunded' : 'cancelled';
-      if (order.status === status) return;
-      const now = new Date().toISOString();
-      check(
-        await db()
-          .from('orders')
-          .update({ status, ...(isRefund ? { refunded_at: now } : { cancelled_at: now }) })
-          .eq('id', order.id),
-      );
-      await sendOrderStatus(isRefund ? 'Refunded Order' : 'Cancelled Order', order, items, site, {
-        ...(isRefund && resource.amount ? { RefundAmount: Number(resource.amount.value) } : {}),
+      const changed = await markRefunded(order, items, site, {
+        isRefund,
+        refundAmount: isRefund && resource.amount ? Number(resource.amount.value) : null,
       });
+      console.log('PayPal webhook:', event.event_type, order.number, changed ? 'updated' : 'already set');
       return;
     }
     default:
@@ -83,7 +78,11 @@ export default route(['POST'], async (req, res) => {
   const headers = Object.fromEntries(
     Object.entries(req.headers ?? {}).map(([key, value]) => [key.toLowerCase(), value]),
   );
-  if (!(await verifyWebhook(headers, event))) return send(res, 401, { error: 'Invalid signature' });
+  if (!(await verifyWebhook(headers, event))) {
+    // Logged so a refused delivery shows in the Vercel logs (PayPal retries it).
+    console.warn('PayPal webhook refused: signature not verified', event.event_type, event.id);
+    return send(res, 401, { error: 'Invalid signature' });
+  }
 
   // Record first so a retry of the same delivery does nothing twice.
   const { error } = await db()

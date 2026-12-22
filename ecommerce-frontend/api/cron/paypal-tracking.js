@@ -1,5 +1,7 @@
 import { HttpError, route, send, siteUrl } from '../_lib/http.js';
 import { markShipped, trackingFromPayPal } from '../_lib/fulfillment.js';
+import { markRefunded } from '../_lib/orders.js';
+import { getPayPalCapture } from '../_lib/paypal.js';
 import { check, db } from '../_lib/supabase.js';
 
 /**
@@ -14,6 +16,11 @@ import { check, db } from '../_lib/supabase.js';
  * Locked: with CRON_SECRET set in Vercel, only Vercel Cron (which sends it as
  * a bearer token) can run it. Without it, only requests carrying Vercel's cron
  * user agent are served; the job is safe to repeat either way.
+ *
+ * It also asks PayPal for each payment's status first. A payment refunded in
+ * full (or reversed) in PayPal marks the order refunded, as the webhook
+ * would, so a refund whose webhook never arrives still reaches the admin
+ * within 15 minutes. A partial refund leaves the order as it is.
  */
 
 const LOOKBACK_DAYS = 30;
@@ -41,17 +48,27 @@ export default route(['GET'], async (req, res) => {
   );
 
   const shipped = [];
+  const refunded = [];
   const failed = [];
   for (const order of orders) {
     try {
+      const items = () => db().from('order_items').select('*').eq('order_id', order.id);
+      const capture = await getPayPalCapture(order.paypal_capture_id);
+      if (capture.status === 'REFUNDED' || capture.status === 'REVERSED') {
+        const changed = await markRefunded(order, check(await items()), siteUrl(req));
+        if (changed) refunded.push(order.number);
+        continue;
+      }
       const tracking = await trackingFromPayPal(order.paypal_capture_id);
       if (!tracking) continue;
-      const items = check(await db().from('order_items').select('*').eq('order_id', order.id));
-      const updated = await markShipped(order, items, { ...tracking, site: siteUrl(req) });
+      const updated = await markShipped(order, check(await items()), {
+        ...tracking,
+        site: siteUrl(req),
+      });
       if (updated) shipped.push(order.number);
     } catch (error) {
       failed.push(order.number);
-      console.error('PayPal tracking check failed', order.number, error.issue ?? error.message);
+      console.error('PayPal check failed', order.number, error.issue ?? error.message);
       // PayPal refusing the tracking scope affects every order: stop early.
       if (error.status === 401 || error.status === 403) break;
     }
@@ -61,7 +78,8 @@ export default route(['GET'], async (req, res) => {
   console.log(
     `PayPal tracking check: ${orders.length} checked, ${shipped.length} shipped` +
       (shipped.length ? ` (${shipped.join(', ')})` : '') +
+      (refunded.length ? `, ${refunded.length} refunded (${refunded.join(', ')})` : '') +
       (failed.length ? `, ${failed.length} failed` : ''),
   );
-  return send(res, 200, { checked: orders.length, shipped, failed });
+  return send(res, 200, { checked: orders.length, shipped, refunded, failed });
 });

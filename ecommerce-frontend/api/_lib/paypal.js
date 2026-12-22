@@ -150,6 +150,15 @@ export function completedCapture(paypalOrder) {
 }
 
 /**
+ * One payment (capture), with its current status: COMPLETED, REFUNDED,
+ * PARTIALLY_REFUNDED, REVERSED, DECLINED or PENDING.
+ * @param {string} captureId
+ */
+export function getPayPalCapture(captureId) {
+  return call(`/v2/payments/captures/${encodeURIComponent(captureId)}`);
+}
+
+/**
  * The shipment trackers on a payment (capture), newest PayPal knows of.
  * @param {string} captureId
  * @returns {Promise<object[]>}
