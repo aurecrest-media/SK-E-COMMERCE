@@ -8,10 +8,10 @@
  */
 export const LANGUAGES = [
   { id: 'en', label: 'English' },
+  { id: 'vi', label: 'Tiếng Việt' },
   { id: 'fr', label: 'Français' },
   { id: 'es', label: 'Español' },
   { id: 'it', label: 'Italiano' },
-  { id: 'vi', label: 'Tiếng Việt' },
 ];
 
 export const DEFAULT_LANGUAGE = 'en';
