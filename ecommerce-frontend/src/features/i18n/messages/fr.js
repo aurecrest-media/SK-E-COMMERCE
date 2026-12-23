@@ -66,7 +66,7 @@ export const fr = {
       soldOut: 'Épuisé',
       priceNote: 'Les taxes et la livraison sont ajoutées au paiement.',
       trustShipping: 'Livraison offerte dès {amount} d’achat',
-      trustReturns: 'Retours sous 30 jours pour les produits non ouverts',
+      trustReturns: 'Retours sous 14 jours pour les produits non ouverts',
       benefitsTitle: 'Pourquoi ça marche',
       benefit1Title: 'Huile d’argan',
       benefit1Body:
@@ -93,7 +93,7 @@ export const fr = {
         'La livraison standard aux États-Unis coûte {rate}, et elle est offerte dès {amount} d’achat.',
       faq4Q: 'Puis-je le retourner ?',
       faq4A:
-        'Oui. Les produits non ouverts peuvent être retournés sous 30 jours après la livraison pour un remboursement complet.',
+        'Oui. Les produits non ouverts peuvent être retournés sous 14 jours après la livraison pour un remboursement complet.',
       faq5Q: 'Puis-je l’offrir ?',
       faq5A: 'Oui. Saisissez l’adresse aux États-Unis du destinataire au moment du paiement.',
       ctaTitle: 'Prête pour des cheveux plus doux ?',

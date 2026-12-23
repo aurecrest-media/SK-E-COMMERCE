@@ -66,7 +66,7 @@ export const it = {
       soldOut: 'Esaurito',
       priceNote: 'Tasse e spedizione si aggiungono al checkout.',
       trustShipping: 'Spedizione gratuita per ordini oltre {amount}',
-      trustReturns: 'Resi entro 30 giorni per i prodotti non aperti',
+      trustReturns: 'Resi entro 14 giorni per i prodotti non aperti',
       benefitsTitle: 'Perché funziona',
       benefit1Title: 'Olio di argan',
       benefit1Body:
@@ -93,7 +93,7 @@ export const it = {
         'La spedizione standard negli Stati Uniti costa {rate} ed è gratuita per ordini oltre {amount}.',
       faq4Q: 'Posso restituirlo?',
       faq4A:
-        'Sì. I prodotti non aperti si possono restituire entro 30 giorni dalla consegna con rimborso completo.',
+        'Sì. I prodotti non aperti si possono restituire entro 14 giorni dalla consegna con rimborso completo.',
       faq5Q: 'Posso regalarlo?',
       faq5A: 'Sì. Inserisci al checkout l’indirizzo negli Stati Uniti della persona.',
       ctaTitle: 'Pronta per capelli più morbidi?',

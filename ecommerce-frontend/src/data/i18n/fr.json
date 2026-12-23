@@ -53,7 +53,7 @@
       },
       {
         "q": "Quelle est votre politique de retour ?",
-        "a": "Les produits non ouverts peuvent être retournés sous 30 jours après livraison pour un remboursement complet. Si un produit arrive endommagé, contactez-nous et nous le remplacerons."
+        "a": "Les produits non ouverts peuvent être retournés sous 14 jours après livraison pour un remboursement complet. Si un produit arrive endommagé, contactez-nous et nous le remplacerons."
       },
       {
         "q": "Livrez-vous à l’international ?",
@@ -74,8 +74,8 @@
         "body": "En dessous, livraison à 8,95 $, calculée au paiement."
       },
       {
-        "title": "Retours sous 30 jours",
-        "body": "Produits non ouverts remboursés intégralement sous 30 jours après livraison."
+        "title": "Retours sous 14 jours",
+        "body": "Produits non ouverts remboursés intégralement sous 14 jours après livraison."
       }
     ]
   },

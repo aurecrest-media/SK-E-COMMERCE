@@ -285,7 +285,7 @@ for (const policy of POLICIES) {
     title: policy.title,
     description: policy.description,
     priority: 0.3,
-    body: `<article><h1>${esc(policy.title)}</h1><p>Last updated ${esc(POLICY_UPDATED)}.</p><p>${esc(
+    body: `<article><h1>${esc(policy.title)}</h1><p>Last updated ${esc(policy.updated ?? POLICY_UPDATED)}.</p><p>${esc(
       policy.intro,
     )}</p>${
       policy.summary?.length

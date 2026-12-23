@@ -53,7 +53,7 @@
       },
       {
         "q": "Qual è la vostra politica di reso?",
-        "a": "I prodotti non aperti possono essere resi entro 30 giorni dalla consegna con rimborso completo. Se un prodotto arriva danneggiato, contattaci e lo sostituiremo."
+        "a": "I prodotti non aperti possono essere resi entro 14 giorni dalla consegna con rimborso completo. Se un prodotto arriva danneggiato, contattaci e lo sostituiremo."
       },
       {
         "q": "Spedite all’estero?",
@@ -74,8 +74,8 @@
         "body": "Sotto questa soglia, spedizione a 8,95 $, calcolata al pagamento."
       },
       {
-        "title": "Resi entro 30 giorni",
-        "body": "Prodotti non aperti rimborsati per intero entro 30 giorni dalla consegna."
+        "title": "Resi entro 14 giorni",
+        "body": "Prodotti non aperti rimborsati per intero entro 14 giorni dalla consegna."
       }
     ]
   },

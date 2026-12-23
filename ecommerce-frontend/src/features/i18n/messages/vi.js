@@ -66,7 +66,7 @@ export const vi = {
       soldOut: 'Hết hàng',
       priceNote: 'Thuế và phí vận chuyển được tính khi thanh toán.',
       trustShipping: 'Miễn phí vận chuyển cho đơn trên {amount}',
-      trustReturns: 'Đổi trả trong 30 ngày với sản phẩm chưa mở',
+      trustReturns: 'Đổi trả trong 14 ngày với sản phẩm chưa mở',
       benefitsTitle: 'Vì sao hiệu quả',
       benefit1Title: 'Dầu argan',
       benefit1Body: 'Giàu vitamin E và axit béo cho mái tóc mềm, bóng và dễ chải.',
@@ -89,7 +89,7 @@ export const vi = {
       faq3A: 'Vận chuyển tiêu chuẩn trong nước Mỹ là {rate}, miễn phí cho đơn trên {amount}.',
       faq4Q: 'Tôi có thể đổi trả không?',
       faq4A:
-        'Có. Sản phẩm chưa mở có thể đổi trả trong 30 ngày kể từ khi nhận hàng và được hoàn tiền đầy đủ.',
+        'Có. Sản phẩm chưa mở có thể đổi trả trong 14 ngày kể từ khi nhận hàng và được hoàn tiền đầy đủ.',
       faq5Q: 'Tôi có thể gửi làm quà không?',
       faq5A: 'Có. Nhập địa chỉ ở Mỹ của người nhận khi thanh toán.',
       ctaTitle: 'Sẵn sàng cho mái tóc mềm mượt hơn?',

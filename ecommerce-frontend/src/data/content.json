@@ -33,7 +33,7 @@
     },
     {
       "q": "What is your return policy?",
-      "a": "Unopened products can be returned within 30 days of delivery for a full refund. If a product arrives damaged, contact us and we will replace it."
+      "a": "Unopened products can be returned within 14 days of delivery for a full refund. If a product arrives damaged, contact us and we will replace it."
     },
     {
       "q": "Do you ship internationally?",
@@ -54,8 +54,8 @@
       "body": "Flat $8.95 shipping below that, calculated at checkout."
     },
     {
-      "title": "30-day returns",
-      "body": "Unopened products refunded in full within 30 days of delivery."
+      "title": "14-day returns",
+      "body": "Unopened products refunded in full within 14 days of delivery."
     }
   ]
 }

@@ -66,7 +66,7 @@ export const es = {
       soldOut: 'Agotado',
       priceNote: 'Los impuestos y el envío se suman al pagar.',
       trustShipping: 'Envío gratis en pedidos de más de {amount}',
-      trustReturns: 'Devoluciones en 30 días de productos sin abrir',
+      trustReturns: 'Devoluciones en 14 días de productos sin abrir',
       benefitsTitle: 'Por qué funciona',
       benefit1Title: 'Aceite de argán',
       benefit1Body:
@@ -93,7 +93,7 @@ export const es = {
         'El envío estándar en EE. UU. cuesta {rate} y es gratis en pedidos de más de {amount}.',
       faq4Q: '¿Puedo devolverlo?',
       faq4A:
-        'Sí. Los productos sin abrir se pueden devolver en los 30 días siguientes a la entrega con reembolso completo.',
+        'Sí. Los productos sin abrir se pueden devolver en los 14 días siguientes a la entrega con reembolso completo.',
       faq5Q: '¿Puedo enviarlo como regalo?',
       faq5A: 'Sí. Escribe la dirección en EE. UU. de la persona al pagar.',
       ctaTitle: '¿Lista para un cabello más suave?',

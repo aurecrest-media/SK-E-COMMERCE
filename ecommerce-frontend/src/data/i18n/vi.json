@@ -53,7 +53,7 @@
       },
       {
         "q": "Chính sách đổi trả thế nào?",
-        "a": "Sản phẩm chưa mở có thể trả lại trong 30 ngày kể từ khi nhận để được hoàn tiền đầy đủ. Nếu sản phẩm bị hỏng khi giao, hãy liên hệ để chúng tôi đổi mới."
+        "a": "Sản phẩm chưa mở có thể trả lại trong 14 ngày kể từ khi nhận để được hoàn tiền đầy đủ. Nếu sản phẩm bị hỏng khi giao, hãy liên hệ để chúng tôi đổi mới."
       },
       {
         "q": "Có giao hàng quốc tế không?",
@@ -74,8 +74,8 @@
         "body": "Dưới mức đó phí cố định 8,95 $, tính khi thanh toán."
       },
       {
-        "title": "Đổi trả trong 30 ngày",
-        "body": "Hoàn tiền đầy đủ cho sản phẩm chưa mở trong 30 ngày kể từ khi nhận."
+        "title": "Đổi trả trong 14 ngày",
+        "body": "Hoàn tiền đầy đủ cho sản phẩm chưa mở trong 14 ngày kể từ khi nhận."
       }
     ]
   },

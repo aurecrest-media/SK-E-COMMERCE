@@ -53,7 +53,7 @@
       },
       {
         "q": "¿Cuál es vuestra política de devoluciones?",
-        "a": "Los productos sin abrir pueden devolverse en los 30 días siguientes a la entrega con reembolso completo. Si un producto llega dañado, contáctanos y lo sustituiremos."
+        "a": "Los productos sin abrir pueden devolverse en los 14 días siguientes a la entrega con reembolso completo. Si un producto llega dañado, contáctanos y lo sustituiremos."
       },
       {
         "q": "¿Hacéis envíos internacionales?",
@@ -74,8 +74,8 @@
         "body": "Por debajo, envío de 8,95 $, calculado al pagar."
       },
       {
-        "title": "Devoluciones en 30 días",
-        "body": "Productos sin abrir reembolsados por completo en los 30 días siguientes a la entrega."
+        "title": "Devoluciones en 14 días",
+        "body": "Productos sin abrir reembolsados por completo en los 14 días siguientes a la entrega."
       }
     ]
   },

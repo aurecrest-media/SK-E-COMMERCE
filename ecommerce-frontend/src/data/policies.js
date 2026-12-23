@@ -11,7 +11,7 @@
  * returns policy, numbered Terms sections, privacy notice organised by what we
  * collect, how we use and share it, choices and California rights, and an
  * accessibility statement). The wording is SK Envision's own. Owner's choices
- * kept: 30-day returns on unopened products, customer pays return shipping
+ * kept: 14-day returns on unopened products (30 until Dec 23, 2026), customer pays return shipping
  * unless it is our error, damage and lost parcels reported within 14 days,
  * California law and Orange County courts.
  *
@@ -21,11 +21,17 @@
  */
 import { CONTACT, SHIPPING_METHODS, SPIN_WHEEL } from '../lib/constants.js';
 
-/** Shown at the top of every policy. Change it whenever a policy changes. */
+/**
+ * Shown at the top of every policy that has no `updated` date of its own.
+ * When one policy changes, set `updated` on that policy.
+ */
 export const POLICY_UPDATED = 'December 14, 2026';
 
+/** The day the returns policy last changed (30 days became 14). */
+const RETURNS_UPDATED = 'December 23, 2026';
+
 /** Days a shopper has to start a return, counted from delivery. */
-export const RETURN_WINDOW_DAYS = 30;
+export const RETURN_WINDOW_DAYS = 14;
 
 /** Days to tell us about a damaged, wrong, missing or lost order. */
 const REPORT_WINDOW_DAYS = 14;
@@ -48,7 +54,7 @@ const PHONE = CONTACT.PHONE;
  *   blocks: PolicyBlock[] }} PolicySection
  * @typedef {{ slug: string, path: string, title: string, label: string,
  *   description: string, intro: string, summary: string[],
- *   sections: PolicySection[] }} Policy
+ *   sections: PolicySection[], updated?: string }} Policy
  */
 
 /* ------------------------------ shipping ------------------------------ */
@@ -166,6 +172,7 @@ const shipping = {
 const returns = {
   slug: 'returns',
   path: '/returns',
+  updated: RETURNS_UPDATED,
   title: 'Returns policy',
   label: 'Returns',
   description: `SK Envision returns policy: returns of unopened products within ${RETURN_WINDOW_DAYS} days of delivery, how to start a return, return shipping, refunds, exchanges and damaged or incorrect orders.`,
@@ -188,6 +195,7 @@ const returns = {
             'Purchased directly from SK Envision through our website.',
           ],
         },
+        `The ${RETURN_WINDOW_DAYS}-day window applies to orders placed on or after ${RETURNS_UPDATED}. Orders placed before that date keep the return window that was in effect when they were placed.`,
         'Bundles and sets must be returned complete and unopened. To return part of a set, please contact us first so we can calculate the refund for the items being returned.',
         'If your purchase was made from another retailer, salon or marketplace, please contact that seller directly for a return in line with its own return policy.',
       ],

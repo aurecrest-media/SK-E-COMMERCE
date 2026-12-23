@@ -82,7 +82,9 @@ export default function PolicyPage({ slug }) {
         description={policy.intro}
         breadcrumbs={[{ label: 'Home', to: ROUTES.HOME }, { label: policy.title }]}
       />
-      <p className="text-content-subtle mt-4 text-sm">Last updated {POLICY_UPDATED}</p>
+      <p className="text-content-subtle mt-4 text-sm">
+        Last updated {policy.updated ?? POLICY_UPDATED}
+      </p>
 
       {policy.summary?.length > 0 && (
         <aside
